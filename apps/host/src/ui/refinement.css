@@ -1,0 +1,1497 @@
+/* FORGE visual refinement layer — cleaner artwork, readable type, and true frosted glass. */
+:root {
+  --font: "Outfit", "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Outfit", "Segoe UI", system-ui, sans-serif;
+  --ink: #f4f7ff;
+  --muted: #b7c8e4;
+  --cyan: #72e6ff;
+  --blue: #4b9dff;
+  --violet: #ab8bff;
+  --accent: #4ac8ff;
+  --accent-2: #8b69ff;
+  --accent-3: #27f4ff;
+  --accent-glow: rgba(74, 200, 255, .35);
+  --glass: rgba(96, 133, 196, .23);
+  --glass-strong: rgba(42, 65, 114, .38);
+  font-synthesis: none;
+}
+
+html, body, button, input, textarea, select {
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body { font-size: 14px; line-height: 1.5; letter-spacing: .01em; }
+button { -webkit-tap-highlight-color: transparent; }
+
+/* Premium typography */
+.brand-word {
+  font-family: "Outfit", var(--font) !important;
+  font-weight: 700 !important;
+  letter-spacing: .22em !important;
+  font-size: 17px !important;
+}
+.brand-word span {
+  font-weight: 500 !important;
+  letter-spacing: .28em !important;
+  font-size: 9px !important;
+  opacity: .72;
+}
+.console-wordmark {
+  font-family: "Outfit", var(--font) !important;
+  font-weight: 600 !important;
+  letter-spacing: .42em !important;
+}
+.nav-item span,
+.page-title-row h1,
+.concept-banner .hero-copy h2,
+.panel-head h3,
+.setting-card .panel-head h3 {
+  font-family: "Outfit", var(--font) !important;
+}
+.page-title-row h1 { font-weight: 600 !important; letter-spacing: -.02em !important; }
+.concept-banner .hero-copy h2 { font-weight: 500 !important; letter-spacing: -.03em !important; }
+.welcome-sub, .hero-copy p, .setting-line small, .lib-card-info span {
+  font-family: var(--font-body) !important;
+  font-weight: 400;
+}
+
+/* Accent-driven logo glow + brand mark */
+.brand-mark .mark-svg {
+  filter: drop-shadow(0 0 8px var(--accent-glow)) drop-shadow(0 0 14px rgba(139, 105, 255, .22)) !important;
+  transition: filter .35s ease;
+}
+.version-mark {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+  color: #06111f !important;
+}
+.status-dot { background: var(--accent) !important; box-shadow: 0 0 8px var(--accent-glow) !important; }
+
+/* Deep cosmic night backdrop — calm, non-distracting, with soft living aurora. */
+.desktop-shell {
+  background:
+    radial-gradient(ellipse 90% 55% at 72% -10%, rgba(88, 62, 180, .22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 8% 95%, rgba(28, 98, 168, .18), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(12, 28, 58, .4), transparent 70%),
+    #060b18 !important;
+  isolation: isolate;
+  overflow: hidden;
+}
+.desktop-shell:before {
+  background-image:
+    linear-gradient(165deg, rgba(4, 8, 20, .72) 0%, rgba(6, 12, 28, .45) 40%, rgba(4, 9, 22, .78) 100%),
+    url("assets/forge-wallpaper.webp") !important;
+  background-position: center, center 40% !important;
+  background-size: cover, cover !important;
+  filter: blur(28px) saturate(90%) brightness(.55) contrast(1.05);
+  transform: scale(1.12);
+  opacity: .55;
+  mask-image: none !important;
+  animation: desktopBgDrift 48s ease-in-out infinite alternate;
+  will-change: transform, filter;
+}
+.desktop-shell:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 40% at 15% 18%, rgba(120, 90, 255, .14), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 88% 75%, rgba(40, 160, 255, .10), transparent 55%),
+    radial-gradient(ellipse 40% 30% at 60% 40%, rgba(80, 140, 255, .06), transparent 50%),
+    linear-gradient(180deg, rgba(4, 8, 20, .15) 0%, transparent 30%, rgba(3, 6, 16, .35) 100%);
+  animation: auroraPulse 18s ease-in-out infinite alternate;
+}
+.desktop-main { z-index: 1; }
+.sidebar { z-index: 2; }
+
+@keyframes desktopBgDrift {
+  0%   { transform: scale(1.12) translate3d(0, 0, 0); filter: blur(28px) saturate(90%) brightness(.55); }
+  50%  { transform: scale(1.16) translate3d(-1.2%, .6%, 0); filter: blur(30px) saturate(95%) brightness(.58); }
+  100% { transform: scale(1.14) translate3d(.8%, -.4%, 0); filter: blur(26px) saturate(88%) brightness(.52); }
+}
+@keyframes auroraPulse {
+  0%   { opacity: .85; }
+  50%  { opacity: 1; }
+  100% { opacity: .9; }
+}
+
+/* True frosted glass — denser, less translucent, soft light edges, no flat blue slabs. */
+.glass, .panel.glass, .library-toolbar.glass, .setting-card.glass,
+.connection-card.glass, .quick-card.glass, .controller-promo.glass,
+.settings-nav.glass, .host-mini.glass-inset {
+  background: linear-gradient(145deg,
+    rgba(255, 255, 255, .09) 0%,
+    rgba(180, 210, 255, .06) 30%,
+    rgba(40, 55, 100, .22) 70%,
+    rgba(18, 24, 55, .32) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  box-shadow:
+    0 12px 40px rgba(0, 4, 20, .35),
+    inset 0 1px 0 rgba(255, 255, 255, .18),
+    inset 0 -1px 0 rgba(255, 255, 255, .03) !important;
+  backdrop-filter: blur(48px) saturate(160%) brightness(1.05) !important;
+  -webkit-backdrop-filter: blur(48px) saturate(160%) brightness(1.05) !important;
+  transition: border-color .3s, box-shadow .3s, background .3s !important;
+}
+.glass-inset, .host-mini.glass-inset {
+  background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(50, 70, 120, .18)) !important;
+  border-color: rgba(255, 255, 255, .10) !important;
+  backdrop-filter: blur(36px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(150%) !important;
+}
+.sidebar {
+  background: linear-gradient(165deg,
+    rgba(255, 255, 255, .08) 0%,
+    rgba(70, 95, 160, .18) 35%,
+    rgba(25, 35, 70, .38) 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, .12) !important;
+  box-shadow: 18px 0 60px rgba(0, 4, 18, .28), inset -1px 0 rgba(255,255,255,.08) !important;
+  backdrop-filter: blur(56px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(56px) saturate(170%) !important;
+}
+.desktop-topbar {
+  background: linear-gradient(100deg, rgba(255, 255, 255, .07), rgba(60, 90, 160, .12)) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .10) !important;
+  backdrop-filter: blur(44px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(44px) saturate(165%) !important;
+}
+.nav-item { color: rgba(240, 246, 255, .78); transition: background .25s, color .25s, box-shadow .25s, transform .2s; }
+.nav-item svg { color: rgba(203, 224, 255, .76); }
+.nav-item:hover {
+  background: linear-gradient(100deg, rgba(255, 255, 255, .10), rgba(140, 170, 255, .12)) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.12);
+  transform: translateX(2px);
+}
+.nav-item.active {
+  background: linear-gradient(105deg, rgba(100, 170, 255, .28), rgba(130, 110, 255, .22), rgba(70, 200, 255, .14)) !important;
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px rgba(255,255,255,.22), 0 6px 22px rgba(40, 110, 255, .12) !important;
+  backdrop-filter: blur(28px) saturate(175%);
+}
+.host-mini, .sidebar-anywhere, .command-hint, .device-chip, .icon-button,
+.theme-choice, .field-surface, .mock-textarea, .settings-shortcuts button,
+.quick-action, .pair-code {
+  backdrop-filter: blur(32px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(155%) !important;
+}
+.command-hint {
+  color: rgba(241, 247, 255, .8) !important;
+  background: rgba(255, 255, 255, .07) !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+}
+.device-chip { color: rgba(232, 243, 255, .86) !important; }
+
+/* Modern DualSense-like mode control: one clean controller symbol, no visible label. */
+.mode-switch {
+  position: relative;
+  width: 43px !important;
+  height: 43px !important;
+  min-width: 43px !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+  color: #e9f7ff !important;
+  background: linear-gradient(135deg, rgba(206, 231, 255, .24), rgba(126, 130, 255, .20) 58%, rgba(75, 212, 255, .13)) !important;
+  border: 1px solid rgba(234, 245, 255, .42) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.30), 0 8px 26px rgba(3,9,31,.22), 0 0 20px rgba(91,169,255,.10) !important;
+  backdrop-filter: blur(30px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(185%) !important;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s, background .28s, border-color .28s !important;
+}
+.mode-switch:before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 11px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.12), transparent 48%);
+}
+.mode-switch svg { position: relative; width: 27px !important; height: 22px !important; color: #e9faff !important; stroke-width: 1.4 !important; filter: drop-shadow(0 0 7px rgba(93,218,255,.35)); }
+.mode-switch:hover {
+  transform: translateY(-2px) scale(1.04) !important;
+  border-color: rgba(239, 250, 255, .7) !important;
+  background: linear-gradient(135deg, rgba(208, 238, 255, .32), rgba(150, 125, 255, .29), rgba(74, 216, 255, .22)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.36), 0 10px 28px rgba(20,35,102,.3), 0 0 25px rgba(89,169,255,.22) !important;
+}
+.mode-switch:active { transform: translateY(0) scale(.97) !important; }
+
+/* The user's game-cover artwork is the image; remove generated silhouettes, text stamps, and grid patterns. */
+.cover-silhouette { display: none !important; }
+.game-tile {
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  border: 1px solid rgba(226, 239, 255, .27) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .23), inset 0 1px rgba(255,255,255,.12) !important;
+  border-radius: 13px !important;
+  overflow: hidden;
+}
+.game-tile:before, .game-tile:after { display: none !important; content: none !important; }
+.tile-play {
+  position: absolute !important;
+  left: 10px !important;
+  bottom: 10px !important;
+  z-index: 3;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  height: 31px !important;
+  padding: 0 12px !important;
+  border-radius: 20px !important;
+  color: #f8fcff !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  background: rgba(185, 219, 255, .17) !important;
+  border: 1px solid rgba(236, 247, 255, .36) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.23), 0 5px 16px rgba(0,0,0,.20) !important;
+  backdrop-filter: blur(26px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%) !important;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity .22s, transform .22s, background .22s !important;
+}
+.tile-play svg { width: 13px !important; height: 13px !important; }
+.game-tile:hover .tile-play, .game-tile:focus-within .tile-play { opacity: 1; transform: translateY(0); }
+.tile-play:hover { background: rgba(55, 142, 255, .42) !important; }
+
+/* Library artwork is clean artwork, with the title in the metadata row below it. */
+.lib-art {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+.lib-art:before, .lib-art:after { display: none !important; content: none !important; }
+.lib-art h3, .lib-art .cover-silhouette { display: none !important; }
+.lib-badge {
+  top: 10px !important; left: 10px !important;
+  padding: 5px 8px !important; border-radius: 20px !important;
+  background: rgba(207, 232, 255, .20) !important;
+  border: 1px solid rgba(233, 245, 255, .28) !important;
+  color: #fff !important; font-size: 9px !important;
+  backdrop-filter: blur(20px) saturate(175%);
+}
+
+/* Lower library shelf: use image crops from the supplied concept instead of CSS-made symbols. */
+.mini-cover {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  padding: 0 !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  letter-spacing: 0 !important;
+  border: 1px solid rgba(224, 239, 255, .29) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 26px rgba(2,7,27,.24), inset 0 1px rgba(255,255,255,.12) !important;
+  transition: transform .24s cubic-bezier(.2,.8,.2,1), border-color .24s, box-shadow .24s !important;
+}
+.mini-cover:before, .mini-cover:after { display: none !important; content: none !important; }
+.mini-cover:hover { transform: translateY(-3px) scale(1.015) !important; border-color: rgba(216,240,255,.62) !important; box-shadow: 0 16px 30px rgba(2,7,27,.3), 0 0 20px rgba(96,167,255,.15) !important; }
+
+/* Hero: match the supplied portal artwork instead of a synthetic circle and silhouette. */
+.concept-banner .hero-art {
+  background: url("assets/hero-art-concept-crop.png") center 48% / cover no-repeat !important;
+  opacity: 1 !important;
+  transform: scale(1.025);
+  animation: conceptHeroDrift 22s ease-in-out infinite alternate;
+}
+.concept-banner .hero-art:before, .concept-banner .hero-art:after { display: none !important; content: none !important; }
+.concept-banner .hero-art-vignette {
+  background: linear-gradient(90deg, rgba(5, 11, 31, .83) 0%, rgba(5, 11, 31, .56) 28%, rgba(5, 11, 31, .08) 68%, rgba(5, 11, 31, .03) 100%), linear-gradient(0deg, rgba(5, 9, 28, .24), transparent 45%) !important;
+}
+.portal-ground, .portal-figure { display: none !important; }
+@keyframes conceptHeroDrift { from { background-position: 47% 49%; transform: scale(1.025); } to { background-position: 53% 51%; transform: scale(1.07); } }
+
+/* Readable, premium typography: more normal tracking, better hierarchy, less tiny microcopy. */
+.brand-word { font-size: 18px !important; letter-spacing: 3.5px !important; font-weight: 650 !important; }
+.brand-word span { font-size: 9px !important; letter-spacing: 1.7px !important; }
+.side-caption { font-size: 10px !important; letter-spacing: 1.45px !important; }
+.nav-item { min-height: 43px; }
+.nav-item span { font-size: 13px !important; font-weight: 560 !important; letter-spacing: 0 !important; }
+.breadcrumb { font-size: 12px !important; }
+.command-hint { font-size: 11px !important; }
+.device-chip { font-size: 11px !important; }
+.eyebrow-small { font-size: 10px !important; letter-spacing: .35px !important; }
+.concept-banner .hero-copy h2 { font-weight: 420 !important; letter-spacing: -1.3px !important; line-height: 1.04 !important; }
+.concept-banner .hero-copy p { font-size: 14px !important; color: rgba(244,248,255,.9) !important; }
+.concept-banner .hero-actions .primary-action { font-size: 13px !important; }
+.concept-recent .section-heading .eyebrow-small, .concept-library .section-heading .eyebrow-small { font-size: 13px !important; letter-spacing: 0 !important; font-weight: 650 !important; }
+.text-link, .sort-pill { font-size: 11px !important; }
+.rail-card-head b { font-size: 13px !important; }
+.rail-card-head small { font-size: 10px !important; }
+.quick-action span { font-size: 11px !important; }
+.controller-promo .promo-copy>b { font-size: 17px !important; letter-spacing: -.2px; }
+.controller-promo .promo-copy>span { font-size: 10px !important; }
+.learn-more { font-size: 10px !important; }
+.page-title-row .welcome-sub, .welcome-sub { font-size: 12px !important; }
+.panel-head h3, .setting-card .panel-head h3 { font-size: 15px !important; }
+.lib-card-info b { font-size: 12px !important; }
+.lib-card-info span, .lib-card-foot { font-size: 10px !important; }
+.desktop-footer-note { font-size: 9px !important; letter-spacing: .35px !important; }
+
+/* Frost glass applied consistently to the PC tools and controls. */
+.library-card, .settings-nav, .library-toolbar, .metric-card, .metric-panel,
+.system-panel, .session-panel, .stream-card, .network-hero, .network-card,
+.controls-layout .panel, .patcher-intro, .patcher-editor, .patch-history,
+.setting-card, .library-filter, .filter-pill, .sort-pill, .date-chip,
+.connection-card, .quick-card, .controller-promo, .pair-code, .connect-devices,
+.quick-action, .setting-line, .settings-shortcuts button {
+  border-color: rgba(255, 255, 255, .12) !important;
+}
+.library-card, .library-toolbar, .settings-nav, .setting-card,
+.connection-card, .quick-card, .controller-promo, .system-panel, .session-panel,
+.stream-card, .network-hero, .network-card, .patcher-editor, .patch-history {
+  backdrop-filter: blur(42px) saturate(155%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(155%) brightness(1.04) !important;
+}
+.library-card {
+  background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(80,110,180,.12), rgba(25,35,70,.28)) !important;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s, border-color .28s !important;
+}
+.library-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.22) !important;
+  box-shadow: 0 16px 36px rgba(0,4,20,.3), 0 0 24px rgba(80,140,255,.08) !important;
+}
+.setting-line, .settings-nav button, .settings-shortcuts button, .quick-action, .pair-code {
+  background-color: rgba(255, 255, 255, .05) !important;
+}
+.settings-nav button.active, .settings-nav button:hover,
+.settings-shortcuts button:hover, .quick-action:hover {
+  background: linear-gradient(105deg, rgba(90,170,255,.22), rgba(140,120,255,.16)) !important;
+}
+
+/* Soft spatial motion on mode changes; individual items enter with subtle stagger. */
+.console-shell.active .console-feature { animation: consoleFeatureFloatIn .22s .03s cubic-bezier(.16,.8,.24,1) both; }
+.console-shell.active .console-cover { animation: consoleCoverFloatIn .18s cubic-bezier(.16,.8,.24,1) both; }
+.console-shell.active .console-cover:nth-child(2) { animation-delay: .04s; }
+.console-shell.active .console-cover:nth-child(3) { animation-delay: .08s; }
+.console-shell.active .console-cover:nth-child(4) { animation-delay: .12s; }
+.console-shell.active .console-cover:nth-child(5) { animation-delay: .16s; }
+.console-shell.active .console-cover:nth-child(6) { animation-delay: .20s; }
+.console-shell.active .console-tile { animation: consoleTileFloatIn .18s cubic-bezier(.16,.8,.24,1) both; }
+.console-shell.active .console-tile:nth-child(1) { animation-delay: .12s; }
+.console-shell.active .console-tile:nth-child(2) { animation-delay: .18s; }
+.console-shell.active .console-tile:nth-child(3) { animation-delay: .24s; }
+.console-shell.active .console-tile:nth-child(4) { animation-delay: .30s; }
+@keyframes consoleFeatureFloatIn { from { opacity: 0; transform: translateY(20px) scale(.985); filter: blur(5px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+@keyframes consoleCoverFloatIn { from { opacity: 0; transform: translateY(17px) scale(.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes consoleTileFloatIn { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+.console-tile {
+  background: linear-gradient(135deg, rgba(198, 222, 255, .21), rgba(76, 111, 180, .19) 50%, rgba(42, 42, 93, .23)) !important;
+  border: 1px solid rgba(225, 241, 255, .29) !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.24) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  transition: transform .24s cubic-bezier(.2,.8,.2,1), border-color .24s, box-shadow .24s, background .24s !important;
+}
+.console-tile:hover {
+  background: linear-gradient(135deg, rgba(202, 231, 255, .30), rgba(106, 132, 224, .24) 52%, rgba(96, 59, 157, .24)) !important;
+  border-color: rgba(236, 248, 255, .52) !important;
+  box-shadow: 0 17px 40px rgba(0,0,0,.24), 0 0 28px rgba(83,154,255,.16), inset 0 1px rgba(255,255,255,.30) !important;
+}
+.console-overlay-card {
+  background: linear-gradient(135deg, rgba(129, 161, 217, .31), rgba(38, 55, 107, .66) 48%, rgba(17, 25, 63, .72)) !important;
+  border-color: rgba(228, 241, 255, .31) !important;
+  backdrop-filter: blur(42px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(180%) !important;
+}
+.console-settings-nav, .console-settings-content, .console-settings-nav button,
+.console-setting-select, .console-quality-options button {
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+}
+.console-setting-select, .console-quality-options button {
+  background: rgba(188, 216, 255, .12) !important;
+  border-color: rgba(224, 239, 255, .25) !important;
+  color: #f5f8ff !important;
+}
+.console-setting-select:hover, .console-quality-options button:hover { background: rgba(188,216,255,.20) !important; }
+
+/* Responsive keeps the controller affordance recognizable while the sidebar compacts. */
+@media (min-width: 1101px) {
+  .game-row { gap: 12px !important; }
+  .game-tile { height: clamp(160px, 18.5vh, 195px) !important; }
+  .concept-library-row { gap: 12px !important; }
+  .mini-cover, .add-game-tile { height: clamp(112px, 14.5vh, 145px) !important; }
+  .connection-card, .quick-card { border-radius: 17px !important; }
+  .console-overlay-card { width: min(930px, 92vw); }
+}
+@media (max-width: 650px) {
+  .mode-switch { width: 38px !important; height: 38px !important; min-width: 38px !important; }
+  .mode-switch svg { width: 24px !important; height: 20px !important; }
+  .concept-banner .hero-art { transform: scale(1.01); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concept-banner .hero-art, .console-shell.active .console-feature,
+  .console-shell.active .console-cover, .console-shell.active .console-tile { animation: none !important; }
+}
+
+/* Final polish: brighter frosted-glass refraction, comfortable type, and a refined settings surface. */
+:root {
+  --font: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", Aptos, Inter, system-ui, sans-serif;
+  --glass: rgba(165, 194, 239, .15);
+  --glass-strong: rgba(66, 86, 139, .25);
+}
+html, body, button, input, textarea, select { font-family: var(--font); }
+body { font-size: 14px; line-height: 1.5; }
+
+/* More translucent neutral frost lets the wallpaper refract through each surface. */
+.glass, .panel.glass, .library-toolbar.glass, .setting-card.glass,
+.connection-card.glass, .quick-card.glass, .controller-promo.glass,
+.settings-nav.glass, .host-mini.glass-inset {
+  background: linear-gradient(135deg,
+    rgba(224, 237, 255, .17) 0%,
+    rgba(150, 182, 232, .11) 32%,
+    rgba(62, 79, 138, .17) 68%,
+    rgba(20, 28, 70, .24) 100%) !important;
+  border-color: rgba(233, 244, 255, .29) !important;
+  box-shadow: 0 18px 48px rgba(3, 7, 27, .20),
+    inset 0 1px rgba(255, 255, 255, .28),
+    inset 0 -1px rgba(255, 255, 255, .055) !important;
+  backdrop-filter: blur(38px) saturate(175%) contrast(103%) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(175%) contrast(103%) !important;
+}
+.sidebar {
+  background: linear-gradient(145deg,
+    rgba(204, 226, 255, .17),
+    rgba(110, 144, 211, .14) 35%,
+    rgba(49, 66, 128, .20) 68%,
+    rgba(14, 23, 61, .31)) !important;
+  border-right-color: rgba(232, 244, 255, .34) !important;
+  backdrop-filter: blur(44px) saturate(175%) contrast(103%) !important;
+  -webkit-backdrop-filter: blur(44px) saturate(175%) contrast(103%) !important;
+}
+.desktop-topbar {
+  background: linear-gradient(100deg, rgba(210, 229, 255, .12), rgba(100, 130, 205, .09)) !important;
+  backdrop-filter: blur(42px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(180%) !important;
+}
+.glass-inset, .host-mini.glass-inset {
+  background: linear-gradient(140deg, rgba(222, 237, 255, .12), rgba(83, 112, 176, .12)) !important;
+  border-color: rgba(227, 241, 255, .23) !important;
+  backdrop-filter: blur(32px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(170%) !important;
+}
+.quick-action, .setting-line, .settings-shortcuts button, .pair-code,
+.library-filter, .filter-pill, .sort-pill, .theme-choice, .field-surface {
+  background: linear-gradient(120deg, rgba(214, 231, 255, .105), rgba(102, 127, 191, .085)) !important;
+  border-color: rgba(225, 240, 255, .22) !important;
+  backdrop-filter: blur(28px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(170%) !important;
+}
+.quick-action:hover, .settings-shortcuts button:hover, .setting-line:hover {
+  background: linear-gradient(120deg, rgba(225, 239, 255, .18), rgba(115, 147, 222, .15)) !important;
+  border-color: rgba(234, 246, 255, .38) !important;
+}
+
+/* Typography tuned for actual desktop reading distance, not tiny concept-art microcopy. */
+.nav-item span { font-size: 14px !important; font-weight: 570 !important; letter-spacing: -.1px !important; }
+.side-caption { font-size: 10.5px !important; letter-spacing: 1.35px !important; }
+.breadcrumb { font-size: 13px !important; }
+.command-hint, .device-chip { font-size: 12px !important; }
+.top-user b { font-size: 12px !important; }
+.top-user small { font-size: 10px !important; }
+.eyebrow-small { font-size: 11px !important; letter-spacing: .25px !important; }
+.concept-recent .section-heading .eyebrow-small,
+.concept-library .section-heading .eyebrow-small { font-size: 13px !important; }
+.text-link, .sort-pill { font-size: 12px !important; }
+.rail-card-head b { font-size: 14px !important; }
+.rail-card-head small { font-size: 11px !important; }
+.quick-action span { font-size: 12px !important; }
+.controller-promo .promo-copy>b { font-size: 17px !important; }
+.controller-promo .promo-copy>span { font-size: 11px !important; }
+.learn-more { font-size: 11px !important; }
+.page-title-row .welcome-sub, .welcome-sub { font-size: 13px !important; }
+.panel-head h3, .setting-card .panel-head h3 { font-size: 16px !important; }
+.lib-card-info b { font-size: 13px !important; }
+.lib-card-info span, .lib-card-foot { font-size: 11px !important; }
+.host-mini-top { font-size: 9px !important; }
+.host-name { font-size: 12px !important; letter-spacing: .35px !important; }
+.host-meta { font-size: 10px !important; }
+.user-info b { font-size: 10px !important; }
+.user-info span { font-size: 10px !important; }
+.desktop-footer-note { font-size: 10px !important; letter-spacing: .2px !important; }
+.tile-play { font-size: 12px !important; }
+
+/* Controller-only mode switch: one readable, modern DualSense-like silhouette. */
+.mode-switch {
+  width: 45px !important;
+  height: 45px !important;
+  min-width: 45px !important;
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, rgba(234, 246, 255, .22), rgba(126, 148, 229, .17) 58%, rgba(86, 220, 255, .12)) !important;
+  border-color: rgba(232, 246, 255, .47) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.32), 0 9px 25px rgba(3,9,31,.22), 0 0 19px rgba(91,169,255,.12) !important;
+}
+.mode-switch svg { width: 30px !important; height: 25px !important; stroke-width: 1.35 !important; }
+.mode-switch .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+
+/* Console modal: genuine translucent glass instead of a solid blue slab. */
+.console-overlay {
+  background: rgba(4, 9, 25, .48) !important;
+  backdrop-filter: blur(24px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(145%) !important;
+}
+.console-overlay-card {
+  background: linear-gradient(135deg,
+    rgba(178, 204, 247, .27) 0%,
+    rgba(84, 111, 177, .34) 42%,
+    rgba(23, 34, 82, .49) 100%) !important;
+  border: 1px solid rgba(232, 244, 255, .39) !important;
+  box-shadow: 0 32px 100px rgba(0,0,0,.40),
+    inset 0 1px rgba(255,255,255,.32),
+    inset 0 -1px rgba(255,255,255,.07) !important;
+  backdrop-filter: blur(48px) saturate(180%) contrast(103%) !important;
+  -webkit-backdrop-filter: blur(48px) saturate(180%) contrast(103%) !important;
+}
+.console-overlay-head {
+  background: linear-gradient(100deg, rgba(220, 235, 255, .15), rgba(111, 132, 207, .10)) !important;
+  border-bottom-color: rgba(232, 244, 255, .22) !important;
+  backdrop-filter: blur(24px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+}
+.console-overlay-head .eyebrow-small { font-size: 10px !important; letter-spacing: .7px !important; }
+.console-overlay-head h2 { font-size: 23px !important; }
+.overlay-back, .overlay-close { font-size: 11px !important; }
+.console-overlay-body { padding: 22px 24px 25px !important; }
+.console-settings-layout { grid-template-columns: 200px minmax(0,1fr) !important; gap: 20px !important; }
+.console-settings-nav {
+  background: linear-gradient(150deg, rgba(227, 239, 255, .12), rgba(71, 94, 153, .13)) !important;
+  border-color: rgba(229, 241, 255, .25) !important;
+  backdrop-filter: blur(32px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(170%) !important;
+}
+.console-settings-nav button { min-height: 40px !important; height: auto !important; font-size: 12px !important; color: rgba(240,247,255,.83) !important; }
+.console-settings-nav button svg { width: 17px !important; height: 17px !important; }
+.console-settings-nav button:hover, .console-settings-nav button.active {
+  background: linear-gradient(100deg, rgba(135,199,255,.24), rgba(151,132,255,.17), rgba(108,223,255,.10)) !important;
+  border: 1px solid rgba(228, 242, 255, .24) !important;
+}
+.console-settings-content {
+  background: linear-gradient(135deg, rgba(222, 236, 255, .10), rgba(68, 92, 158, .10)) !important;
+  border: 1px solid rgba(225, 240, 255, .17) !important;
+  border-radius: 13px !important;
+  padding: 15px !important;
+  backdrop-filter: blur(30px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(170%) !important;
+}
+.console-settings-content h3 { font-size: 19px !important; line-height: 1.2 !important; }
+.console-settings-content>p { font-size: 12px !important; color: rgba(230,239,255,.79) !important; }
+.console-setting-row { min-height: 58px !important; padding: 10px 8px !important; }
+.console-setting-row b { font-size: 12px !important; font-weight: 620 !important; }
+.console-setting-row small { font-size: 11px !important; line-height: 1.35 !important; color: rgba(224,236,255,.72) !important; }
+.console-setting-select { min-width: 145px !important; min-height: 36px !important; font-size: 11px !important; background: rgba(205,225,255,.13) !important; }
+.console-setting-toggle { width: 40px !important; height: 22px !important; background: rgba(37, 55, 91, .65) !important; border: 1px solid rgba(221,238,255,.25) !important; }
+.console-setting-toggle:before { width: 14px !important; height: 14px !important; }
+.console-setting-toggle.enabled { background: rgba(42, 184, 221, .68) !important; }
+.console-setting-toggle.enabled:before { transform: translateX(18px) !important; }
+.console-overlay .preview-note { font-size: 10.5px !important; line-height: 1.55 !important; background: rgba(244, 211, 152, .07) !important; border-color: rgba(255, 224, 168, .20) !important; }
+.console-quality-options button { background: rgba(218,232,255,.10) !important; }
+.console-quality-options button b { font-size: 14px !important; }
+.console-quality-options button small { font-size: 11px !important; }
+.console-update-copy b, .console-stream-card b { font-size: 14px !important; }
+.console-update-copy small, .console-stream-card p { font-size: 12px !important; }
+.console-stream-details small { font-size: 10px !important; }
+.console-stream-details b { font-size: 12px !important; }
+.console-detail-text h3 { font-size: 22px !important; }
+.console-detail-text p { font-size: 12px !important; }
+.console-detail-tags span { font-size: 10px !important; }
+.console-action-button, .console-tab-pills button { font-size: 11px !important; }
+
+@media (max-width: 650px) {
+  .nav-item span { font-size: 12px !important; }
+  .mode-switch { width: 40px !important; height: 40px !important; min-width: 40px !important; }
+  .mode-switch svg { width: 26px !important; height: 22px !important; }
+  .console-settings-layout { grid-template-columns: 1fr !important; }
+  .console-settings-nav { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  .console-settings-nav button { font-size: 11px !important; }
+  .console-settings-nav button svg { display: inline-block !important; }
+  .console-settings-content { padding: 12px !important; }
+  .console-setting-row { align-items: flex-start !important; }
+  .console-setting-row>span:first-child { min-width: 0; }
+  .console-setting-select { min-width: 105px !important; max-width: 42%; white-space: normal; }
+}
+
+/* Concept-matched PC workspace navigation and persistent performance glance. */
+.sidebar-bottom { gap: 11px !important; }
+.sidebar-performance {
+  padding: 12px 12px 11px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, rgba(220,237,255,.15), rgba(98,125,190,.10), rgba(40,53,112,.15)) !important;
+  border: 1px solid rgba(228,241,255,.26) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.23), 0 10px 26px rgba(3,7,27,.12) !important;
+  backdrop-filter: blur(34px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(170%) !important;
+}
+.performance-head { display:flex; align-items:center; gap:9px; margin-bottom:11px; }
+.performance-head>span:nth-child(2) { display:grid; gap:1px; flex:1; min-width:0; }
+.performance-head b { font-size:12px; font-weight:650; color:#f2f7ff; }
+.performance-head small { font-size:9px; color:rgba(216,231,255,.68); letter-spacing:.65px; }
+.performance-pulse { display:grid; place-items:center; width:31px; height:31px; border-radius:11px; color:#8feaff; background:rgba(117,202,255,.14); border:1px solid rgba(191,229,255,.18); }
+.performance-pulse svg { width:19px; height:19px; }
+.performance-metrics { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.performance-metrics>div { display:grid; grid-template-columns:1fr auto; gap:4px 5px; align-items:center; }
+.performance-metrics span { font-size:10px; color:rgba(230,240,255,.74); }
+.performance-metrics b { font-size:11px; color:#f6f8ff; font-weight:650; }
+.performance-metrics i { grid-column:1 / -1; height:3px; overflow:hidden; border-radius:5px; background:rgba(217,232,255,.13); }
+.performance-metrics em { display:block; height:100%; border-radius:5px; background:linear-gradient(90deg,#63c9ff,#9d8aff); box-shadow:0 0 8px rgba(102,185,255,.35); }
+.sidebar-anywhere { border:1px solid rgba(220,238,255,.24) !important; border-radius:14px !important; background:linear-gradient(130deg,rgba(218,234,255,.15),rgba(100,130,198,.12),rgba(48,58,126,.15)) !important; box-shadow:inset 0 1px rgba(255,255,255,.19),0 9px 23px rgba(2,8,28,.12) !important; backdrop-filter:blur(30px) saturate(170%) !important; -webkit-backdrop-filter:blur(30px) saturate(170%) !important; }
+.sidebar-anywhere .anywhere-pad { background:linear-gradient(145deg,rgba(160,208,255,.22),rgba(108,123,222,.2)) !important; border:1px solid rgba(227,241,255,.17) !important; }
+.sidebar-anywhere .anywhere-pad svg { width:25px !important; height:20px !important; }
+.sidebar-anywhere b { font-size:12px !important; }
+.sidebar-anywhere small { font-size:10px !important; }
+.sidebar-version { display:flex; align-items:center; gap:8px; padding:2px 5px 0; color:rgba(218,232,255,.63); font-size:10px; letter-spacing:.15px; }
+.sidebar-version .version-mark { width:20px; height:20px; display:grid; place-items:center; border-radius:6px; font-size:14px; font-weight:850; color:#9feaff; background:linear-gradient(135deg,rgba(40,197,255,.25),rgba(171,91,255,.28)); }
+.sidebar-version b { font-weight:500; color:rgba(223,236,255,.65); margin-left:3px; }
+.sidebar-version .version-ready { margin-left:auto; display:flex; align-items:center; gap:5px; font-size:10px; }
+.sidebar-version .status-dot { width:5px; height:5px; }
+.nav-group { gap:5px !important; }
+.nav-item { min-height:43px; }
+.nav-item svg { width:19px !important; height:19px !important; }
+.nav-item.active { box-shadow:inset 0 1px rgba(255,255,255,.24),0 7px 19px rgba(42,127,255,.10) !important; }
+
+/* Remote Play is its own destination; Streaming is reserved for encoder/quality controls. */
+.remote-layout { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr); gap:18px; align-items:stretch; }
+.remote-hero-card, .remote-pair-card, .remote-device-card { border-radius:18px !important; overflow:hidden; }
+.remote-hero-card { min-height:490px; padding:30px !important; position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; background:linear-gradient(140deg,rgba(199,224,255,.17),rgba(80,111,185,.12),rgba(24,34,83,.23)) !important; }
+.remote-orbit { position:absolute; inset:35px 25px auto; height:230px; display:grid; place-items:center; }
+.remote-orbit-ring { position:absolute; width:220px; height:220px; border:1px solid rgba(118,211,255,.4); border-radius:50%; box-shadow:0 0 0 16px rgba(110,149,255,.035),0 0 0 34px rgba(110,149,255,.03),0 0 55px rgba(45,162,255,.14),inset 0 0 35px rgba(116,124,255,.12); animation:remoteOrbitPulse 8s ease-in-out infinite alternate; }
+.remote-orbit-ring:before,.remote-orbit-ring:after { content:""; position:absolute; inset:18px; border:1px solid rgba(211,237,255,.12); border-radius:50%; transform:rotateX(62deg) rotateZ(21deg); }
+.remote-orbit-ring:after { inset:-13px 29px; transform:rotateX(65deg) rotateZ(-34deg); border-color:rgba(176,152,255,.19); }
+.remote-device-icon,.remote-phone-icon { position:absolute; display:grid; place-items:center; color:#c8f2ff; border:1px solid rgba(226,244,255,.3); background:linear-gradient(135deg,rgba(222,239,255,.18),rgba(89,121,197,.16)); box-shadow:inset 0 1px rgba(255,255,255,.24),0 12px 28px rgba(3,9,30,.19); backdrop-filter:blur(25px); border-radius:17px; }
+.remote-device-icon { width:78px; height:70px; left:calc(50% - 73px); top:80px; }
+.remote-device-icon svg { width:35px; height:35px; }
+.remote-phone-icon { width:55px; height:65px; right:calc(50% - 106px); top:116px; color:#d8caff; border-radius:14px; }
+.remote-phone-icon svg { width:25px; height:25px; }
+.remote-hero-card>.eyebrow-small { margin-bottom:8px; color:#83ddff; }
+.remote-hero-card h2 { font-size:clamp(35px,3vw,48px); line-height:1.03; letter-spacing:-1.7px; font-weight:430; margin:0 0 12px; }
+.remote-hero-card>p { max-width:470px; font-size:14px; line-height:1.7; color:rgba(225,238,255,.75); }
+.remote-hero-status { display:flex; align-items:center; gap:8px; padding-top:20px; margin-top:22px; width:100%; border-top:1px solid rgba(224,240,255,.15); color:rgba(226,239,255,.78); font-size:12px; }
+.remote-hero-status>span { width:3px; height:3px; border-radius:50%; background:rgba(218,235,255,.55); margin:0 4px; }
+.remote-side-stack { display:grid; gap:16px; align-content:start; }
+.remote-pair-card,.remote-device-card { padding:20px !important; }
+.remote-pair-card .panel-head,.remote-device-card .panel-head { margin-bottom:15px; }
+.remote-pair-card .panel-head h3,.remote-device-card .panel-head h3 { font-size:18px !important; }
+.remote-pin-label { font-size:10px; color:rgba(224,237,255,.66); letter-spacing:.8px; }
+.remote-pin { display:flex; align-items:center; gap:13px; margin:9px 0 17px; padding:12px 13px; border-radius:13px; border:1px solid rgba(230,243,255,.26); background:linear-gradient(120deg,rgba(221,237,255,.16),rgba(101,127,202,.13)); box-shadow:inset 0 1px rgba(255,255,255,.19); }
+.remote-pin b { font-size:24px; letter-spacing:2px; font-variant-numeric:tabular-nums; }
+.remote-pin>span { width:4px; height:4px; border-radius:50%; background:rgba(218,234,255,.55); }
+.remote-pin button { margin-left:auto; width:33px; height:33px; display:grid; place-items:center; border-radius:9px; border:1px solid rgba(231,244,255,.22); background:rgba(219,236,255,.1); }
+.remote-pin button svg { width:16px; height:16px; }
+.remote-pair-steps { display:grid; gap:14px; }
+.remote-pair-steps>div { display:flex; align-items:flex-start; gap:11px; }
+.remote-pair-steps>div>i { display:grid; place-items:center; width:25px; height:25px; flex:0 0 auto; border-radius:9px; color:#dff7ff; font-style:normal; font-size:11px; font-weight:700; border:1px solid rgba(211,235,255,.26); background:rgba(123,172,247,.15); }
+.remote-pair-steps span { display:grid; gap:3px; }
+.remote-pair-steps b { font-size:12px; font-weight:630; }
+.remote-pair-steps small { font-size:11px; line-height:1.45; color:rgba(220,234,255,.66); }
+.remote-pair-button { align-self:stretch; margin-top:19px; justify-content:center; }
+.remote-device-row { display:flex; align-items:center; gap:11px; padding:11px 0; border-top:1px solid rgba(229,241,255,.13); }
+.remote-row-icon { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:rgba(181,212,255,.13); color:#bceeff; border:1px solid rgba(226,241,255,.18); }
+.remote-row-icon svg { width:19px; height:19px; }
+.remote-device-row>span:nth-child(2) { display:grid; gap:3px; flex:1; }
+.remote-device-row b { font-size:12px; font-weight:620; }
+.remote-device-row small { font-size:10px; color:rgba(220,234,255,.64); }
+.remote-device-row .neutral-dot { margin-right:5px; }
+.desktop-preview-note { margin-top:12px !important; }
+@keyframes remoteOrbitPulse { from { transform:scale(.97) rotate(-3deg); opacity:.75; } to { transform:scale(1.04) rotate(3deg); opacity:1; } }
+@media (max-width: 1100px) { .remote-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:12px; } .remote-hero-card { min-height:445px; padding:23px !important; } .remote-orbit { transform:scale(.83); transform-origin:top center; } }
+@media (max-width: 850px) { .remote-layout { grid-template-columns:1fr; } .remote-hero-card { min-height:375px; } .remote-orbit { inset:15px 20px auto; height:200px; } .remote-orbit-ring { width:175px; height:175px; } .remote-device-icon { top:63px; } .remote-phone-icon { top:96px; } }
+@media (max-width: 650px) { .sidebar-performance,.sidebar-version { display:none !important; } .sidebar-bottom { gap:10px !important; } .sidebar-anywhere { min-height:44px; } .remote-hero-card { min-height:365px; padding:19px !important; } .remote-hero-card h2 { font-size:35px; } .remote-pin b { font-size:21px; } .remote-pair-card,.remote-device-card { padding:15px !important; } }
+/* Preserve the wide silhouette of a modern twin-stick controller (never a squashed joystick glyph). */
+.mode-switch svg { width: 32px !important; height: 21px !important; }
+.sidebar {
+  background: linear-gradient(165deg,
+    rgba(255, 255, 255, .08) 0%,
+    rgba(70, 95, 160, .16) 35%,
+    rgba(25, 35, 70, .36) 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, .12) !important;
+  backdrop-filter: blur(56px) saturate(160%) brightness(1.03) !important;
+  -webkit-backdrop-filter: blur(56px) saturate(160%) brightness(1.03) !important;
+}
+@media (max-width:650px) { .mode-switch svg { width:28px !important; height:19px !important; } }
+
+/* Soft ambient particle shimmer overlay (pure CSS, no extra DOM). */
+.desktop-shell {
+  --shimmer: radial-gradient(circle at 20% 30%, rgba(140, 180, 255, .04) 0%, transparent 8%),
+             radial-gradient(circle at 75% 60%, rgba(180, 140, 255, .035) 0%, transparent 6%),
+             radial-gradient(circle at 45% 80%, rgba(100, 200, 255, .03) 0%, transparent 7%);
+}
+.desktop-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--shimmer);
+  animation: shimmerDrift 32s ease-in-out infinite alternate;
+  opacity: .7;
+}
+@keyframes shimmerDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); opacity: .55; }
+  50%  { transform: translate3d(-1.5%, 1%, 0) scale(1.03); opacity: .8; }
+  100% { transform: translate3d(1%, -.8%, 0) scale(1.01); opacity: .6; }
+}
+
+/* Card & panel soft lift on hover */
+.connection-card, .quick-card, .controller-promo, .setting-card {
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s, border-color .28s !important;
+}
+.connection-card:hover, .quick-card:hover, .controller-promo:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.2) !important;
+  box-shadow: 0 14px 36px rgba(0,4,20,.28), 0 0 20px rgba(80,140,255,.07) !important;
+}
+
+/* ——— Accent color swatches (6 options) ——— */
+.accent-choices {
+  display: flex !important;
+  gap: 9px !important;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.accent-choices i {
+  display: block !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 3px rgba(6, 12, 28, .85) !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  transition: transform .2s, outline .2s, box-shadow .2s !important;
+}
+.accent-choices i:hover { transform: scale(1.12); }
+.accent-choices i.selected-accent {
+  outline: 2px solid var(--accent, #c2ecff) !important;
+  outline-offset: 3px !important;
+  box-shadow: inset 0 0 0 3px rgba(6,12,28,.85), 0 0 14px var(--accent-glow) !important;
+}
+.accent-choices .accent-cyan    { background: linear-gradient(135deg, #27f4ff, #4ac8ff) !important; }
+.accent-choices .accent-blue    { background: linear-gradient(135deg, #5ee7ff, #4b9dff) !important; }
+.accent-choices .accent-violet  { background: linear-gradient(135deg, #c84bff, #ab8bff) !important; }
+.accent-choices .accent-amber   { background: linear-gradient(135deg, #ffd06b, #ffc067) !important; }
+.accent-choices .accent-emerald { background: linear-gradient(135deg, #7ef0d0, #2ee6a6) !important; }
+.accent-choices .accent-rose    { background: linear-gradient(135deg, #ff9ec8, #ff4d8d) !important; }
+
+/* Accent-tinted interactive elements */
+.nav-item.active {
+  background: linear-gradient(105deg, color-mix(in srgb, var(--accent) 32%, transparent), color-mix(in srgb, var(--accent-2) 22%, transparent), color-mix(in srgb, var(--accent-3) 14%, transparent)) !important;
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.22), 0 6px 22px color-mix(in srgb, var(--accent) 18%, transparent) !important;
+}
+.primary-action,
+button.primary-action {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+  border-color: color-mix(in srgb, var(--accent) 50%, white 20%) !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 28%, transparent), inset 0 1px rgba(255,255,255,.25) !important;
+  color: #06111f !important;
+  font-weight: 650 !important;
+}
+.primary-action:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 38%, transparent), inset 0 1px rgba(255,255,255,.3) !important;
+}
+.mock-toggle.enabled {
+  background: color-mix(in srgb, var(--accent) 45%, transparent) !important;
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent) !important;
+}
+.mock-toggle.enabled:after {
+  background: var(--accent-3) !important;
+  box-shadow: 0 0 8px var(--accent-glow) !important;
+}
+.theme-dot {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3)) !important;
+}
+.mode-switch {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 35%, transparent), color-mix(in srgb, var(--accent-2) 28%, transparent)) !important;
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent) !important;
+  box-shadow: 0 0 18px var(--accent-glow) !important;
+  color: #e8f7ff !important;
+}
+
+
+/* Console-mode launcher: detailed DualSense-style controller artwork inspired by the supplied reference. */
+.mode-switch {
+  width: 48px !important; height: 45px !important; min-width: 48px !important;
+  border-radius: 14px !important;
+  color: #edf0f5 !important;
+  background: linear-gradient(145deg, rgba(238,242,248,.15), rgba(160,168,181,.095) 58%, rgba(50,57,70,.18)) !important;
+  border: 1px solid rgba(237,241,247,.34) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.23), 0 8px 22px rgba(0,0,0,.2) !important;
+}
+.mode-switch:before {
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.095), transparent 52%) !important;
+}
+.mode-switch .mode-controller-art {
+  display: block !important; position: relative !important; z-index: 1 !important;
+  width: 37px !important; height: 26px !important; max-width: none !important;
+  object-fit: contain !important; filter: drop-shadow(0 2px 3px rgba(0,0,0,.26)) !important;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), filter .28s !important;
+}
+.mode-switch:hover {
+  border-color: rgba(245,247,251,.63) !important;
+  background: linear-gradient(145deg, rgba(243,246,251,.23), rgba(180,186,197,.16) 58%, rgba(85,93,108,.18)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.3), 0 10px 25px rgba(0,0,0,.25) !important;
+}
+.mode-switch:hover .mode-controller-art { transform: translateY(-1px) scale(1.05); filter: drop-shadow(0 2px 5px rgba(0,0,0,.33)); }
+.mode-switch:active .mode-controller-art { transform: scale(.96); }
+
+/* Library/Home/Console live game integration + details page */
+.forge-library-card{appearance:none;text-align:left;color:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.09);overflow:hidden;padding:0;min-height:300px}.forge-library-card>img,.forge-library-card>.forge-game-placeholder{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.forge-library-card-copy{display:grid;gap:4px;padding:14px}.forge-library-card-copy b{font-size:15px}.forge-library-card-copy small,.forge-library-card-copy span{color:var(--muted);font-size:12px}.forge-library-card:hover{transform:translateY(-3px);border-color:rgba(74,200,255,.4)}
+.forge-home-game{appearance:none;color:inherit;border:1px solid rgba(255,255,255,.08);padding:0;overflow:hidden;min-width:150px;width:160px;text-align:left;cursor:pointer}.forge-home-game img,.forge-home-game>.forge-game-placeholder{width:100%;height:190px;object-fit:cover;display:block}.forge-home-game>span:last-child{display:grid;gap:3px;padding:10px}.forge-home-game small{color:var(--muted)}.concept-library-row,.game-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}.forge-live-hero .hero-art{background-size:cover;background-position:center}.forge-live-hero .hero-copy{max-width:620px}.forge-live-hero .hero-copy h2{max-width:700px}
+.console-game-rail{display:flex;gap:14px;overflow-x:auto;padding:14px 0}.console-cover{appearance:none;background:rgba(8,15,26,.75);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:0;overflow:hidden;min-width:132px;color:white;cursor:pointer;text-align:left}.console-cover img{display:block;width:132px;height:170px;object-fit:cover}.console-cover small{display:block;padding:9px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.console-cover.is-selected{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}.forge-console-live .console-feature-bg{background-size:cover;background-position:center}
+.forge-game-details-page{padding-bottom:70px}.forge-detail-back{appearance:none;border:0;background:transparent;color:#b8c8dc;font-weight:700;margin:0 0 14px;cursor:pointer}.forge-detail-hero{--detail-hero:none;min-height:560px;position:relative;overflow:hidden;border-radius:26px}.forge-detail-hero-bg{position:absolute;inset:0;background-image:var(--detail-hero);background-size:cover;background-position:center}.forge-detail-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,8,15,.97) 0%,rgba(3,8,15,.82) 40%,rgba(3,8,15,.28) 72%,rgba(3,8,15,.6) 100%),linear-gradient(0deg,rgba(3,8,15,.88),transparent 45%)}.forge-detail-hero-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:560px;padding:54px;max-width:760px}.forge-detail-logo{max-width:300px;max-height:100px;object-fit:contain;object-position:left center;margin-bottom:18px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.5))}.forge-detail-hero h1{font-size:clamp(42px,6vw,76px);line-height:.95;margin:9px 0 18px}.forge-detail-studio{display:flex;align-items:center;gap:12px;margin-bottom:16px}.forge-studio-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent-2),var(--accent));font-weight:900}.forge-detail-studio div{display:grid}.forge-detail-studio small{font-size:10px;color:#9fb0c5;letter-spacing:.12em}.forge-detail-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}.forge-detail-meta span{padding:7px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(4,10,20,.48);font-size:12px}.forge-rating-card{position:absolute;z-index:3;right:28px;top:28px;width:min(320px,35%);display:grid;gap:7px;padding:20px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(5,12,23,.77);backdrop-filter:blur(18px)}.forge-rating-card small{letter-spacing:.14em;color:#91a4ba}.forge-rating-card strong{font-size:20px}.forge-rating-card span{font-size:12px;color:#c3d1df}.forge-detail-copy{display:grid;grid-template-columns:minmax(0,760px) 1fr;gap:30px;padding:42px 18px 18px}.forge-detail-copy h2,.forge-detail-section h2{font-size:28px;margin:6px 0 10px}.forge-detail-copy p{font-size:16px;line-height:1.8;color:#b9c6d5;white-space:pre-line}.forge-detail-section{padding:30px 18px}.forge-shot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.forge-shot-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:17px;border:1px solid rgba(255,255,255,.1)}.forge-req-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.forge-req-grid article{padding:22px}.forge-req-grid small{color:var(--accent);font-weight:800;letter-spacing:.12em}.forge-req-grid p{white-space:pre-line;color:#b9c6d5;line-height:1.65}
+@media(max-width:900px){.forge-rating-card{position:relative;right:auto;top:auto;width:auto;margin:18px}.forge-detail-hero-content{padding:30px}.forge-shot-grid,.forge-req-grid{grid-template-columns:1fr}}
+
+
+/* v6 game-details + performance refinements */
+#desktop-content{scroll-behavior:auto!important;overscroll-behavior:contain;will-change:scroll-position}
+.forge-game-details-page .glass,.forge-game-details-page .panel{backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+.forge-detail-hero{contain:paint}.forge-detail-hero-bg{will-change:auto}.forge-shot-grid img{content-visibility:auto}
+.forge-detail-facts{display:grid;grid-template-columns:minmax(170px,auto) minmax(240px,1fr);gap:12px;margin:4px 0 24px;max-width:720px}
+.forge-detail-facts>div{display:grid;gap:5px;padding:12px 15px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:rgba(5,12,22,.48)}
+.forge-detail-facts small{font-size:10px;letter-spacing:.15em;color:#8fa7c2;font-weight:800}.forge-detail-facts strong{font-size:15px;color:#f1f7ff;line-height:1.35}
+.forge-detail-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.forge-play-large{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:170px;min-height:54px;padding:0 27px;border-radius:15px;background:linear-gradient(135deg,#32d875,#16b95d)!important;color:#03150a!important;font-weight:900;font-size:16px;border:1px solid rgba(129,255,177,.5);box-shadow:0 12px 30px rgba(28,201,101,.28),inset 0 1px rgba(255,255,255,.35)}
+.forge-play-large:hover{filter:brightness(1.08);transform:translateY(-1px)}.forge-play-large svg{width:21px;height:21px}
+.forge-remove-game{min-height:48px;padding:0 18px;border-radius:13px;background:rgba(178,47,65,.14);border:1px solid rgba(255,103,126,.28);color:#ffb3bf;font-weight:750}.forge-remove-game:hover{background:rgba(190,52,72,.24);border-color:rgba(255,120,140,.48)}
+.forge-studio-logo{width:44px;height:44px;border-radius:11px;object-fit:contain;background:rgba(255,255,255,.92);padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+@media(max-width:760px){.forge-detail-facts{grid-template-columns:1fr}.forge-play-large{width:100%}}
+
+
+/* v7 translucent glass, GPU compositing and artwork alignment */
+:root{--forge-glass-alpha:.105;--forge-glass-strong-alpha:.16}
+html,body,#app,.desktop-shell,.console-shell{background-color:transparent!important}
+.glass,.panel.glass,.library-toolbar.glass,.setting-card.glass,.connection-card.glass,.quick-card.glass,.controller-promo.glass,.system-panel.glass,.session-panel.glass,.stream-card.glass,.network-card.glass{
+  background:linear-gradient(145deg,rgba(214,232,255,.105),rgba(94,127,196,.075) 42%,rgba(17,27,66,.15))!important;
+  border-color:rgba(236,247,255,.24)!important;
+  backdrop-filter:blur(26px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(155%)!important;
+}
+.sidebar{background:linear-gradient(150deg,rgba(178,207,255,.105),rgba(76,105,176,.09) 45%,rgba(12,22,57,.17))!important;backdrop-filter:blur(30px) saturate(155%)!important;-webkit-backdrop-filter:blur(30px) saturate(155%)!important}
+.desktop-topbar{background:linear-gradient(100deg,rgba(205,227,255,.075),rgba(87,115,185,.055))!important;backdrop-filter:blur(24px) saturate(150%)!important;-webkit-backdrop-filter:blur(24px) saturate(150%)!important}
+/* Keep high-cost backgrounds on compositor layers. */
+#desktop-content,.featured-game,.concept-banner,.console-feature,.console-background,.forge-detail-hero,.hero-art,.console-feature-bg{transform:translateZ(0);backface-visibility:hidden}
+.hero-art,.console-feature-bg,.forge-detail-hero-bg{will-change:transform,opacity}
+/* Pixel-tight portrait artwork: no baseline gap, no tile drift, consistent crop. */
+.forge-library-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:hidden!important;contain:paint}
+.forge-library-card>img,.forge-library-card>.forge-game-placeholder{display:block!important;width:100%!important;max-width:none!important;aspect-ratio:3/4!important;height:auto!important;object-fit:cover!important;object-position:50% 18%!important;margin:0!important;border:0!important;border-radius:0!important;flex:0 0 auto!important}
+.forge-library-card-copy{flex:1 1 auto;width:100%;box-sizing:border-box}
+.forge-home-game{display:flex!important;flex-direction:column!important;overflow:hidden!important;contain:paint}
+.forge-home-game img,.forge-home-game>.forge-game-placeholder{display:block!important;width:100%!important;height:auto!important;aspect-ratio:3/4!important;object-fit:cover!important;object-position:50% 18%!important;margin:0!important;flex:0 0 auto!important}
+.console-cover{display:flex!important;flex-direction:column!important;overflow:hidden!important;contain:paint}
+.console-cover img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:3/4!important;object-fit:cover!important;object-position:50% 18%!important;margin:0!important}
+.forge-shot-grid img{display:block;transform:translateZ(0)}
+
+
+/* v9 stability + internal glass pass. The native app window stays opaque. */
+html,body,#app,.desktop-shell{background-color:#071126!important}
+.desktop-shell,.console-shell{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* Glass exists inside the window, not through to Windows behind it. */
+.glass,.panel.glass,.library-toolbar.glass,.setting-card.glass,.connection-card.glass,.quick-card.glass,.controller-promo.glass,.system-panel.glass,.session-panel.glass,.stream-card.glass,.network-card.glass,.console-tile,.console-overlay-card{
+  background:linear-gradient(135deg,rgba(184,211,255,.14),rgba(66,92,153,.12) 48%,rgba(14,27,61,.24))!important;
+  border-color:rgba(220,238,255,.22)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.16),0 12px 30px rgba(0,4,20,.18)!important;
+  backdrop-filter:blur(14px) saturate(135%)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(135%)!important;
+}
+.sidebar,.desktop-topbar{backdrop-filter:blur(16px) saturate(135%)!important;-webkit-backdrop-filter:blur(16px) saturate(135%)!important}
+.console-selected-badge,.console-feature-actions button{backdrop-filter:blur(8px) saturate(125%)!important;-webkit-backdrop-filter:blur(8px) saturate(125%)!important}
+
+/* Console layout stays geometrically stable regardless of library size. */
+.console-game-stage{grid-template-columns:minmax(390px,42%) minmax(0,1fr)!important;gap:18px!important;align-items:end!important;min-height:370px!important}
+.console-feature{width:100%!important;height:clamp(315px,42vh,410px)!important;min-height:315px!important;transform:none!important}
+.console-feature-content{padding:22px 24px 20px!important}
+.console-feature-title{margin-top:auto!important;margin-bottom:18px!important;text-align:left!important;max-width:min(620px,92%)!important}
+.console-feature-title h1{font-size:clamp(28px,3vw,48px)!important;line-height:1.02!important;letter-spacing:.01em!important;font-weight:800!important;text-transform:none!important;overflow-wrap:anywhere!important;word-break:normal!important}
+.console-game-info{display:flex;flex-wrap:wrap;gap:7px 13px;margin-top:12px;color:#c6ddf2;font-size:clamp(9px,.82vw,12px);line-height:1.35}
+.console-game-info span{display:inline-flex;align-items:center;min-width:0;max-width:100%}
+.console-game-info span+span:before{content:'•';margin-right:13px;color:#66d8ff}
+.console-feature-actions{max-width:430px!important;grid-template-columns:minmax(150px,1fr) minmax(150px,1fr)!important}
+.console-index{display:none!important}
+.console-game-rail{height:clamp(210px,30vh,285px)!important;align-self:end!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important}
+.console-game-rail::-webkit-scrollbar{display:none!important}
+.console-cover{min-width:145px!important;height:100%!important;display:flex!important;flex-direction:column!important;background:rgba(5,13,27,.52)!important}
+.console-cover img{width:100%!important;height:auto!important;aspect-ratio:3/4!important;object-fit:cover!important;object-position:center top!important;flex:0 0 auto!important}
+.console-cover small{font-size:11px!important;line-height:1.25!important;white-space:normal!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;padding:9px 10px!important}
+
+/* Real game art wins over the default rotating wallpaper inside a live Console card. */
+.forge-console-live .console-feature-bg{background-image:var(--console-hero,var(--forge-empty-wallpaper,url('assets/backgrounds/space-horizon.jpg'))) !important;background-size:cover!important;background-position:center 35%!important;transform:none!important;filter:none!important}
+.forge-console-live .console-feature-shade{background:linear-gradient(90deg,rgba(2,10,22,.93) 0%,rgba(2,10,22,.66) 47%,rgba(2,10,22,.18) 78%),linear-gradient(0deg,rgba(2,10,22,.9),transparent 55%)!important}
+
+/* Remove layout-thrashing visual effects while keeping the same look. */
+.console-shell.active .console-feature,.console-shell.active .console-cover,.console-shell.active .console-tile{animation:none!important}
+#desktop-content,.featured-game,.concept-banner,.console-feature,.console-background,.forge-detail-hero,.hero-art,.console-feature-bg{transform:none!important;backface-visibility:visible!important}
+.hero-art,.console-feature-bg,.forge-detail-hero-bg{will-change:auto!important}
+.console-feature,.console-cover,.console-tile,.forge-library-card,.forge-home-game{contain:layout paint style}
+.console-cover:hover{transform:none!important}
+.desktop-shell:before{filter:saturate(105%) brightness(.64) contrast(1.03)!important}
+
+@media(max-width:900px){
+  .console-game-stage{grid-template-columns:minmax(280px,48%) minmax(0,1fr)!important;min-height:300px!important}
+  .console-feature{height:300px!important;min-height:300px!important}
+  .console-feature-title h1{font-size:clamp(23px,4vw,36px)!important}
+}
+@media(max-width:650px){
+  .console-game-stage{display:flex!important;flex-direction:column!important;min-height:0!important}
+  .console-feature{height:270px!important;min-height:270px!important}
+  .console-game-rail{width:100%!important;height:160px!important}
+}
+
+
+/* v10 detail/readability/performance pass */
+.forge-about-review{grid-template-columns:minmax(0,1fr) minmax(300px,390px)!important;align-items:start!important;gap:26px!important}
+.forge-about-copy{min-width:0}.forge-review-card{position:sticky;top:18px;display:grid;gap:14px;padding:18px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(145deg,rgba(13,24,43,.88),rgba(7,15,29,.92));box-shadow:0 16px 42px rgba(0,0,0,.22)}
+.forge-review-card-head{display:grid;gap:8px}.forge-review-card-head>span{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.15em;color:#9db0c7}.forge-review-card-head>span i,.forge-review-row>i{width:9px;height:9px;border-radius:50%;background:#7f91a7;box-shadow:0 0 12px currentColor}.forge-review-card.good .forge-review-card-head>span i,.forge-review-row.good>i{background:#39df83;color:#39df83}.forge-review-card.mid .forge-review-card-head>span i,.forge-review-row.mid>i{background:#f6c84b;color:#f6c84b}.forge-review-card.bad .forge-review-card-head>span i,.forge-review-row.bad>i{background:#ff5b6e;color:#ff5b6e}.forge-review-card-head strong{font-size:18px;line-height:1.35}.forge-review-list{display:grid;gap:8px}.forge-review-row{display:grid;grid-template-columns:30px 1fr 10px;gap:10px;align-items:center;padding:9px 10px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.035)}.forge-review-row span{display:grid;gap:2px}.forge-review-row b{font-size:12px}.forge-review-row small{font-size:11px;color:#aab9ca}.forge-review-source-logo{width:28px;height:28px;object-fit:contain;border-radius:7px}.forge-review-empty{color:#aab9ca;font-size:12px;padding:10px}
+.forge-req-grid{align-items:start!important}.forge-req-card{padding:20px!important}.forge-req-card>small{display:block;margin-bottom:12px}.forge-req-card dl{display:grid;gap:0;margin:0}.forge-req-card dl>div{display:grid;grid-template-columns:minmax(92px,120px) 1fr;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}.forge-req-card dl>div:first-child{border-top:0}.forge-req-card dt{font-size:11px;font-weight:800;color:#93a9c1}.forge-req-card dd{margin:0;font-size:12.5px;line-height:1.5;color:#d2dce8}
+.forge-home-game em{font-style:normal;font-size:10px;color:#7f94ac;margin-top:3px}.forge-no-recent{padding:18px 20px;display:grid;gap:4px;min-width:280px}.forge-no-recent small{color:#8fa3bb}
+.forge-detail-section{content-visibility:auto;contain-intrinsic-size:560px}.forge-shot-grid img{decoding:async}.forge-game-details-page{scroll-behavior:auto}.forge-detail-hero,.forge-detail-copy,.forge-detail-section{transform:none!important;will-change:auto!important}.forge-detail-shade{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.forge-review-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.console-game-rail{scroll-snap-type:x mandatory;scroll-padding-inline:12px;overscroll-behavior-x:contain}.console-cover{scroll-snap-align:center;transition:border-color .12s ease,box-shadow .12s ease!important}.console-cover:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:900px){.forge-about-review{grid-template-columns:1fr!important}.forge-review-card{position:relative;top:auto}.forge-req-card dl>div{grid-template-columns:1fr;gap:4px}}
+\n\n/* v11 stability / console / performance fixes */\n.featured-game .hero-copy,.featured-game .hero-kicker,.featured-game h2,.featured-game p{font-family:var(--font-body,var(--font))!important}\n.console-feature-title h1,.console-game-info,.console-cover small{font-family:var(--font-body,var(--font))!important;font-kerning:normal!important}\n.console-feature-title h1{letter-spacing:0!important;overflow-wrap:normal!important;word-break:normal!important;text-wrap:balance}\n.forge-console-live .console-feature-bg{background-position:50% 50%!important;background-size:cover!important}\n.forge-detail-hero-bg{background-position:50% 50%!important;background-size:cover!important}\n.console-game-stage{grid-template-columns:minmax(430px,46%) minmax(0,1fr)!important;align-items:center!important}\n.console-game-rail{position:relative!important;z-index:8!important;pointer-events:auto!important;scroll-behavior:smooth!important;scroll-snap-type:x proximity!important;touch-action:pan-x!important}\n.console-cover{pointer-events:auto!important;position:relative!important;z-index:9!important;flex:0 0 154px!important;min-width:154px!important;cursor:pointer!important}\n.console-cover:focus-visible{outline:2px solid var(--accent)!important;outline-offset:4px!important}\n.console-feature-actions{position:relative!important;z-index:12!important}\n.console-view,.console-play{pointer-events:auto!important;cursor:pointer!important}\n/* Preserve glass appearance but keep blur cheap enough for integrated GPUs. */\n.glass,.panel,.quick-card,.side-card,.console-tile,.console-feature,.forge-review-card,.forge-req-card{backdrop-filter:blur(9px) saturate(125%)!important;-webkit-backdrop-filter:blur(9px) saturate(125%)!important}\n.sidebar,.desktop-topbar{backdrop-filter:blur(10px) saturate(125%)!important;-webkit-backdrop-filter:blur(10px) saturate(125%)!important}\n.console-feature,.console-cover,.forge-home-game,.forge-library-card{transition:border-color .12s ease,box-shadow .12s ease!important}\n.console-feature-bg,.forge-detail-hero-bg,.hero-art{will-change:auto!important;transform:none!important}\n.console-game-rail,.console-feature,.forge-detail-hero{contain:layout paint!important}\n@media (prefers-reduced-motion: no-preference){.console-game-rail{scroll-behavior:smooth!important}}\n
+
+/* v12 console determinism + performance */
+.console-game-stage.forge-console-single{grid-template-columns:minmax(0,720px)!important;justify-content:start!important;gap:0!important}
+.console-game-stage.forge-console-single .console-feature{width:min(100%,720px)!important}
+.console-game-stage.forge-console-single .console-game-rail{display:none!important}
+.console-game-stage.forge-console-multiple{grid-template-columns:minmax(420px,46%) minmax(0,1fr)!important}
+.console-feature-bg{background-position:50% 50%!important;background-size:cover!important;background-repeat:no-repeat!important}
+.console-feature-title h1{font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif!important;font-feature-settings:"kern" 1!important;font-kerning:normal!important;letter-spacing:0!important;line-height:1.04!important;text-wrap:pretty!important}
+.console-game-info,.console-cover small{font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif!important}
+.console-cover{pointer-events:auto!important;user-select:none!important}
+.console-cover img{object-position:50% 20%!important}
+.console-feature,.console-cover,.console-tile{animation:none!important;will-change:auto!important}
+.console-game-rail{scroll-behavior:auto!important;contain:layout paint!important}
+.glass,.panel,.quick-card,.side-card,.console-tile,.console-feature,.forge-review-card,.forge-req-card{backdrop-filter:blur(6px) saturate(118%)!important;-webkit-backdrop-filter:blur(6px) saturate(118%)!important}
+.console-feature-shade{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.forge-about-review:not(:has(.forge-review-card)){grid-template-columns:1fr!important}
+
+/* v12 live AI Patcher */
+.ai-patcher-live{align-items:stretch}.ai-patch-textarea{width:100%;min-height:190px;resize:vertical;border:1px solid rgba(120,170,235,.25);border-radius:14px;background:rgba(5,12,26,.62);color:#edf7ff;padding:16px;font:500 13px/1.55 "Segoe UI",system-ui,sans-serif;outline:none}.ai-patch-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.ai-workspace-card,.ai-provider-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:13px 14px;border:1px solid rgba(135,177,232,.18);border-radius:12px;background:rgba(4,12,26,.42)}.ai-workspace-card>span,.ai-provider-row>span{min-width:0;display:grid;gap:4px}.ai-workspace-card small,.ai-provider-row small{font-size:9px;letter-spacing:.12em;color:#7f9bbb}.ai-workspace-card b,.ai-provider-row b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}.ai-workspace-card>div{display:flex;gap:8px;flex:0 0 auto}.ai-proposal,.ai-checks{margin-top:18px}.ai-proposal-head,.ai-checks{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.ai-proposal-files{display:grid;gap:8px;margin-top:14px}.ai-proposal-files details{border:1px solid rgba(126,168,226,.18);border-radius:10px;background:rgba(4,11,24,.45);overflow:hidden}.ai-proposal-files summary{cursor:pointer;padding:11px 13px;font-weight:700}.ai-proposal-files summary small{display:block;margin-top:3px;color:#90a6c0;font-weight:500}.ai-proposal-files pre,.ai-check-output{margin:0;padding:14px;max-height:360px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#050a13;color:#cfe5ff;font:11px/1.5 Consolas,monospace}.ai-proposal-actions,.ai-dialog-actions,.ai-check-buttons{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}.ai-checks{display:block}.ai-check-buttons{justify-content:flex-start;flex-wrap:wrap}.outline-button.danger{border-color:rgba(255,85,125,.38);color:#ff9bb6}.ai-model-dialog{width:min(560px,calc(100vw - 32px));border:1px solid rgba(129,180,244,.28);border-radius:18px;padding:0;background:#0b1424;color:#edf7ff;box-shadow:0 30px 100px rgba(0,0,0,.65)}.ai-model-dialog::backdrop{background:rgba(0,5,14,.68);backdrop-filter:blur(4px)}.ai-model-dialog form{padding:20px}.ai-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}.ai-dialog-head h3{margin:4px 0 0}.ai-model-dialog .setting-select,.ai-key-input{width:100%;margin:6px 0 14px;background:#07101d;border:1px solid rgba(126,174,235,.22);color:#f2f7ff;border-radius:10px;padding:11px 12px}.ai-key-input{font:12px Consolas,monospace}
+
+/* FORGE Engineer: app-only conversational coding assistant */
+.forge-ai-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:stretch;margin-top:4px}.forge-ai-chat{min-height:650px;display:flex;flex-direction:column;padding:0;overflow:hidden}.forge-ai-chat-head{height:72px;padding:0 20px;border-bottom:1px solid rgba(128,174,235,.16);display:flex;align-items:center;justify-content:space-between;background:rgba(8,16,35,.38)}.forge-ai-chat-head>div{display:flex;align-items:center;gap:11px}.forge-ai-chat-head b{display:block;font-size:14px}.forge-ai-chat-head small{display:block;color:#8fa7c8;margin-top:2px}.forge-ai-online{width:10px;height:10px;border-radius:50%;background:#37e59a;box-shadow:0 0 14px rgba(55,229,154,.65)}.forge-ai-messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin}.ai-msg{display:flex;gap:10px;max-width:88%}.ai-msg.user{align-self:flex-end;flex-direction:row-reverse}.ai-avatar{width:31px;height:31px;flex:0 0 31px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800;background:linear-gradient(135deg,#43c7ff,#8a63ff);color:#06111d}.ai-msg.user .ai-avatar{background:rgba(123,166,230,.18);color:#dceaff;border:1px solid rgba(135,177,239,.2)}.ai-bubble{padding:12px 14px;border:1px solid rgba(126,170,232,.18);border-radius:5px 15px 15px 15px;background:rgba(10,22,47,.64);box-shadow:0 12px 35px rgba(0,0,0,.12)}.ai-msg.user .ai-bubble{border-radius:15px 5px 15px 15px;background:linear-gradient(135deg,rgba(42,129,212,.25),rgba(112,74,194,.22))}.ai-bubble p{margin:0;color:#dfeafa;font-size:13px;line-height:1.62}.ai-msg.thinking .ai-bubble{opacity:.66}.forge-ai-composer{margin:0 18px 10px;padding:10px;border:1px solid rgba(127,177,241,.23);border-radius:16px;background:rgba(4,11,25,.72);display:flex;align-items:flex-end;gap:10px}.forge-ai-composer textarea{flex:1;min-height:58px;max-height:150px;resize:none;border:0;background:transparent;color:#eef7ff;outline:0;font:500 13px/1.5 "Segoe UI",system-ui,sans-serif;padding:7px}.forge-ai-composer .primary-action{min-width:92px}.forge-ai-hint{display:flex;justify-content:space-between;padding:0 22px 15px;color:#6f88aa;font-size:10px}.forge-ai-side{display:flex;flex-direction:column;gap:18px}.ai-status-card{padding:18px}.ai-status-card h3{margin:4px 0 8px}.ai-status-card p{font-size:12px;line-height:1.55;color:#94a8c6}.ai-scope-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid rgba(126,170,232,.12);font-size:11px}.ai-scope-row span{display:flex;gap:7px;align-items:center;color:#a8bad3}.ai-scope-row svg{width:14px;height:14px}.ai-scope-row b{color:#75e6b6}.ai-side-actions{display:grid;gap:9px;margin-top:10px}.ai-chat-proposal{margin:0 18px 12px;padding:14px;border:1px solid rgba(91,201,255,.24);border-radius:14px;background:rgba(8,25,47,.88);max-height:330px;overflow:auto}.ai-chat-proposal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ai-chat-proposal-head b{display:block;font-size:13px;margin-top:3px}.ai-proposal-files details{border-top:1px solid rgba(124,170,229,.13);padding:9px 0}.ai-proposal-files summary{cursor:pointer;font-size:11px;font-weight:700;color:#cfe5ff}.ai-proposal-files summary small{display:block;font-weight:400;color:#7e98ba;margin-top:3px}.ai-proposal-files pre{max-height:230px;overflow:auto;white-space:pre-wrap;font:10px/1.45 Consolas,monospace;color:#bcd0e8;background:rgba(0,0,0,.2);padding:10px;border-radius:9px}.ai-proposal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.ai-inline-restart{display:block;margin-top:10px}.ai-model-dialog{max-width:480px}.ai-key-input{width:100%;border:1px solid rgba(120,170,235,.25);border-radius:10px;background:#081226;color:#edf7ff;padding:12px;outline:0}@media(max-width:1100px){.forge-ai-layout{grid-template-columns:1fr}.forge-ai-side{display:grid;grid-template-columns:1fr 1fr}.forge-ai-chat{min-height:590px}}@media(max-width:760px){.forge-ai-side{grid-template-columns:1fr}.forge-ai-hint{display:none}.ai-msg{max-width:96%}}
+
+/* v15 targeted AI selector */
+.ai-target-toolbar{display:flex;align-items:end;gap:10px;padding:12px 18px;border-bottom:1px solid rgba(128,174,235,.13);background:rgba(7,15,31,.46)}
+.ai-target-toolbar label{display:grid;gap:5px;min-width:230px}.ai-target-toolbar label>span{font-size:9px;letter-spacing:.16em;color:#6f8bad;font-weight:800}
+.ai-target-toolbar .setting-select{height:36px;min-width:230px}.ai-target-toolbar .outline-button{height:36px;white-space:nowrap}
+.ai-element-target{margin:10px 18px 0;padding:10px 12px;border:1px solid rgba(70,205,255,.26);border-radius:11px;background:rgba(22,91,126,.12);display:grid;gap:3px}
+.ai-element-target b{font:600 11px/1.35 Consolas,monospace;color:#d9efff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ai-element-target small{color:#8ca8c8;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-pick-outline{position:fixed;z-index:999998;pointer-events:none;border:2px solid #38cfff;border-radius:8px;background:rgba(56,207,255,.08);box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 24px rgba(56,207,255,.2)}
+.ai-pick-banner{position:fixed;z-index:999999;top:14px;left:50%;transform:translateX(-50%);pointer-events:none;background:rgba(5,13,29,.96);border:1px solid rgba(86,205,255,.35);border-radius:12px;padding:10px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:flex;align-items:center;gap:12px;color:#eff9ff}
+.ai-pick-banner span{font-size:10px;color:#8ca9c8}.ai-element-pick-active{cursor:crosshair!important}.ai-element-pick-active *{cursor:crosshair!important}
+@media(max-width:850px){.ai-target-toolbar{flex-wrap:wrap}.ai-target-toolbar label,.ai-target-toolbar .setting-select{min-width:100%;width:100%}}
+
+
+/* v16 console-native game details + authoritative hero art */
+.forge-console-live .console-feature-bg{background-image:var(--console-hero,var(--forge-empty-wallpaper,url('assets/backgrounds/space-horizon.jpg'))) !important;background-position:center center!important;background-size:cover!important}
+.console-full-game-detail{display:grid;gap:18px;padding-bottom:18px}.console-detail-hero{position:relative;min-height:330px;border-radius:18px;overflow:hidden;border:1px solid rgba(105,186,255,.24);isolation:isolate;background:#07111f}.console-detail-hero-image{position:absolute;inset:0;background-image:var(--console-detail-hero);background-size:cover;background-position:center center;z-index:-2}.console-detail-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,9,18,.94) 0%,rgba(2,9,18,.68) 42%,rgba(2,9,18,.12) 78%),linear-gradient(0deg,rgba(2,9,18,.92),transparent 52%);z-index:-1}.console-detail-hero-copy{position:absolute;left:28px;right:210px;bottom:26px}.console-detail-hero-copy h2{font:800 clamp(28px,3vw,48px)/.98 "Segoe UI",system-ui,sans-serif;margin:8px 0 13px;letter-spacing:-1.2px}.console-detail-meta{display:flex;gap:8px;flex-wrap:wrap}.console-detail-meta span{padding:6px 9px;border:1px solid rgba(130,198,255,.18);border-radius:999px;background:rgba(6,20,38,.62);font-size:10px;color:#c9e6ff}.console-detail-actions{display:flex;gap:9px;margin-top:16px}.console-detail-cover{position:absolute;right:25px;bottom:24px;width:150px;height:210px;object-fit:cover;object-position:center;border-radius:12px;box-shadow:0 20px 45px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.16)}.console-detail-section{padding:17px 18px;border:1px solid rgba(120,180,235,.15);border-radius:14px;background:rgba(6,16,31,.5)}.console-detail-about p{margin:9px 0 0;color:#bfd0e4;line-height:1.65;font-size:12px}.console-detail-reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}.console-detail-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.console-detail-shots img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:10px}.console-detail-req-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.console-detail-req-grid .forge-req-card{margin:0}@media(max-width:900px){.console-detail-hero-copy{right:28px}.console-detail-cover{display:none}.console-detail-shots,.console-detail-req-grid{grid-template-columns:1fr}}
+
+
+/* v17: Console game description is intentionally roomy and readable. */
+.console-full-game-detail .console-detail-about{
+  padding:24px 26px !important;
+}
+.console-full-game-detail .console-detail-about p{
+  max-width:1100px !important;
+  margin:12px 0 0 !important;
+  font-size:15px !important;
+  line-height:1.78 !important;
+  letter-spacing:0 !important;
+  color:#c9d7e7 !important;
+  white-space:pre-line !important;
+  text-wrap:pretty;
+}
+.console-full-game-detail .console-detail-about .eyebrow-small{
+  font-size:11px !important;
+  letter-spacing:.11em !important;
+}
+@media (max-width:900px){
+  .console-full-game-detail .console-detail-about{
+    padding:20px !important;
+  }
+  .console-full-game-detail .console-detail-about p{
+    font-size:14px !important;
+    line-height:1.72 !important;
+  }
+}
+
+
+/* v18 — Xbox + PlayStation controller cards and live detection */
+.controller-device-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
+.controller-device-card{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(0,1.4fr);gap:18px;align-items:center;min-height:190px;padding:18px 20px;overflow:hidden}
+.controller-device-art{height:140px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 18px 24px rgba(0,0,0,.26))}
+.controller-device-art svg,.controller-device-art img{width:100%;height:100%;object-fit:contain;object-position:center}
+.controller-device-art svg{fill:rgba(235,244,255,.92);stroke:rgba(18,31,50,.72);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.controller-device-art svg .detail{fill:none;stroke:rgba(24,42,68,.9)}
+.controller-device-copy{min-width:0}
+.controller-device-copy h3{font-size:19px;letter-spacing:-.02em;margin:4px 0 7px}
+.controller-device-copy p{margin:0 0 14px;max-width:52ch;color:var(--muted);line-height:1.55;font-size:12px}
+.controller-device-status{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11px}
+.controller-device-status b{font-weight:750}
+.controller-status-dot{width:8px;height:8px;border-radius:50%;background:#6c7480;box-shadow:0 0 0 3px rgba(108,116,128,.12)}
+.controller-device-card.is-connected{border-color:rgba(70,220,141,.42);box-shadow:inset 0 0 0 1px rgba(70,220,141,.08),0 12px 34px rgba(0,0,0,.15)}
+.controller-device-card.is-connected .controller-status-dot{background:#46dc8d;box-shadow:0 0 0 3px rgba(70,220,141,.15),0 0 16px rgba(70,220,141,.32)}
+.controller-device-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted-2);font-size:10px}
+@media(max-width:900px){.controller-device-grid{grid-template-columns:1fr}.controller-device-card{grid-template-columns:150px minmax(0,1fr)}}
+@media(max-width:620px){.controller-device-card{grid-template-columns:1fr}.controller-device-art{height:110px}}
+
+/* v19 — real Xbox + PlayStation controller preview replaces generic gamepad illustration */
+.real-controller-preview{min-height:500px}
+.real-controller-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:center;min-height:320px;flex:1;padding:18px 8px 22px;background:radial-gradient(ellipse at center,rgba(42,141,219,.10),transparent 67%)}
+.real-controller-choice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;padding:18px 12px 14px;border:1px solid rgba(115,174,228,.12);border-radius:18px;background:linear-gradient(160deg,rgba(21,47,72,.38),rgba(5,19,34,.16));transition:border-color .18s ease,background .18s ease,opacity .18s ease}
+.real-controller-choice img{display:block;width:min(100%,330px);height:190px;object-fit:contain;object-position:center;filter:drop-shadow(0 24px 26px rgba(0,0,0,.34))}
+.real-controller-choice span{font-size:11px;font-weight:800;letter-spacing:.7px;color:#b9d2e9}
+.real-controller-choice.is-connected{border-color:rgba(70,220,141,.46);background:linear-gradient(160deg,rgba(25,82,73,.32),rgba(5,24,33,.18));box-shadow:inset 0 0 0 1px rgba(70,220,141,.08)}
+.real-controller-choice.is-connected span{color:#8cf1be}
+@media(max-width:900px){.real-controller-stage{grid-template-columns:1fr}.real-controller-choice img{height:145px}}
+
+
+/* Controls page: real controller artwork with invisible, accurately positioned input targets */
+.controller-map-shell{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:16px;align-items:stretch;margin-bottom:16px}
+.single-controller-preview{min-height:540px;padding:21px;display:flex;flex-direction:column;position:relative;z-index:2}
+.single-controller-stage{position:relative;min-height:390px;flex:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(54,145,226,.10),transparent 66%);overflow:visible}
+.controller-art{position:relative;isolation:isolate;width:min(100%,370px);aspect-ratio:1/1;flex:0 1 auto}
+.single-controller-stage[data-family="playstation"] .controller-art{width:min(100%,370px)}
+.single-controller-stage[data-family="xbox"] .controller-art{width:min(100%,370px)}
+.controller-art>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 20px 25px rgba(0,0,0,.32));pointer-events:none;user-select:none}
+.controller-hotspot{position:absolute;z-index:4;width:6.2%;height:auto;aspect-ratio:1/1;padding:0;border:0;border-radius:50%;outline:0;background:transparent;box-shadow:none;transform:translate(-50%,-50%);cursor:pointer;transition:transform .12s ease,background .12s ease,box-shadow .12s ease}
+.controller-hotspot::after{content:none}
+.controller-hotspot:hover,.controller-hotspot.is-selected,.controller-hotspot:focus-visible{background:rgba(94,211,255,.13);box-shadow:0 0 17px 5px rgba(78,196,255,.25)}
+.controller-hotspot.is-pressed{transform:translate(-50%,-50%) scale(.91);background:rgba(72,238,157,.22);box-shadow:0 0 18px 6px rgba(72,238,157,.42)}
+.controller-hotspot.face{width:6.4%}
+.controller-hotspot.shoulder,.controller-hotspot.trigger{width:7.2%;height:auto;aspect-ratio:1.28/1;border-radius:14px}
+.controller-hotspot.center{width:6.2%;aspect-ratio:1.65/1;border-radius:10px}
+.controller-hotspot.stick{width:10%;aspect-ratio:1;border-radius:50%}
+.controller-hotspot.dpad{width:5.4%;aspect-ratio:1;border-radius:8px}
+/* Xbox image: button centers measured against the source image's square canvas. */
+.single-controller-stage[data-family="xbox"] .controller-hotspot.face{width:5.2%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.face.south{left:71.7%;top:42.5%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.face.east{left:77.5%;top:37.3%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.face.west{left:65.8%;top:36.5%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.face.north{left:71.7%;top:31.5%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.shoulder.l1{left:28.2%;top:25.4%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.shoulder.r1{left:71.8%;top:25.4%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.trigger.l2{left:28.0%;top:22.7%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.trigger.r2{left:72.0%;top:22.7%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.center.select{left:43.9%;top:36.2%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.center.start{left:56.0%;top:36.0%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.stick.left-stick{left:23.8%;top:35.7%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.stick.right-stick{left:60.5%;top:53.9%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.dpad.up{left:35.2%;top:46.7%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.dpad.down{left:35.4%;top:54.5%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.dpad.left{left:31.3%;top:50.6%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.dpad.right{left:39.1%;top:50.6%}
+/* DualSense image: separate measured layout, including the PlayStation symbol cluster. */
+.single-controller-stage[data-family="playstation"] .controller-hotspot.face.south{left:75.8%;top:45.9%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.face.east{left:82.2%;top:39.4%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.face.west{left:70.2%;top:38.8%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.face.north{left:75.8%;top:32.4%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.shoulder.l1{left:32.3%;top:26.0%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.shoulder.r1{left:67.7%;top:26.0%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.trigger.l2{left:29.7%;top:22.2%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.trigger.r2{left:70.3%;top:22.2%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.center.select{left:31.0%;top:29.4%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.center.start{left:69.2%;top:29.4%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.stick.left-stick{left:37.7%;top:54.4%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.stick.right-stick{left:62.2%;top:54.4%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.dpad.up{left:23.8%;top:34.5%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.dpad.down{left:23.8%;top:46.5%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.dpad.left{left:17.8%;top:40.5%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.dpad.right{left:29.8%;top:40.5%}
+.controller-help{margin-left:auto;color:#6f8daa;font-size:9px}.status-dot.controller-connected{background:#4ce193!important;box-shadow:0 0 12px rgba(76,225,147,.55)!important}
+.controller-mapping-panel{position:relative;z-index:2;min-height:540px;padding:21px;display:flex;flex-direction:column}.mapping-instruction{font-size:11px;line-height:1.6;color:#8fa9c3;margin:2px 0 16px}
+.mapping-target-box{width:100%;min-height:120px;padding:18px;border:1px solid rgba(92,199,255,.20);border-radius:15px;background:linear-gradient(145deg,rgba(20,65,96,.22),rgba(7,22,38,.35));color:#d9ecff;text-align:left;display:grid;gap:7px;cursor:pointer;transition:background .15s ease,box-shadow .15s ease}
+.mapping-target-box:disabled{cursor:default;opacity:.56}.mapping-target-box:not(:disabled):hover,.mapping-target-box.is-listening{background:rgba(31,112,153,.22);box-shadow:0 0 0 4px rgba(89,213,255,.07)}
+.mapping-target-box .mapping-target-control{font-size:9px;letter-spacing:.14em;color:#61d6ff;font-weight:850}.mapping-target-box strong{font-size:16px}.mapping-target-box small{color:#7f9bb8;line-height:1.45}.mapping-target-box.is-listening strong{color:#85f2ba}
+.mapping-actions{display:flex;align-items:center;gap:10px;margin:12px 0}.mapping-actions span{font-size:9px;color:#7895b2;line-height:1.4}.controller-mapping-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:auto;padding-right:3px}.mapping-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border:1px solid rgba(116,177,232,.12);border-radius:9px;background:rgba(8,24,42,.4);color:#a9c5de;cursor:pointer}.mapping-chip:hover{border-color:rgba(90,204,255,.3);background:rgba(16,56,81,.42)}.mapping-chip span{font-size:9px;font-weight:800}.mapping-chip kbd{font:800 8px/1 Consolas,monospace;color:#d8edff;background:rgba(87,156,217,.1);padding:4px 5px;border-radius:5px}
+.controls-secondary{grid-template-columns:1fr 1fr;margin-top:0}
+@media(max-width:980px){.controller-map-shell{grid-template-columns:1fr}.single-controller-preview,.controller-mapping-panel{min-height:auto}.single-controller-stage{min-height:330px}.controller-art{width:min(100%,300px)!important}.controls-secondary{grid-template-columns:1fr}}
+@media(max-width:620px){.single-controller-stage{min-height:280px}.controller-art{width:min(100%,250px)!important}.controller-hotspot{touch-action:manipulation}.controller-mapping-list{grid-template-columns:1fr}}
+
+
+/* v0.3.1 console game-background + native details page */
+.console-bg{background-image:var(--console-wallpaper,url('assets/forge-wallpaper.webp'))!important;background-size:cover!important;background-position:center center!important}
+.console-shell.console-has-game-bg .console-bg{filter:saturate(1.08) brightness(.78)!important;transform:scale(1.04)!important}
+.console-shell.console-has-game-bg .console-shade{background:linear-gradient(90deg,rgba(2,8,18,.60),rgba(3,10,22,.22) 66%,rgba(4,17,31,.22)),linear-gradient(0deg,rgba(2,8,18,.85),rgba(3,16,30,.18) 43%,rgba(3,14,28,.28)),linear-gradient(180deg,rgba(2,12,24,.34),transparent 25%)!important}
+.console-game-info{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:10px!important}
+.console-game-info span{padding:7px 10px!important;border:1px solid rgba(173,217,255,.22)!important;border-radius:999px!important;background:rgba(4,18,34,.50)!important;color:#e2f2ff!important;font-size:10px!important;letter-spacing:.02em!important;text-shadow:none!important}
+.console-overlay.console-overlay-detail-page{place-items:stretch!important;padding:22px 26px!important;background:rgba(2,6,17,.78)!important}
+.console-overlay.console-overlay-detail-page .console-overlay-card{width:min(1180px,96vw)!important;max-height:calc(100vh - 44px)!important;height:min(920px,92vh)!important;margin:0 auto!important;border-radius:26px!important;background:linear-gradient(180deg,rgba(11,24,44,.94),rgba(4,11,23,.98))!important;box-shadow:0 38px 120px rgba(0,0,0,.56)!important}
+.console-overlay.console-overlay-detail-page .console-overlay-head{height:86px!important;background:linear-gradient(90deg,rgba(26,76,129,.30),rgba(21,46,88,.12))!important}
+.console-overlay.console-overlay-detail-page .console-overlay-body{padding:22px 24px 26px!important}
+.console-overlay.console-overlay-detail-page .console-full-game-detail{gap:20px!important}
+.console-overlay.console-overlay-detail-page .console-detail-hero{min-height:400px!important;border-radius:22px!important}
+.console-overlay.console-overlay-detail-page .console-detail-hero-copy h2{font-size:clamp(34px,4vw,58px)!important;line-height:.96!important;letter-spacing:-1.5px!important}
+.console-overlay.console-overlay-detail-page .console-detail-meta span{font-size:11px!important;padding:7px 10px!important;background:rgba(5,18,34,.62)!important}
+.console-overlay.console-overlay-detail-page .console-detail-section{border-radius:18px!important;background:rgba(5,15,30,.62)!important}
+@media (max-width: 900px){
+  .console-overlay.console-overlay-detail-page{padding:12px!important}
+  .console-overlay.console-overlay-detail-page .console-overlay-card{width:100%!important;height:94vh!important;max-height:94vh!important;border-radius:18px!important}
+  .console-overlay.console-overlay-detail-page .console-detail-hero{min-height:320px!important}
+}
+
+
+/* v0.3.2 library UX: full-cover backdrop, smaller type, executable inspection */
+.forge-game-details-page{position:relative;isolation:isolate;padding-bottom:76px!important}
+.forge-detail-page-wall,.forge-detail-page-wall-shade{position:absolute;inset:0;pointer-events:none}
+.forge-detail-page-wall{z-index:-3;opacity:.34;background-image:var(--detail-page-bg,none);background-size:cover;background-position:center center;filter:saturate(1.06) blur(1px);transform:scale(1.03)}
+.forge-detail-page-wall-shade{z-index:-2;background:linear-gradient(180deg,rgba(2,8,18,.72),rgba(2,8,18,.82) 24%,rgba(2,8,18,.92) 60%,rgba(2,8,18,.98))}
+.forge-detail-hero{min-height:500px!important;border-radius:22px!important}
+.forge-detail-hero-content{min-height:500px!important;max-width:620px!important;padding:38px 40px 40px!important}
+.forge-detail-hero h1{font-size:clamp(34px,4.4vw,58px)!important;line-height:.96!important;margin:8px 0 14px!important;letter-spacing:-1px!important}
+.forge-detail-logo{max-width:240px!important;max-height:84px!important;margin-bottom:14px!important}
+.forge-detail-studio small,.forge-detail-facts small{font-size:9px!important;letter-spacing:.11em!important}
+.forge-detail-studio b,.forge-detail-facts strong{font-size:14px!important}
+.forge-detail-facts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin-bottom:18px!important}
+.forge-detail-facts>div{padding:14px 16px!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:16px!important;background:rgba(4,12,24,.42)!important}
+.forge-detail-actions{display:flex!important;flex-wrap:wrap!important;gap:12px!important}
+.forge-play-large,.forge-remove-game{height:52px!important;font-size:14px!important;padding:0 20px!important;border-radius:16px!important}
+.forge-detail-copy{grid-template-columns:minmax(0,720px) 1fr!important;gap:24px!important;padding:28px 8px 12px!important}
+.forge-detail-copy h2,.forge-detail-section h2{font-size:22px!important;margin:4px 0 8px!important}
+.forge-detail-copy p,.forge-req-grid p{font-size:14px!important;line-height:1.7!important}
+.forge-detail-section{padding:20px 8px!important}
+.forge-exe-panel .forge-exe-details{display:grid!important;gap:8px!important;padding:4px 0!important}
+.forge-exe-panel .forge-exe-row{grid-template-columns:180px 1fr!important;padding:11px 14px!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:14px!important;background:rgba(5,15,28,.48)!important}
+.forge-exe-panel .forge-exe-row span{font-size:11px!important;letter-spacing:.02em!important}
+.forge-exe-panel .forge-exe-row b{font-size:12px!important}
+.forge-exe-summary details{margin-top:10px!important}
+.forge-exe-quick{display:flex!important;align-items:center;justify-content:space-between;gap:12px!important;margin-top:10px!important;padding:10px 12px!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:12px!important;background:rgba(255,255,255,.03)!important}
+.forge-exe-quick span{font-size:12px!important;color:#dce7f4!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.forge-exe-quick b{font-size:11px!important;color:#9ad3ff!important;font-weight:700!important;white-space:nowrap}
+@media(max-width:900px){
+  .forge-detail-page-wall{opacity:.26!important}
+  .forge-detail-hero{min-height:420px!important}
+  .forge-detail-hero-content{min-height:420px!important;padding:28px 24px 28px!important;max-width:100%!important}
+  .forge-detail-facts{grid-template-columns:1fr!important}
+  .forge-detail-copy{grid-template-columns:1fr!important}
+  .forge-exe-panel .forge-exe-row{grid-template-columns:1fr!important}
+  .forge-exe-quick{flex-direction:column!important;align-items:flex-start!important}
+}
+
+
+/* v0.3.3 actual console mode: immersive artwork, no desktop chrome, full-screen detail view */
+body.forge-console-mode,body.forge-console-mode.electron-shell{padding-top:0!important;overflow:hidden!important}
+body.forge-console-mode .win-chrome,body.forge-console-mode .window-controls{display:none!important}
+body.forge-console-mode #console-ui{inset:0!important;width:100vw!important;height:100vh!important;border:0!important}
+/* Strong specificity resolves the empty-library fallback's !important rule. */
+#console-ui.console-has-game-bg > .console-bg{background-image:var(--console-wallpaper)!important;background-position:50% 38%!important;background-size:cover!important;filter:saturate(1.08) brightness(.78)!important;transform:scale(1.03)!important}
+#console-ui.console-has-game-bg .console-feature-bg{background-image:var(--console-hero,var(--console-wallpaper))!important;background-size:cover!important;background-position:center!important}
+#console-ui.console-has-game-bg .console-shade{background:linear-gradient(90deg,rgba(2,7,17,.79),rgba(2,7,17,.34) 48%,rgba(2,7,17,.12)),linear-gradient(0deg,rgba(2,7,17,.91),rgba(3,12,25,.12) 70%),linear-gradient(180deg,rgba(2,7,17,.24),transparent 32%)!important}
+#console-ui .forge-console-live .console-feature-title{margin-bottom:26px!important}
+#console-ui .forge-console-live .console-feature-title h1{font-size:clamp(27px,2.6vw,39px)!important;max-width:560px!important}
+#console-ui .console-game-info{display:none!important}
+/* Game details now occupy the screen, rather than a desktop-like modal. */
+body.forge-console-mode .console-overlay.console-overlay-detail-page{position:fixed!important;inset:0!important;display:block!important;padding:0!important;border:0!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 25%,rgba(5,17,33,.52),rgba(2,7,17,.92))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--console-detail-wallpaper);background-size:cover;background-position:center 32%;filter:brightness(.29) saturate(.88);opacity:.85}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-overlay-card{width:100vw!important;max-width:none!important;height:100vh!important;max-height:100vh!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;overflow:auto!important;overscroll-behavior:contain!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-overlay-head{height:86px!important;padding:0 clamp(25px,5vw,86px)!important;border:0!important;background:rgba(3,11,25,.42)!important;backdrop-filter:blur(16px)!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .overlay-close{display:none!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-overlay-body{width:min(1380px,100%)!important;margin:auto!important;padding:10px clamp(25px,5vw,86px) 75px!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-hero{min-height:clamp(340px,49vh,580px)!important;border-radius:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-hero-image{inset:-4px -15px!important;background-size:cover!important;background-position:center 30%!important;opacity:.62!important;mask-image:linear-gradient(90deg,black,rgba(0,0,0,.4) 80%,transparent),linear-gradient(0deg,transparent 0%,black 22%,black 82%,transparent)!important;mask-composite:intersect!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-hero-shade{background:linear-gradient(90deg,rgba(3,10,23,.72),rgba(3,10,23,.18) 62%,rgba(3,10,23,.08)),linear-gradient(0deg,rgba(3,10,23,.66),transparent 65%)!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-hero-copy{left:16px!important;bottom:32px!important;right:190px!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-hero-copy h2{font-size:clamp(28px,3.3vw,49px)!important;line-height:1.06!important;letter-spacing:-.6px!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-cover{width:122px!important;height:166px!important;right:26px!important;bottom:34px!important;border-radius:8px!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-section{background:rgba(3,12,28,.54)!important;border-radius:8px!important;border-color:rgba(140,197,249,.12)!important;padding:22px 26px!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-about p{font-size:13px!important;line-height:1.65!important;max-width:1000px!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-meta span{font-size:10px!important}
+.forge-req-unavailable{font-size:12px!important;color:#a7bed5!important;line-height:1.6!important}
+@media(max-width:730px){body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-hero-copy{right:15px!important}body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-cover{display:none!important}}
+
+
+/* Console refinement: floating game focus, no desktop-card framing. */
+body.forge-console-mode #console-ui .forge-console-live{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;contain:none!important}
+body.forge-console-mode #console-ui .forge-console-live .console-feature-bg{display:none!important}
+body.forge-console-mode #console-ui .forge-console-live .console-feature-shade{background:none!important}
+body.forge-console-mode #console-ui .forge-console-live .console-feature-content{padding:8px 22px 8px 20px!important}
+body.forge-console-mode #console-ui .forge-console-live .console-feature-title h1{font-size:clamp(30px,3.4vw,47px)!important;text-shadow:0 4px 25px rgba(0,0,0,.82)!important}
+body.forge-console-mode #console-ui .console-feature-actions .console-play{box-shadow:0 12px 28px rgba(0,0,0,.23)!important}
+body.forge-console-mode #console-ui .console-feature-actions .console-view{background:rgba(3,14,33,.52)!important;border-color:rgba(160,204,248,.39)!important}
+body.forge-console-mode #console-ui .console-tile{background:rgba(3,17,37,.50)!important;border-color:rgba(145,188,225,.18)!important;box-shadow:none!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
+body.forge-console-mode #console-ui .console-tile:hover{background:rgba(10,36,73,.65)!important;border-color:rgba(160,219,255,.53)!important;box-shadow:0 0 0 2px rgba(136,206,255,.12)!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page{background:#030b18!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page:before{opacity:.70!important}
+body.forge-console-mode .console-overlay.console-overlay-detail-page .console-detail-section{background:rgba(3,12,28,.90)!important}
+
+
+/* --- FORGE ultra polish: console transitions + compact text --- */
+.top-divider,.console-vline{display:none!important}
+.console-feature-title h1{font-size:clamp(24px,2.45vw,38px)!important;line-height:1.02!important}
+.console-selected-badge{font-size:10px!important;letter-spacing:.14em!important}
+.console-feature-actions button{font-size:14px!important}
+.console-bottom-line{font-size:7px!important;letter-spacing:.08em!important}
+.console-tile-text span,.console-pc,.console-time,.console-game-tagline{font-size:11px!important}
+.console-feature-bg{transition:opacity .45s ease,transform 7s ease!important;animation:forgeConsoleDrift 10s ease-in-out infinite alternate!important}
+.forge-swap-in{animation:forgeSwapIn .42s cubic-bezier(.16,.8,.24,1)!important}
+.forge-visual-shift{animation:forgeVisualShift .55s ease!important}
+@keyframes forgeConsoleDrift{from{transform:scale(1.01)}to{transform:scale(1.05)}}
+@keyframes forgeSwapIn{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes forgeVisualShift{0%{opacity:.3}100%{opacity:1}}
+.console-detail-about p{font-size:11px!important;line-height:1.7!important}
+.console-detail-meta span{font-size:9px!important}
+.console-detail-reviews{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
+.forge-review-row{grid-template-columns:28px 1fr!important;align-items:start!important;padding:11px 12px!important}
+.forge-review-row .forge-review-source-logo{width:24px;height:24px;border-radius:6px}
+.forge-review-row span{gap:4px!important}
+.forge-review-row b{font-size:11px!important}
+.forge-review-row small{font-size:10px!important;color:#9db0c4!important}
+.forge-review-row em{display:block;height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:1px}
+.forge-review-row em i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#70d7ff,#58cf8c)}
+.forge-review-row.mid em i{background:linear-gradient(90deg,#ffd87e,#d8ac58)}
+.forge-review-row.bad em i{background:linear-gradient(90deg,#ff9ca9,#eb697a)}
+.console-detail-shots img{transition:transform .18s ease, box-shadow .18s ease}
+.console-detail-shots img:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 22px rgba(0,0,0,.26)}
+@media(max-width:900px){.console-feature-actions button{font-size:13px!important}.console-detail-reviews{grid-template-columns:1fr!important}}
+
+/* v0.3.5 console home polish: full-background hero, compact rail, richer motion */
+body.forge-console-mode #console-ui .console-game-stage{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:18px!important;
+  align-items:end!important;
+  min-height:0!important;
+}
+body.forge-console-mode #console-ui .console-feature{
+  width:100%!important;
+  max-width:760px!important;
+  min-height:340px!important;
+  height:clamp(340px,46vh,430px)!important;
+}
+body.forge-console-mode #console-ui .console-feature-content{
+  padding:14px 18px 12px 18px!important;
+}
+body.forge-console-mode #console-ui .console-feature-title{
+  margin-bottom:22px!important;
+}
+body.forge-console-mode #console-ui .console-feature-title h1{
+  font-size:clamp(28px,3vw,42px)!important;
+  max-width:520px!important;
+}
+body.forge-console-mode #console-ui .console-feature-actions{
+  max-width:420px!important;
+  gap:12px!important;
+}
+body.forge-console-mode #console-ui .console-feature-actions .console-play{
+  background:linear-gradient(135deg,#43d96d 0%,#23c15e 54%,#14964c 100%)!important;
+  border-color:rgba(191,255,214,.7)!important;
+  color:#04150b!important;
+  box-shadow:0 14px 28px rgba(18,128,58,.28), inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+body.forge-console-mode #console-ui .console-feature-actions .console-play .button-icon{
+  background:rgba(4,21,11,.11)!important;
+}
+body.forge-console-mode #console-ui .console-feature-actions .console-view{
+  background:rgba(4,16,35,.48)!important;
+  border-color:rgba(188,220,255,.26)!important;
+}
+body.forge-console-mode #console-ui .console-game-rail{
+  display:grid!important;
+  gap:10px!important;
+  height:auto!important;
+  overflow:visible!important;
+  align-self:start!important;
+  width:min(100%,900px)!important;
+}
+body.forge-console-mode #console-ui .console-rail-label{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  font-size:10px!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+  color:rgba(220,236,255,.78)!important;
+  padding-left:2px!important;
+}
+body.forge-console-mode #console-ui .console-rail-label svg{
+  width:14px!important;
+  height:14px!important;
+  color:#8fd8ff!important;
+}
+body.forge-console-mode #console-ui .console-rail-track{
+  display:flex!important;
+  gap:14px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:2px 2px 6px!important;
+  scrollbar-width:none!important;
+  scroll-snap-type:x proximity!important;
+}
+body.forge-console-mode #console-ui .console-rail-track::-webkit-scrollbar{display:none!important}
+body.forge-console-mode #console-ui .console-cover{
+  flex:0 0 120px!important;
+  min-width:120px!important;
+  height:auto!important;
+  border-radius:18px!important;
+  background:rgba(5,14,30,.62)!important;
+  border:1px solid rgba(150,196,255,.18)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.20)!important;
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease!important;
+}
+body.forge-console-mode #console-ui .console-cover img{
+  width:100%!important;
+  aspect-ratio:3 / 4!important;
+  border-radius:18px 18px 12px 12px!important;
+  object-position:center top!important;
+}
+body.forge-console-mode #console-ui .console-cover small{
+  font-size:10px!important;
+  line-height:1.22!important;
+  padding:8px 9px 10px!important;
+  color:#eef7ff!important;
+}
+body.forge-console-mode #console-ui .console-cover:hover,
+body.forge-console-mode #console-ui .console-cover:focus-visible{
+  transform:translateY(-4px) scale(1.02)!important;
+  border-color:rgba(136,216,255,.58)!important;
+  box-shadow:0 18px 34px rgba(0,0,0,.26),0 0 0 1px rgba(115,200,255,.18)!important;
+}
+body.forge-console-mode #console-ui .console-tile{
+  min-height:96px!important;
+  padding:14px 20px!important;
+}
+body.forge-console-mode #console-ui .console-tile-text b{
+  font-size:15px!important;
+}
+body.forge-console-mode #console-ui .console-tile-text span{
+  font-size:10px!important;
+}
+body.forge-console-mode #console-ui .console-bottom-line{
+  font-size:9px!important;
+  opacity:.85!important;
+}
+body.forge-console-mode #console-ui .console-selected-badge{
+  font-size:9px!important;
+  padding:6px 10px!important;
+}
+body.forge-console-mode #console-ui .forge-console-live,
+body.forge-console-mode #console-ui .console-cover,
+body.forge-console-mode #console-ui .console-tile{
+  animation:forgeSoftFloatIn .55s cubic-bezier(.16,.8,.24,1)!important;
+}
+body.forge-console-mode #console-ui .console-feature-bg{
+  transition:opacity .55s ease,transform 9s ease!important;
+  animation:forgeConsoleDrift 12s ease-in-out infinite alternate!important;
+}
+body.forge-console-mode #console-ui .forge-swap-in{animation:forgeSwapIn .52s cubic-bezier(.16,.8,.24,1)!important}
+body.forge-console-mode #console-ui .forge-visual-shift{animation:forgeVisualShift .62s ease!important}
+@keyframes forgeSoftFloatIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:960px){
+  body.forge-console-mode #console-ui .console-feature{max-width:100%!important}
+  body.forge-console-mode #console-ui .console-feature-title h1{max-width:100%!important}
+  body.forge-console-mode #console-ui .console-feature-actions{max-width:100%!important}
+}
+
+/* Console polish v0.3.6: two-layer, image-loaded crossfade. Only transforms/opacity animate. */
+#console-ui .forge-art-crossfade{
+  position:absolute!important;inset:-2%!important;z-index:0!important;
+  pointer-events:none!important;background-size:cover!important;background-position:center 38%!important;
+  opacity:0!important;transform:scale(1.025)!important;
+  filter:brightness(.8) saturate(1.06)!important;
+  transition:opacity .9s cubic-bezier(.2,.7,.2,1)!important;
+  will-change:opacity!important;
+}
+#console-ui .forge-art-crossfade.is-visible{opacity:1!important}
+#console-ui.console-has-game-bg > .console-bg{opacity:0!important}
+#console-ui .console-shade{z-index:1!important}
+#console-ui .console-game-stage,#console-ui .console-tiles,#console-ui .console-topbar,#console-ui .console-bottom-line{position:relative!important;z-index:2!important}
+body.forge-console-mode #console-ui .forge-console-live .console-feature-content{
+  animation:forgeHeroFocusIn .58s cubic-bezier(.2,.72,.2,1) both!important;
+}
+@keyframes forgeHeroFocusIn{from{opacity:0;transform:translate3d(0,13px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+body.forge-console-mode #console-ui .console-rail-track .console-cover{
+  animation:forgeRailIn .45s cubic-bezier(.2,.7,.2,1) both!important;
+}
+body.forge-console-mode #console-ui .console-rail-track .console-cover:nth-child(2){animation-delay:40ms!important}
+body.forge-console-mode #console-ui .console-rail-track .console-cover:nth-child(3){animation-delay:80ms!important}
+body.forge-console-mode #console-ui .console-rail-track .console-cover:nth-child(4){animation-delay:120ms!important}
+@keyframes forgeRailIn{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+#page-game-details .hybrid-rating-meter-label{font-size:9px!important;color:#789db9!important}
+#page-game-details .hybrid-rating-row{border-color:rgba(159,207,235,.075)!important;background:rgba(255,255,255,.026)!important}
+#page-game-details .hybrid-rating-track i{transition:width .6s ease!important}
+#page-game-details .hybrid-rating-row .forge-review-source-logo{filter:none!important}
+@media(prefers-reduced-motion:reduce){
+  #console-ui .forge-art-crossfade{transition:none!important;will-change:auto!important}
+  body.forge-console-mode #console-ui .forge-console-live .console-feature-content,
+  body.forge-console-mode #console-ui .console-rail-track .console-cover{animation:none!important}
+  #page-game-details .hybrid-rating-track i{transition:none!important}
+}
+html.reduced-motion #console-ui .forge-art-crossfade{transition:none!important;will-change:auto!important}
+html.reduced-motion body.forge-console-mode #console-ui .forge-console-live .console-feature-content,
+html.reduced-motion body.forge-console-mode #console-ui .console-rail-track .console-cover{animation:none!important}
+.chart-empty{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#7f8fa6;font-size:12px;pointer-events:none}.chart-empty[hidden]{display:none}.chart-visual{position:relative}
+
+/* Remote Play live session card and narrow-width hero status (S6) */
+.remote-hero-status { flex-wrap:wrap; row-gap:6px; }
+.remote-hero-status>.hero-sep { width:3px; height:3px; border-radius:50%; background:rgba(218,235,255,.55); margin:0 4px; flex:none; }
+.remote-hero-status>em { font-style:normal; }
+.remote-hero-status>.hero-host { width:auto; height:auto; border-radius:0; background:none; margin:0; min-width:0; overflow-wrap:anywhere; }
+.remote-hero-status .neutral-dot[data-state="connected"] { background:#4ade80; }
+.remote-hero-status .neutral-dot[data-state="negotiating"] { background:#fbbf24; }
+.remote-hero-status .neutral-dot[data-state="failed"] { background:#f87171; }
+.remote-session-live { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; width:100%; margin:14px 0 0; padding:14px 0 0; border-top:1px solid rgba(224,240,255,.15); }
+.remote-session-live[hidden] { display:none; }
+.remote-session-live dt { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:rgba(226,239,255,.55); }
+.remote-session-live dd { margin:3px 0 0; font-size:13px; font-weight:600; color:rgba(240,248,255,.95); overflow-wrap:anywhere; }
+@media (max-width: 720px) { .remote-session-live { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Gemini Engineer (Patch Studio) */
+.manual-engineer{margin:18px 0;padding:16px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:14px;background:rgba(255,255,255,.03);display:grid;gap:12px}
+.manual-engineer h3{margin:0;font-size:1.05rem}
+.manual-engineer-steps{margin:0;padding-left:20px;display:grid;gap:4px;opacity:.85;font-size:.9rem}
+.manual-engineer-text{width:100%;min-height:120px;resize:vertical;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(0,0,0,.28);color:inherit;font:12px/1.5 ui-monospace,Consolas,monospace}
+.manual-engineer-check{display:flex;gap:8px;align-items:center;font-size:.88rem;opacity:.9}
+@media (max-width:640px){.manual-engineer{padding:12px}}
+
+/* Source-aware FORGE AI Engineer */
+.ai-connection-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin:18px 0 12px}.ai-field{display:grid;gap:7px;min-width:0}.ai-field>span{font-size:9px;font-weight:800;letter-spacing:.14em;color:#8ba5c6}.ai-field input,.ai-field select,.ai-field textarea{width:100%;min-width:0;border:1px solid rgba(125,173,230,.24);border-radius:11px;background:rgba(4,12,26,.72);color:#edf6ff;padding:12px 13px;font:500 12px/1.45 "Segoe UI",system-ui,sans-serif;outline:none}.ai-field input:focus,.ai-field select:focus,.ai-field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}.ai-connection-grid .ai-field:first-of-type{grid-column:1/-1;max-width:240px}.ai-connection-grid #ai-connect-test{min-height:42px}.ai-connection-grid #ai-model-select{min-height:42px}.ai-workspace-explainer{display:grid;gap:6px;padding:14px 15px;margin:15px 0 22px;border:1px solid rgba(120,175,235,.18);border-radius:12px;background:rgba(5,16,33,.48)}.ai-workspace-explainer b{font-size:12px;color:#e8f4ff}.ai-workspace-explainer span{font-size:11px;line-height:1.6;color:#91a9c8}.ai-chat-header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:25px 0 13px}.ai-chat-header h2{margin:6px 0 0}.ai-chat-transcript{display:flex;flex-direction:column;gap:11px;max-height:420px;min-height:150px;overflow:auto;padding:14px;border:1px solid rgba(120,175,235,.17);border-radius:14px;background:rgba(3,10,22,.5)}.ai-chat-empty{margin:auto;padding:24px 18px;max-width:440px;text-align:center;color:#89a2c2;font-size:12px;line-height:1.6}.ai-chat-message{max-width:92%;padding:12px 14px;border:1px solid rgba(127,168,225,.17);border-radius:12px;background:rgba(13,27,48,.72)}.ai-chat-message.from-user{align-self:flex-end;background:rgba(40,91,139,.28);border-color:rgba(81,164,235,.27)}.ai-chat-message.from-engineer{align-self:flex-start}.ai-chat-message small{display:block;margin-bottom:6px;color:#87b7e7;font-size:9px;letter-spacing:.14em;font-weight:800}.ai-chat-message p{margin:0;color:#e4efff;font-size:12px;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}.ai-chat-compose{margin-top:14px}.ai-chat-compose textarea{min-height:96px;resize:vertical}.ai-advanced-tools{margin-top:24px;padding:13px 14px;border:1px solid rgba(120,175,235,.17);border-radius:12px;background:rgba(4,12,26,.3)}.ai-advanced-tools summary{cursor:pointer;color:#b7cce6;font-size:11px;font-weight:800}.ai-advanced-tools p{color:#8da6c4;font-size:11px;line-height:1.55}.ai-file-map{display:grid;gap:10px;margin-top:14px}.ai-file-map>div{display:grid;gap:3px;padding-bottom:9px;border-bottom:1px solid rgba(130,170,220,.1)}.ai-file-map b{font-size:10px;color:#b8d5f2}.ai-file-map span{font-size:10px;line-height:1.4;color:#839bb9}.manual-patch-main>.manual-actions>.manual-workspace{flex:1;min-width:0;overflow-wrap:anywhere}.manual-patch-review{margin-top:18px}
+@media(max-width:820px){.ai-connection-grid{grid-template-columns:1fr}.ai-connection-grid .ai-field:first-of-type{grid-column:auto;max-width:none}.ai-chat-header{align-items:flex-start;flex-direction:column}.ai-chat-message{max-width:100%}}
+
+/* Patch Studio: explicit workflow selection and predictable model picker states. */
+.patch-mode-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:9px 0 18px}
+.patch-mode-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:205px;padding:17px;border:1px solid rgba(113,184,226,.22);border-radius:15px;background:linear-gradient(145deg,rgba(10,35,58,.82),rgba(7,17,34,.78));color:#eaf6ff;text-align:left;cursor:pointer;transition:border-color .18s,transform .18s,background .18s,box-shadow .18s}
+.patch-mode-card:hover,.patch-mode-card:focus-visible{border-color:rgba(71,218,255,.75);background:linear-gradient(145deg,rgba(12,54,78,.9),rgba(8,22,42,.9));box-shadow:0 12px 32px rgba(0,0,0,.2);transform:translateY(-2px);outline:none}
+.patch-mode-number{position:absolute;right:15px;top:14px;color:#6f95b8;font:800 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em}
+.patch-mode-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(87,208,244,.34);border-radius:11px;background:rgba(22,111,151,.15);color:#76e5ff;font-size:19px;font-weight:800}
+.patch-mode-card strong{font-size:15px;letter-spacing:-.02em}
+.patch-mode-card small{color:#96b0ca;font-size:11px;line-height:1.55}
+.patch-mode-cta{margin-top:auto;padding-top:8px;color:#7fe5f4;font-size:10px;font-weight:800;letter-spacing:.04em}
+.patch-mode-panel{display:grid;gap:13px;padding:18px;border:1px solid rgba(100,180,220,.18);border-radius:15px;background:rgba(4,15,30,.46)}
+.patch-mode-panel[hidden]{display:none!important}
+.patch-mode-picker[hidden]{display:none!important}
+.patch-mode-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.patch-mode-panel-head h2{margin:5px 0 0;font-size:21px}
+.patch-mode-panel>p{margin:0;color:#a9bfd5;font-size:12px;line-height:1.6}
+.ai-connection-grid{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.ai-connection-grid #ai-refresh-models{min-height:42px}
+#ai-model-select:disabled{opacity:.6;cursor:not-allowed}
+#ai-model-select option{background:#08172b;color:#eaf6ff}
+@media(max-width:900px){.patch-mode-picker{grid-template-columns:1fr}.patch-mode-card{min-height:150px}}
+@media(max-width:650px){.patch-mode-panel{padding:13px}.patch-mode-panel-head{align-items:flex-start;flex-direction:column}}
+
+/* Start / stop streaming button on the Remote Play hero */
+.stream-start-row { display:flex; flex-direction:column; align-items:flex-start; gap:8px; margin-top:18px; }
+.stream-start-row .primary-action[disabled] { opacity:.65; cursor:default; }
+.stream-start-row small { color:rgba(226,239,255,.72); font-size:12px; }
+
+/* Advanced section in the sidebar (Streaming, Networking, Controls, Performance) */
+.nav-advanced-toggle { position:relative; }
+.nav-advanced-toggle .nav-arrow { margin-left:auto; width:14px; height:14px; transition:transform .18s ease; }
+.nav-advanced-toggle.open .nav-arrow { transform:rotate(90deg); }
+.nav-advanced { display:flex; flex-direction:column; gap:2px; padding-left:14px; }
+.nav-advanced[hidden] { display:none; }
+.nav-item.nav-sub span { font-size:12.5px; }
+
+/* Phone link light (top bar + connection card) */
+.link-dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:#8a8f99; flex:none; }
+.link-chip { display:flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); font:600 12px system-ui,sans-serif; white-space:nowrap; }

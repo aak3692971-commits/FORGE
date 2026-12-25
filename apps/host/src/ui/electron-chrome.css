@@ -1,0 +1,63 @@
+/* Frameless Electron window chrome — sits above the preview UI */
+.win-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  z-index: 100000;
+  display: flex;
+  align-items: stretch;
+  pointer-events: none;
+}
+.win-drag {
+  flex: 1;
+  -webkit-app-region: drag;
+  app-region: drag;
+  pointer-events: auto;
+}
+.win-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px 4px 0;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+.win-btn {
+  width: 40px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.win-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.win-btn.win-close:hover {
+  background: #e81123;
+  color: #fff;
+}
+
+/* Push the prototype UI below the chrome so the top bar does not cover content */
+body.electron-shell {
+  padding-top: 36px;
+  box-sizing: border-box;
+}
+
+/* In pure browser preview (no Electron), hide chrome if desired via class */
+body:not(.electron-shell) .win-chrome {
+  display: none;
+}
+
+/* Prototype had decorative window buttons in the topbar — hide them; Electron chrome owns controls */
+.desktop-topbar .window-controls { display: none !important; }

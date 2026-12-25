@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.gradle/
+local.properties
+*.log
+*.tmp
+.DS_Store
+*.tsbuildinfo
+installer-work/
+Installer/
+electron-builder.yml
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Downloaded FFmpeg binary (large; licence obligations apply, see docs/FFMPEG-NOTICE.md)
+vendor/
+release-work/
+# Ignore only the generated release output at the project root.
+# Do not use `release/` here: that also excludes scripts/release source files.
+/release/
+build/
+.idea/
+.tools/

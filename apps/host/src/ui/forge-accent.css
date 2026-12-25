@@ -1,0 +1,466 @@
+/* FORGE desktop finish: adaptive accent palette, sharp industrial typography and universal controls. */
+:root {
+  --forge-ink: #f4f0e9;
+  --forge-muted: #a79e94;
+  --forge-line: rgba(226, 207, 185, .11);
+  --font-display: "Bahnschrift SemiCondensed", "Bahnschrift", "Segoe UI", sans-serif;
+  --accent: #e53935;
+  --accent-2: #ff6b63;
+  --accent-3: #ffc0bc;
+  --accent-glow: rgba(229, 57, 53, .42);
+  --accent-rgb: 229 57 53;
+  --accent-soft: rgba(229, 57, 53, .15);
+  --accent-border: rgba(229, 57, 53, .38);
+  --accent-contrast: #17110d;
+  --font-ui: "Bahnschrift", "Segoe UI Variable", "Segoe UI", sans-serif;
+}
+
+/* A single coherent FORGE surface: fixed graphite/steel, customizable accent. */
+html[data-theme="forge"],
+html[data-forge-surface="obsidian-steel"] {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --panel: rgba(25, 24, 22, .78);
+  --glass: rgba(33, 31, 29, .70);
+}
+body, button, input, select, textarea { font-family: var(--font-ui); }
+h1, h2, h3, h4, .brand-word, .forge-core-overline { font-family: var(--font-display); }
+.brand-row { gap: 12px!important; }
+.brand-mark { width: 46px!important; height: 46px!important; }
+.brand-word {
+  display: flex!important; flex-direction: column; justify-content: center;
+  gap: 2px; font-family: var(--font-display)!important; font-size: 23px!important;
+  font-weight: 900!important; font-style: italic; line-height: .92;
+  letter-spacing: .14em!important; text-transform: uppercase;
+  color: transparent!important;
+  background: linear-gradient(180deg, #fffaf3 4%, #e5d9ca 46%, #a89a8b 100%);
+  background-clip: text; -webkit-background-clip: text;
+  transform: skewX(-7deg) scaleX(.96); transform-origin: left center;
+  filter: drop-shadow(0 2px 12px color-mix(in srgb, var(--accent) 22%, transparent));
+}
+.brand-word span {
+  display: block; font-family: "Inter", sans-serif!important; font-size: 7px!important;
+  font-style: normal; font-weight: 800!important; letter-spacing: .25em!important;
+  color: #a99b8c!important; transform: skewX(7deg); filter:none;
+}
+.brand-row { position:relative; }
+.brand-row:after {
+  content:""; width:28px; height:2px; position:absolute; left:58px; bottom:-8px;
+  background:linear-gradient(90deg,var(--accent),transparent); transform:skewX(-35deg);
+  opacity:.85; pointer-events:none;
+}
+.brand-mark .mark-svg { filter: drop-shadow(0 4px 13px color-mix(in srgb, var(--accent) 22%, transparent))!important; }
+.page-title-row h1, .welcome-row h1 { font-family: var(--font-display)!important; font-weight: 800!important; letter-spacing: -.035em!important; }
+.page-title-row h1 em, .page-title-row em { color: var(--accent-2)!important; background: linear-gradient(100deg, var(--accent-3), var(--accent), color-mix(in srgb, var(--accent) 72%, #7d321b))!important; background-clip: text!important; -webkit-background-clip: text!important; }
+.eyebrow, .eyebrow-small, .side-caption { color: color-mix(in srgb, var(--accent-2) 82%, #e9d6c2)!important; }
+.eyebrow-line { background: linear-gradient(90deg, var(--accent), transparent)!important; }
+
+/* Accent color now drives the actual interface rather than only the swatch/brand mark. */
+.nav-item.active {
+  color: #fff7ef!important;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 19%, transparent), color-mix(in srgb, var(--accent) 4%, transparent))!important;
+  border-color: color-mix(in srgb, var(--accent) 27%, transparent)!important;
+  box-shadow: inset 3px 0 var(--accent), inset 0 1px rgba(255,255,255,.035)!important;
+}
+.nav-item.active svg, .nav-item.active:after { color: var(--accent-2)!important; background: var(--accent)!important; }
+.nav-item:hover { background: color-mix(in srgb, var(--accent) 9%, transparent)!important; border-color: color-mix(in srgb, var(--accent) 17%, transparent)!important; }
+.primary-action {
+  background: linear-gradient(112deg, color-mix(in srgb, var(--accent-3) 72%, white), var(--accent) 52%, color-mix(in srgb, var(--accent) 74%, #632811))!important;
+  color: var(--accent-contrast)!important;
+  border: 1px solid color-mix(in srgb, var(--accent-3) 48%, transparent)!important;
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 18%, transparent), inset 0 1px rgba(255,255,255,.38)!important;
+}
+.primary-action:hover { filter: brightness(1.08) saturate(1.04)!important; box-shadow: 0 12px 32px color-mix(in srgb, var(--accent) 28%, transparent)!important; }
+.outline-button:hover, .quick-action:hover, .icon-button:hover { border-color: var(--accent-border)!important; background: var(--accent-soft)!important; color: #fff!important; }
+.preview-pill, .tiny-tag, .status-pill.subdued {
+  border-color: color-mix(in srgb, var(--accent) 23%, transparent)!important;
+  background: color-mix(in srgb, var(--accent) 9%, rgba(25,22,19,.75))!important;
+  color: var(--accent-2)!important;
+}
+.tab-strip button.active, .range-tabs button.active, .quality-option.selected, .layout-choice.active {
+  color: #fff7ef!important; border-color: var(--accent-border)!important;
+  background: color-mix(in srgb, var(--accent) 13%, rgba(18,17,16,.82))!important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent)!important;
+}
+.tab-strip button.active span, .quality-option.selected>span, .quality-option.selected i { color: var(--accent-2)!important; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent)!important; outline-offset: 3px!important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent)!important;
+}
+input[type="range"], progress { accent-color: var(--accent)!important; }
+input[type="range"]::-webkit-slider-thumb { background: var(--accent)!important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent)!important; }
+input[type="range"]::-moz-range-thumb { background: var(--accent)!important; border-color: var(--accent)!important; }
+.setting-select:focus, .setting-input:focus, .settings-import-file:focus { border-color: var(--accent)!important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)!important; }
+.mock-toggle.enabled { background: var(--accent)!important; border-color: var(--accent)!important; box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 24%, transparent)!important; }
+.accent-choices .selected-accent { outline: 2px solid var(--accent-3)!important; outline-offset: 4px!important; box-shadow: 0 0 0 1px rgba(0,0,0,.9), 0 0 18px color-mix(in srgb, var(--accent) 33%, transparent)!important; }
+.mapping-chip:hover, .mapping-chip.is-selected, .mapping-target-box.is-listening {
+  border-color: var(--accent-border)!important; background: var(--accent-soft)!important;
+}
+.mapping-chip.is-selected kbd, .mapping-target-box.is-listening strong { color: var(--accent-2)!important; }
+.line-chart path[stroke] { stroke: var(--accent)!important; }
+#areaBlue stop { stop-color: var(--accent)!important; }
+.metric-icon, .hw-icon, .remote-row-icon { color: var(--accent-2)!important; border-color: color-mix(in srgb, var(--accent) 18%, transparent)!important; background: color-mix(in srgb, var(--accent) 9%, transparent)!important; }
+
+/* Appearance settings explain the fixed Forge surface and expose only useful choices. */
+.forge-appearance-card {
+  position: relative; display: flex; align-items: center; gap: 19px; overflow: hidden;
+  padding: 22px 24px; margin: 0 0 15px; border-radius: 16px;
+  border: 1px solid rgba(221,190,158,.15);
+  background: radial-gradient(ellipse at 0% 50%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 55%), linear-gradient(125deg, rgba(40,36,32,.92), rgba(19,19,19,.96));
+  box-shadow: inset 0 1px rgba(255,255,255,.04), 0 14px 35px rgba(0,0,0,.2);
+}
+.forge-appearance-card:after { content:""; position:absolute; right:-50px; top:-95px; width:230px; height:230px; border:1px solid color-mix(in srgb, var(--accent) 16%, transparent); border-radius:50%; box-shadow:0 0 0 23px color-mix(in srgb, var(--accent) 3%, transparent),0 0 0 48px color-mix(in srgb, var(--accent) 2%, transparent); pointer-events:none; }
+.forge-appearance-emblem { flex:0 0 72px; width:72px; height:72px; display:grid; place-items:center; border-radius:15px; background:rgba(0,0,0,.35); border:1px solid color-mix(in srgb, var(--accent) 32%, transparent); box-shadow:0 0 28px color-mix(in srgb, var(--accent) 13%, transparent); }
+.forge-appearance-emblem img { width:62px; height:62px; object-fit:contain; }
+.forge-appearance-copy { position:relative; z-index:1; min-width:0; }
+.forge-appearance-copy h4 { margin:5px 0 5px; color:#fff5e9; font:800 20px/1.1 var(--font-display); letter-spacing:-.02em; }
+.forge-appearance-copy p { max-width:610px; margin:0; color:#b2a79b; font-size:11px; line-height:1.65; }
+.forge-appearance-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.forge-appearance-tags span { padding:4px 7px; border:1px solid rgba(221,190,158,.13); border-radius:5px; color:#c5b6a6; font-size:7px; font-weight:800; letter-spacing:.13em; }
+
+/* Neutral universal input surface: native buttons, no vendor-specific controller artwork. */
+.single-controller-preview { min-height:560px!important; padding:22px!important; }
+.single-controller-stage.forge-input-stage {
+  display:flex!important; align-items:center; justify-content:center; min-height:390px!important; height:auto!important; padding:15px 4px!important;
+  overflow:hidden!important; border:1px solid rgba(226,207,185,.08); border-radius:14px;
+  background: radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 58%), linear-gradient(145deg,rgba(8,9,10,.36),rgba(20,19,18,.52))!important;
+}
+.forge-input-surface { width:min(100%,760px); position:relative; padding:15px 14px 13px; border:1px solid rgba(220,202,179,.10); border-radius:15px; background:linear-gradient(145deg,rgba(33,31,29,.78),rgba(13,14,15,.82)); box-shadow:inset 0 1px rgba(255,255,255,.04),0 22px 44px rgba(0,0,0,.26); }
+.forge-input-surface:before { content:""; position:absolute; inset:8px; border:1px solid rgba(255,255,255,.025); border-radius:10px; pointer-events:none; }
+.forge-input-rail { display:flex; justify-content:space-between; gap:15px; margin:0 5% 9px; color:#796f65; font-size:8px; font-weight:800; letter-spacing:.15em; }
+.forge-input-rail span { display:flex; align-items:center; gap:9px; }
+.forge-input-rail .controller-hotspot.shoulder { position:relative!important; width:42px!important; height:24px!important; border-radius:5px!important; font:800 10px var(--font-display)!important; letter-spacing:.1em!important; }
+.forge-input-layout { display:grid; grid-template-columns:1fr .82fr 1fr; gap:10px; align-items:center; min-height:270px; }
+.forge-input-side { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+.forge-input-cluster-label { align-self:center; color:#746b62; font-size:7px; font-weight:850; letter-spacing:.2em; }
+.forge-dpad { width:142px; height:142px; position:relative; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.035),rgba(0,0,0,.15) 68%); border:1px solid rgba(255,255,255,.055); }
+.forge-input-surface .controller-hotspot { position:absolute!important; display:grid!important; place-items:center!important; transform:none!important; margin:0!important; padding:0!important; cursor:pointer; color:#ded4c8; background:linear-gradient(145deg,#363330,#171717)!important; border:1px solid rgba(230,215,197,.18)!important; box-shadow:0 5px 12px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.08)!important; font:800 12px var(--font-display); transition:border-color .14s,background .14s,box-shadow .14s,transform .14s!important; touch-action:none; user-select:none; }
+.forge-input-surface .controller-hotspot:after { content:none!important; }
+.forge-input-surface .controller-hotspot:hover, .forge-input-surface .controller-hotspot.is-selected { border-color:var(--accent)!important; color:#fff3e7!important; background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 30%,#34302b),#171615)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent),0 0 20px color-mix(in srgb,var(--accent) 20%,transparent),inset 0 1px rgba(255,255,255,.11)!important; }
+.forge-input-surface .controller-hotspot.is-pressed, .forge-input-surface .controller-hotspot:active { color:var(--accent-3)!important; border-color:var(--accent-2)!important; background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 46%,#2b241e),#171411)!important; transform:scale(.94)!important; box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent),0 0 23px color-mix(in srgb,var(--accent) 25%,transparent)!important; }
+.forge-input-surface .controller-hotspot.dpad { width:43px!important; height:43px!important; border-radius:8px!important; font-size:16px!important; }
+.forge-input-surface .controller-hotspot.dpad.up { left:50%!important; top:5px!important; transform:translateX(-50%)!important; }
+.forge-input-surface .controller-hotspot.dpad.down { left:50%!important; bottom:5px!important; transform:translateX(-50%)!important; }
+.forge-input-surface .controller-hotspot.dpad.left { left:5px!important; top:50%!important; transform:translateY(-50%)!important; }
+.forge-input-surface .controller-hotspot.dpad.right { right:5px!important; top:50%!important; transform:translateY(-50%)!important; }
+.forge-input-surface .controller-hotspot.stick { position:relative!important; width:87px!important; height:87px!important; border-radius:50%!important; }
+.stick-knob { display:block; width:46px; height:46px; border-radius:50%; background:radial-gradient(circle at 35% 28%,#77716b,#34312e 44%,#171717 80%); border:1px solid rgba(235,218,196,.22); box-shadow:0 5px 11px rgba(0,0,0,.48),inset 0 1px 2px rgba(255,255,255,.15); transform:translate(var(--stick-shift-x,0),var(--stick-shift-y,0)); transition:transform .08s linear; pointer-events:none; }
+.stick-caption { position:absolute; bottom:-18px; color:#867b70; font:800 8px var(--font-display); letter-spacing:.16em; }
+.forge-input-core { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; min-width:0; }
+.forge-core-overline,.forge-core-foot { color:#7f7469; font-size:7px; font-weight:850; letter-spacing:.22em; text-align:center; }
+.forge-core-emblem { width:90px; height:90px; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--accent) 13%,#241b16),rgba(8,9,10,.94) 69%); border:1px solid color-mix(in srgb,var(--accent) 32%,rgba(230,212,188,.12)); box-shadow:0 0 0 8px rgba(255,255,255,.014),0 0 32px color-mix(in srgb,var(--accent) 12%,transparent),inset 0 1px rgba(255,255,255,.06); }
+.forge-core-emblem img { width:75px; height:75px; object-fit:contain; }
+.forge-core-actions { display:flex; justify-content:center; gap:8px; }
+.forge-input-surface .controller-hotspot.center { position:relative!important; min-width:65px!important; height:25px!important; padding:0 9px!important; border-radius:6px!important; font:800 7px "Inter",sans-serif!important; letter-spacing:.1em; }
+.forge-face-cluster { width:154px; height:154px; position:relative; border-radius:50%; border:1px solid rgba(255,255,255,.055); background:radial-gradient(circle,rgba(255,255,255,.035),rgba(0,0,0,.15) 68%); }
+.forge-input-surface .controller-hotspot.face { width:43px!important; height:43px!important; border-radius:50%!important; font-size:13px!important; }
+.forge-input-surface .controller-hotspot.face.north { left:50%!important; top:4px!important; transform:translateX(-50%)!important; }
+.forge-input-surface .controller-hotspot.face.south { left:50%!important; bottom:4px!important; transform:translateX(-50%)!important; }
+.forge-input-surface .controller-hotspot.face.west { left:4px!important; top:50%!important; transform:translateY(-50%)!important; }
+.forge-input-surface .controller-hotspot.face.east { right:4px!important; top:50%!important; transform:translateY(-50%)!important; }
+.forge-input-triggers { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:12px 6% 0; border-top:1px solid rgba(255,255,255,.055); }
+.forge-input-triggers>span { color:#6f665c; font-size:7px; font-weight:850; letter-spacing:.2em; }
+.forge-input-surface .controller-hotspot.trigger { position:relative!important; width:80px!important; height:29px!important; border-radius:6px!important; font-size:9px!important; }
+.controller-input-hud { border-top-color:rgba(224,199,171,.09)!important; }
+.hud-mode { color:var(--accent-2)!important; }
+.controller-bottom { color:#a89b8e!important; }
+.controller-bottom .controller-help { color:#82776c!important; }
+.controller-map-shell { grid-template-columns:minmax(0,1.32fr) minmax(300px,.8fr)!important; gap:16px!important; }
+.controller-mapping-panel { min-width:0; }
+.mapping-target-box { border-color:color-mix(in srgb,var(--accent) 23%,rgba(255,255,255,.1))!important; }
+.mapping-target-box:not(:disabled):hover { border-color:var(--accent)!important; }
+.mapping-chip.is-mapped kbd { border-color:color-mix(in srgb,var(--accent) 30%,transparent)!important; color:var(--accent-2)!important; }
+
+@media(max-width:1050px) {
+  .controller-map-shell { grid-template-columns:1fr!important; }
+  .single-controller-preview { min-height:0!important; }
+}
+@media(max-width:650px) {
+  .forge-appearance-card { align-items:flex-start; padding:16px; gap:12px; }
+  .forge-appearance-emblem { flex-basis:56px; width:56px; height:56px; }
+  .forge-appearance-emblem img { width:50px; height:50px; }
+  .forge-appearance-copy h4 { font-size:16px; }
+  .single-controller-stage.forge-input-stage { min-height:300px!important; }
+  .forge-input-surface { padding:10px 6px; }
+  .forge-input-layout { grid-template-columns:1fr 1fr; min-height:0; gap:9px; }
+  .forge-input-core { grid-column:1/-1; grid-row:2; order:3; flex-direction:row; flex-wrap:wrap; }
+  .forge-input-left { grid-column:1; grid-row:1; }
+  .forge-input-right { grid-column:2; grid-row:1; }
+  .forge-dpad,.forge-face-cluster { width:122px; height:122px; }
+  .forge-input-surface .controller-hotspot.dpad { width:37px!important; height:37px!important; }
+  .forge-input-surface .controller-hotspot.face { width:37px!important; height:37px!important; }
+  .forge-input-surface .controller-hotspot.stick { width:68px!important; height:68px!important; }
+  .stick-knob { width:36px; height:36px; }
+  .forge-input-triggers { padding:10px 2% 0; }
+}
+
+
+/* Complete live accent propagation — all interface highlights consume one setting. */
+:root {
+  --forge-accent-halo: color-mix(in srgb, var(--accent) 18%, transparent);
+  --forge-accent-wash: color-mix(in srgb, var(--accent) 8%, transparent);
+  --forge-accent-edge: color-mix(in srgb, var(--accent) 34%, transparent);
+}
+.brand-row:after,
+.eyebrow-line,
+.status-dot,
+.sidebar .version-mark,
+.setting-type-accent .accent-choices button.selected-accent:after { background-color:var(--accent)!important; }
+.nav-item.active,
+.nav-item:hover,
+.tab-strip button.active,
+.range-tabs button.active,
+.quality-option.selected,
+.layout-choice.active,
+.forge-result-tabs button.active,
+.forge-game-result:hover,
+.mapping-chip:hover,
+.mapping-chip.is-selected,
+.mapping-target-box.is-listening,
+.quick-action:hover,
+.quick-card:hover,
+.device-chip:hover,
+.remote-device-card:hover,
+.connection-card:hover {
+  border-color:var(--accent-border)!important;
+  box-shadow:0 0 0 1px var(--forge-accent-wash),0 10px 24px color-mix(in srgb,var(--accent) 9%,transparent)!important;
+}
+.nav-item.active,
+.tab-strip button.active,
+.range-tabs button.active,
+.quality-option.selected,
+.layout-choice.active,
+.forge-result-tabs button.active {
+  background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 17%,rgba(21,20,18,.94)),color-mix(in srgb,var(--accent) 5%,rgba(12,13,14,.92)))!important;
+}
+.nav-item.active svg,.nav-item.active .nav-label,
+.sidebar .nav-item.active .nav-icon,
+.metric-card .metric-icon,.quick-action svg,.panel-head svg,
+.remote-device-icon,.remote-phone-icon,.device-bubble,
+.forge-result-select,.forge-view-all,.forge-req-grid small,
+.forge-detail-back,.forge-rating-card .rating-value,
+.hud-mode,.mapping-chip.is-selected kbd,
+.mapping-target-box.is-listening strong {
+  color:var(--accent-2)!important;
+}
+.primary-action,.setting-action-button,.forge-search-button,
+.forge-progress-track i,.meter i,.quality-meter i,
+.status-progress i,.upload-progress i {
+  background:linear-gradient(110deg,var(--accent-3),var(--accent) 58%,var(--accent-2))!important;
+  border-color:var(--accent-border)!important;
+  color:var(--accent-contrast)!important;
+}
+.primary-action:hover,.setting-action-button:hover,.forge-search-button:hover {
+  filter:brightness(1.08) saturate(1.04)!important;
+  box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 25%,transparent)!important;
+}
+.status-dot,.status-dot:after,.status-indicator.is-live,
+.connection-status.is-connected,.live-indicator {
+  background:var(--accent)!important;
+  box-shadow:0 0 10px var(--accent-glow)!important;
+}
+.status-pill,.preview-pill,.tiny-tag,.device-chip,.quality-tag,
+.forge-game-result .forge-result-select,
+.forge-result-tabs button.active {
+  border-color:var(--accent-border)!important;
+}
+.setting-select:focus,.setting-input:focus,.setting-range input:focus,
+.forge-game-name:focus,.forge-search-row input:focus,
+.settings-import-file:focus,.mapping-target-box:focus-visible {
+  border-color:var(--accent)!important;
+  box-shadow:0 0 0 3px var(--forge-accent-halo)!important;
+}
+.forge-game-result:hover { background:color-mix(in srgb,var(--accent) 7%,rgba(18,19,20,.96))!important; }
+.forge-result-placeholder,.forge-studio-mark,.forge-review-score,
+.forge-rating-card .rating-icon,.device-bubble {
+  background:color-mix(in srgb,var(--accent) 12%,#171615)!important;
+  border-color:var(--accent-border)!important;
+}
+.forge-detail-studio .forge-studio-mark { background:linear-gradient(135deg,var(--accent-2),var(--accent))!important; color:var(--accent-contrast)!important; }
+.line-chart path[stroke],.network-radar .radar-sweep,
+.network-radar .radar-center,.network-radar .radar-ping,
+.sparkline i:after,.network-bars i.active { stroke:var(--accent)!important; background-color:var(--accent)!important; }
+#areaBlue stop,.line-chart stop { stop-color:var(--accent)!important; }
+input[type=checkbox],input[type=radio],input[type=range],progress { accent-color:var(--accent)!important; }
+.accent-choices button.selected-accent { outline:2px solid var(--accent-3)!important; outline-offset:4px!important; }
+.forge-input-surface .controller-hotspot.shoulder:hover,
+.forge-input-surface .controller-hotspot.shoulder.is-selected,
+.forge-input-surface .controller-hotspot.shoulder.is-pressed {
+  border-color:var(--accent)!important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-row:after { transition:none!important; }
+}
+
+/* Remaining desktop widgets that were using fixed legacy highlight colors. */
+.metric-icon.purple-icon,.metric-icon.teal-icon,.metric-icon.blue-icon,
+.hw-icon,.quick-action>svg:first-child,.quick-action .qa-chevron,
+.host-mini-top .status-dot,.host-meta svg,.date-icon,.date-chip b small,
+.layout-choice.active b,.layout-choice.active .choice-dot,
+.layout-thumb i,.mapping-state,.mapping-row .mapping-state,
+.forge-patcher-intro .patcher-orb,.patcher-badges svg,
+.forge-game-result .forge-result-select,.forge-view-all,
+.forge-detail-req small,.forge-req-grid small,
+.controller-input-hud .hud-mode,.controller-input-hud output::selection {
+  color:var(--accent-2)!important;
+}
+.sparkline.blue-line i,.sparkline.purple-line i,.sparkline.teal-line i,
+.blue-line i,.purple-line i,.teal-line i,
+.layout-choice.active .choice-dot,.layout-thumb i,
+.date-icon,.patcher-orb,.patcher-badges span {
+  border-color:var(--accent-border)!important;
+}
+.sparkline.blue-line i,.sparkline.purple-line i,.sparkline.teal-line i,
+.blue-line i,.purple-line i,.teal-line i,
+.layout-choice.active .choice-dot,.patcher-orb {
+  background:color-mix(in srgb,var(--accent) 16%,#171615)!important;
+}
+.connection-card:hover,.quick-card:hover,.controller-promo:hover,
+.forge-library-card:hover,.forge-home-game:hover,.forge-game-result:hover,
+.remote-row:hover,.device-card:hover,.settings-shortcuts button:hover {
+  border-color:var(--accent-border)!important;
+  box-shadow:0 12px 32px color-mix(in srgb,var(--accent) 12%,transparent)!important;
+}
+.nav-pip,.live-label,.host-ready,.mapping-state,.good-text,
+.status-pill.good,.status-pill.connected {
+  color:var(--accent-2)!important;
+}
+.nav-pip,.host-ready .status-dot,.status-pill.good:before,
+.status-pill.connected:before { background:var(--accent)!important; }
+.version-mark,.top-avatar {
+  background:linear-gradient(145deg,var(--accent-2),var(--accent))!important;
+  border-color:var(--accent-border)!important;
+  color:var(--accent-contrast)!important;
+}
+.forge-search-button,.forge-progress-track i,.forge-add-progress .forge-progress-detail strong,
+.forge-game-result[aria-selected=true],.forge-result-tabs button.active,
+.quality-option.selected i,.tab-strip button.active:after {
+  border-color:var(--accent-border)!important;
+}
+
+/* Extend the selected accent into the desktop environment and secondary navigation. */
+.desktop-shell {
+  background:
+    radial-gradient(ellipse 56% 46% at 84% 5%, color-mix(in srgb,var(--accent) 12%,transparent),transparent 68%),
+    radial-gradient(ellipse 64% 65% at 47% 112%, color-mix(in srgb,var(--accent-2) 7%,transparent),transparent 70%),
+    #0a0b0d!important;
+}
+.desktop-shell:before {
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--accent) 3%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--accent) 3%,transparent) 1px,transparent 1px)!important;
+}
+.sidebar { border-right-color:color-mix(in srgb,var(--accent) 17%,transparent)!important; }
+.desktop-topbar { border-bottom-color:color-mix(in srgb,var(--accent) 14%,transparent)!important; }
+.glass,.panel.glass,.library-toolbar.glass,.setting-card.glass,.connection-card.glass,.quick-card.glass,.controller-promo.glass,.system-panel.glass,.session-panel.glass,.stream-card.glass,.network-card.glass {
+  border-color:color-mix(in srgb,var(--accent) 12%,rgba(221,207,190,.07))!important;
+}
+.settings-nav button.active {
+  color:#fff7ef!important;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 17%,transparent),color-mix(in srgb,var(--accent) 5%,transparent))!important;
+  box-shadow:inset 3px 0 var(--accent),inset 0 1px rgba(255,255,255,.035)!important;
+}
+.settings-nav button.active svg,.settings-nav button.active .nav-arrow { color:var(--accent-2)!important; }
+.settings-nav button:hover { background:color-mix(in srgb,var(--accent) 8%,transparent)!important; }
+.pair-code:hover,.filter-pill:hover,.sort-pill:hover,.settings-shortcuts button:hover {
+  border-color:var(--accent-border)!important;
+  background:var(--accent-soft)!important;
+}
+.desktop-footer-note svg,.host-meta svg,.date-icon { color:var(--accent-2)!important; }
+
+
+/* FORGE identity: the live mark is an inline SVG, so its metal gradient and halo
+   inherit the selected accent instead of being baked into an external orange PNG. */
+.forge-mark-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  overflow: visible;
+  filter: drop-shadow(0 0 8px var(--accent-glow)) drop-shadow(0 3px 8px rgba(0,0,0,.42));
+  transition: filter .22s ease, color .22s ease;
+}
+.brand-mark .forge-mark-svg { width: 100%; height: 100%; }
+.version-mark .forge-mark-svg { width: 19px; height: 19px; }
+.top-avatar .forge-mark-svg { width: 100%; height: 100%; }
+.forge-core-emblem .forge-mark-svg { width: 75px; height: 75px; }
+.manual-patch-icon .forge-mark-svg { width: 42px; height: 42px; }
+.forge-appearance-emblem .forge-mark-svg { width: 62px; height: 62px; }
+.brand-mark { filter: drop-shadow(0 5px 14px color-mix(in srgb,var(--accent) 25%,transparent))!important; }
+.brand-mark .mark-svg { filter: none!important; }
+.brand-word { display: block!important; font-family: var(--font-display)!important; font-size: 25px!important; font-weight: 900!important; font-style: italic; line-height: 1; letter-spacing: .13em!important; color: #fff8f4!important; transform: skewX(-7deg) scaleX(.98); transform-origin: left center; }
+.brand-word span { display: none!important; }
+.version-mark { display:grid!important; place-items:center!important; background: color-mix(in srgb,var(--accent) 15%,#151515)!important; border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)!important; box-shadow:0 0 12px color-mix(in srgb,var(--accent) 16%,transparent)!important; }
+.top-avatar { background:color-mix(in srgb,var(--accent) 17%,#171717)!important; border-color:color-mix(in srgb,var(--accent) 43%,transparent)!important; }
+.forge-core-emblem img { display:none; }
+.forge-appearance-emblem img { display:none; }
+.manual-patch-icon img { display:none; }
+
+/* Readability pass: retain the compact industrial layout without micro-text. */
+html, body { font-family: var(--font-ui); font-size: 14px; }
+button, input, select, textarea { font-family: var(--font-ui); }
+h1, h2, h3, h4, .brand-word, .forge-core-overline { font-family: var(--font-display)!important; }
+.nav-item, .nav-item span { font-size: 13px!important; }
+.side-caption { font-size: 10px!important; letter-spacing: .18em!important; }
+.eyebrow, .eyebrow-small { font-size: 10px!important; letter-spacing: .13em!important; }
+.version-ready, .sidebar-version, .performance-head small { font-size: 10px!important; }
+.preview-pill, .tiny-tag, .status-pill, .platform-tag { font-size: 9px!important; }
+.filter-pill, .sort-pill, .tab-strip button { font-size: 11px!important; }
+.settings-field .setting-copy>small, .setting-line small, .settings-runtime-note { font-size: 12px!important; }
+.settings-field .setting-copy>b, .setting-line b { font-size: 14px!important; }
+.forge-core-overline, .forge-core-foot, .stick-caption { font-size: 9px!important; }
+
+/* === Authoritative Controller Input Surface Alignment Fix === */
+body .forge-input-surface .controller-hotspot.stick,
+body .forge-input-surface .controller-hotspot.stick.left-stick,
+body .forge-input-surface .controller-hotspot.stick.right-stick,
+body .forge-input-surface .controller-hotspot.shoulder,
+body .forge-input-surface .controller-hotspot.trigger,
+body .forge-input-surface .controller-hotspot.center {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+}
+body .forge-input-surface .controller-hotspot.dpad.up {
+  left: 50% !important; right: auto !important; top: 6px !important; bottom: auto !important;
+  transform: translateX(-50%) !important;
+}
+body .forge-input-surface .controller-hotspot.dpad.down {
+  left: 50% !important; right: auto !important; top: auto !important; bottom: 6px !important;
+  transform: translateX(-50%) !important;
+}
+body .forge-input-surface .controller-hotspot.dpad.left {
+  left: 6px !important; right: auto !important; top: 50% !important; bottom: auto !important;
+  transform: translateY(-50%) !important;
+}
+body .forge-input-surface .controller-hotspot.dpad.right {
+  left: auto !important; right: 6px !important; top: 50% !important; bottom: auto !important;
+  transform: translateY(-50%) !important;
+}
+body .forge-input-surface .controller-hotspot.face.north {
+  left: 50% !important; right: auto !important; top: 6px !important; bottom: auto !important;
+  transform: translateX(-50%) !important;
+}
+body .forge-input-surface .controller-hotspot.face.south {
+  left: 50% !important; right: auto !important; top: auto !important; bottom: 6px !important;
+  transform: translateX(-50%) !important;
+}
+body .forge-input-surface .controller-hotspot.face.west {
+  left: 6px !important; right: auto !important; top: 50% !important; bottom: auto !important;
+  transform: translateY(-50%) !important;
+}
+body .forge-input-surface .controller-hotspot.face.east {
+  left: auto !important; right: 6px !important; top: 50% !important; bottom: auto !important;
+  transform: translateY(-50%) !important;
+}
+body .forge-input-surface .forge-dpad,
+body .forge-input-surface .forge-face-cluster {
+  width: 144px !important;
+  height: 144px !important;
+}
+body .forge-input-surface .controller-hotspot.stick {
+  margin-bottom: 18px !important;
+}

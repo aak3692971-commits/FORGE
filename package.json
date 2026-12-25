@@ -1,0 +1,31 @@
+{
+  "name": "forge-prototype",
+  "version": "0.0.1-prototype",
+  "private": true,
+  "packageManager": "pnpm@10.17.1",
+  "scripts": {
+    "build": "tsc -b && node apps/host/scripts/copy-static.mjs",
+    "typecheck": "tsc -b",
+    "test": "pnpm build && node --test packages/shared/test/*.test.mjs apps/host/test/*.test.mjs",
+    "dev:host": "pnpm --filter @forge/host build && electron apps/host",
+    "test:patcher": "pnpm --filter @forge/host build && node --test apps/host/test/patch-installer.test.mjs apps/host/test/patch-installer-e2e.test.mjs apps/host/test/patch-installer-wiring.test.mjs",
+    "patch:make": "node scripts/make-forge-patch.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.0.0",
+    "electron": "38.2.0",
+    "electron-builder": "26.0.12",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "koffi"
+    ]
+  },
+  "description": "FORGE Prototype v.0.01 \u2014 PC gaming and cross-device play platform",
+  "productName": "FORGE Prototype"
+}

@@ -1,0 +1,194 @@
+/* FORGE — unified production-minded finish.
+ * One active stylesheet layer; old history kept outside distributable.
+ * Translucent controller is live DOM/SVG, never a flat painted image.
+ */
+:root{
+ --font:"Inter","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+ --font-display:"Manrope","Segoe UI Variable","Inter",system-ui,sans-serif;
+ --ink:#edf5fb; --muted:#b4c5d4; --muted2:#87a1b7;
+ --border:rgba(163,199,226,.15); --cyan:#73daf5; --blue:#76b5ff; --violet:#a9a2f2;
+ --glass-border:rgba(190,223,241,.16); --glass-blur:30px;
+}
+body,button,input,select,textarea{font-family:var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand-word,.console-wordmark,.console-feature-title,.controller-device-copy h3{font-family:var(--font-display);font-kerning:normal}
+button{transition-timing-function:cubic-bezier(.21,.68,.22,1)!important}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #a0e9ff;outline-offset:3px}
+::selection{background:rgba(119,209,245,.3);color:white}
+/* Workstation: more polished restrained colors; avoid hiding or removing pages. */
+.desktop-shell{background:radial-gradient(ellipse 70% 65% at 94% 7%,rgba(74,112,156,.13),transparent 63%),radial-gradient(ellipse 80% 70% at 52% 103%,rgba(83,94,164,.11),transparent 65%),#0a101b}
+.sidebar{background:linear-gradient(168deg,rgba(16,24,37,.93),rgba(10,18,29,.90))!important;border-right:1px solid rgba(183,220,236,.12)!important}
+.glass,.panel.glass{background:linear-gradient(153deg,rgba(33,47,64,.53),rgba(16,25,39,.46))!important;border:1px solid rgba(182,211,235,.14)!important;box-shadow:0 18px 48px rgba(0,0,0,.16),inset 0 1px rgba(242,249,255,.055)!important;backdrop-filter:blur(29px) saturate(133%)!important;-webkit-backdrop-filter:blur(29px) saturate(133%)!important}
+.glass-inset{background:rgba(5,15,27,.34)!important;border-color:rgba(167,214,238,.13)!important}
+.brand-mark{width:42px;height:42px;filter:none!important;display:grid;place-items:center}
+.brand-mark:before,.brand-mark:after{content:none!important}
+.brand-mark .mark-svg{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 12px rgba(6,13,24,.27));transition:transform .35s ease,filter .35s ease}
+.brand-row:hover .mark-svg,.console-brand:hover .mark-svg{transform:translateY(-1px) scale(1.04);filter:drop-shadow(0 4px 14px rgba(90,197,241,.2))}
+.brand-word{font-weight:800;letter-spacing:.17em;font-size:16px;color:#eff8ff}
+.brand-word span{font-family:var(--font);font-size:8px;letter-spacing:.21em;color:#829cae;font-weight:650}
+.console-wordmark{font-weight:800;letter-spacing:.29em}
+.console-brand .brand-mark{filter:none!important;animation:none!important}
+.version-mark,.top-avatar,.ai-avatar{display:grid;place-items:center;overflow:hidden}
+.version-mark img,.top-avatar img,.ai-avatar img{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}
+.sidebar-version .version-mark{background:transparent!important}
+.nav-item{border:1px solid transparent;border-radius:11px;min-height:41px;color:#a9bdcc;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.nav-item:hover{background:rgba(153,203,238,.075);color:#f4faff;transform:translateX(2px)}
+.nav-item.active{color:#f5fbff;background:linear-gradient(95deg,rgba(88,166,211,.16),rgba(76,108,158,.045))!important;border-color:rgba(142,212,242,.17)!important;box-shadow:inset 2px 0 #85e4fa,inset 0 1px rgba(227,247,255,.04)!important}
+.nav-item.active svg{color:#9de3ff;filter:none}
+.nav-item.active:after{background:#a8edff;box-shadow:0 0 6px rgba(106,227,249,.55)}
+.page-view .page-title-row h1,.welcome-row h1{font-weight:800;letter-spacing:-.04em}
+.page-title-row em{font-style:normal;background:linear-gradient(95deg,#b2e9fa,#a9b7fa);color:transparent;background-clip:text;-webkit-background-clip:text}
+.welcome-sub,.mapping-instruction{color:#acc0d2!important;line-height:1.65}
+.eyebrow,.eyebrow-small,.side-caption{letter-spacing:.17em;font-weight:750;color:#91bacb}
+.tiny-tag{font-family:var(--font);font-weight:750;letter-spacing:.09em;padding:6px 9px;border-radius:7px;background:rgba(129,177,207,.09)!important;border-color:rgba(163,208,230,.18)!important;color:#bbd9eb!important}
+.primary-action,.console-play{background:linear-gradient(115deg,#90f0b0,#45d870 54%,#26b556)!important;color:#082414!important;box-shadow:0 10px 26px rgba(39,162,79,.18),inset 0 1px rgba(255,255,255,.52)!important;border:1px solid rgba(184,247,200,.44)!important;font-weight:800}
+.primary-action:hover,.console-play:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.console-play.is-launching,.console-play[data-launch-state="launching"]{background:linear-gradient(115deg,#ffd27a,#ffa347 58%,#ff8348)!important;color:#321405!important;border-color:rgba(255,210,151,.44)!important;box-shadow:0 10px 24px rgba(216,132,62,.2),inset 0 1px rgba(255,255,255,.35)!important}
+.console-play.is-launched,.console-play[data-launch-state="running"]{background:linear-gradient(115deg,#9af0bf,#5bd98d 54%,#2db666)!important;color:#052616!important;border-color:rgba(190,251,211,.44)!important}
+.outline-button,.quick-action,.console-tile{border-color:rgba(162,202,230,.19)!important}
+.outline-button:hover,.quick-action:hover{border-color:rgba(160,223,247,.4)!important}
+/* Transparent precision-pad. The device outline is an SVG with alpha, with controls as true buttons. */
+.controller-map-shell{grid-template-columns:minmax(0,1.46fr) minmax(300px,.76fr);gap:17px;align-items:stretch}
+.single-controller-preview{min-height:545px;padding:23px;overflow:hidden}
+.single-controller-preview:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 35% at 47% 44%,rgba(90,159,212,.07),transparent 82%)}
+.single-controller-stage{min-height:326px;padding:12px 2px 0;flex:1;isolation:isolate;background:radial-gradient(ellipse 55% 50% at 50% 48%,rgba(72,149,186,.10),transparent 100%);overflow:visible}
+.single-controller-stage:before{content:"";position:absolute;inset:8% 7%;border:1px solid rgba(172,223,242,.055);border-radius:24px;pointer-events:none;background:linear-gradient(90deg,transparent 49.8%,rgba(175,208,232,.055) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(175,208,232,.055) 50%,transparent 50.2%)}
+.controller-art,.single-controller-stage[data-family="xbox"] .controller-art,.single-controller-stage[data-family="playstation"] .controller-art{width:min(100%,610px)!important;aspect-ratio:500/340;height:auto;position:relative;flex:0 1 auto;margin:auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.20))}
+.controller-blueprint{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.controller-blueprint .pad-body{transition:stroke .22s,fill .22s}
+.controller-art:hover .pad-body{stroke:#b2e7f6;fill:rgba(101,171,218,.09)}
+.controller-hotspot,.single-controller-stage[data-family="xbox"] .controller-hotspot.face{z-index:3;display:grid;place-items:center;isolation:isolate;position:absolute;width:7%;height:auto;aspect-ratio:1;background:linear-gradient(152deg,rgba(38,66,86,.57),rgba(12,25,41,.43));border:1px solid rgba(177,221,240,.5);color:#e4f9ff;border-radius:50%;box-shadow:0 5px 14px rgba(0,9,21,.22),inset 0 1px 1px rgba(232,250,255,.23);transform:translate(-50%,-50%) scale(1);transition:transform .17s cubic-bezier(.2,.8,.2,1),border .16s,background .16s,box-shadow .17s;touch-action:none;user-select:none;cursor:pointer}
+.controller-hotspot::after{content:attr(data-label);position:relative;display:grid;place-items:center;inset:auto;width:auto;height:auto;font:800 clamp(9px,1.03vw,13px)/1 var(--font);text-shadow:0 1px 5px rgba(0,0,0,.28);color:inherit;transform:none;border:0;background:none;box-shadow:none;pointer-events:none}
+.controller-hotspot:hover,.controller-hotspot:focus-visible{background:linear-gradient(150deg,rgba(81,174,210,.36),rgba(46,69,108,.35));border-color:#b4f2ff;box-shadow:0 0 0 4px rgba(115,204,234,.11),0 0 22px rgba(91,202,252,.23),inset 0 1px rgba(255,255,255,.27);transform:translate(-50%,-50%) scale(1.09)}
+.controller-hotspot.is-selected{border-color:#c9f4ff;box-shadow:0 0 0 4px rgba(108,212,247,.16),0 0 25px rgba(94,213,247,.29),inset 0 1px rgba(255,255,255,.24)}
+.controller-hotspot.is-pressed,.controller-hotspot:active{background:linear-gradient(145deg,rgba(119,240,215,.5),rgba(56,148,191,.28));border-color:#a7ffeb;color:#f6fffe;box-shadow:0 0 0 5px rgba(101,240,214,.15),0 0 26px 5px rgba(116,233,226,.25),inset 0 3px 8px rgba(2,34,44,.27);transform:translate(-50%,-50%) scale(.91)}
+.controller-hotspot.face{width:7%;font-variant-numeric:tabular-nums}
+.controller-hotspot.face.south{left:77%;top:48%}
+.controller-hotspot.face.east{left:82%;top:41%}
+.controller-hotspot.face.west{left:72%;top:41%}
+.controller-hotspot.face.north{left:77%;top:34%}
+.controller-hotspot.face.south{--face:#8bf0cc}.controller-hotspot.face.east{--face:#f3a7a7}.controller-hotspot.face.west{--face:#a3cafa}.controller-hotspot.face.north{--face:#ead8a5}
+.controller-hotspot.face:before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid var(--face);opacity:.36}
+.controller-hotspot.shoulder,.controller-hotspot.trigger{width:15%;aspect-ratio:3/1;border-radius:11px 11px 6px 6px;background:linear-gradient(0deg,rgba(32,57,77,.64),rgba(110,163,194,.25));border-color:rgba(164,212,240,.42)}
+.controller-hotspot.trigger{width:12%;aspect-ratio:3.2/1;border-radius:12px 12px 5px 5px}
+.controller-hotspot.shoulder::after,.controller-hotspot.trigger::after{font-size:clamp(8px,.9vw,12px);letter-spacing:.08em}
+.controller-hotspot.shoulder.l1{left:29%;top:20%}.controller-hotspot.shoulder.r1{left:71%;top:20%}
+.controller-hotspot.trigger.l2{left:28.5%;top:11%}.controller-hotspot.trigger.r2{left:71.5%;top:11%}
+.controller-hotspot.center{width:7.5%;aspect-ratio:2.3/1;border-radius:8px;background:rgba(91,130,162,.13)}
+.controller-hotspot.center::after{font-size:clamp(7px,.76vw,10px);font-weight:700;letter-spacing:.02em}
+.controller-hotspot.center.select{left:44%;top:41%}.controller-hotspot.center.start{left:56%;top:41%}
+.controller-hotspot.stick{width:13.5%;aspect-ratio:1;border-radius:50%;left:34%;top:61%;background:radial-gradient(circle,rgba(54,97,119,.29),rgba(5,17,29,.54));border:2px solid rgba(139,188,215,.62);box-shadow:0 0 0 3px rgba(126,179,207,.12),inset 0 6px 13px rgba(1,13,26,.4),0 12px 22px rgba(0,0,0,.27);overflow:visible;touch-action:none}
+.controller-hotspot.stick::before{content:"";position:absolute;inset:20%;border-radius:50%;border:1px solid rgba(188,237,249,.64);background:radial-gradient(circle at 38% 28%,rgba(182,229,245,.32),rgba(50,87,117,.52) 54%,rgba(13,33,49,.88));box-shadow:inset 0 1px rgba(255,255,255,.25),0 3px 8px rgba(0,0,0,.2);transform:translate(var(--stick-shift-x,0px),var(--stick-shift-y,0px));transition:transform .11s cubic-bezier(.2,.8,.2,1)}
+.controller-hotspot.stick::after{content:attr(data-label);position:absolute;top:50%;left:50%;font-size:clamp(8px,.75vw,10px);transform:translate(calc(-50% + var(--stick-shift-x,0px)),calc(-50% + var(--stick-shift-y,0px)));transition:transform .11s cubic-bezier(.2,.8,.2,1);color:#cdeafb}
+.controller-hotspot.stick.is-dragging{border-color:#d4faff;box-shadow:0 0 0 6px rgba(123,217,249,.12),0 0 29px rgba(101,198,242,.34),inset 0 6px 13px rgba(1,13,26,.4);transform:translate(-50%,-50%) scale(1.03)}
+.controller-hotspot.stick.is-dragging::before,.controller-hotspot.stick.is-dragging::after{transition:none}
+.controller-hotspot.stick.left-stick{left:31%;top:42%}.controller-hotspot.stick.right-stick{left:61%;top:65%}
+.controller-hotspot.dpad{width:6.4%;aspect-ratio:1;border-radius:7px;background:linear-gradient(156deg,rgba(117,153,176,.29),rgba(20,44,63,.48));border-color:rgba(169,208,224,.32)}
+.controller-hotspot.dpad::after{font-size:clamp(11px,1.0vw,14px)}
+.controller-hotspot.dpad.up{left:42%;top:56%}.controller-hotspot.dpad.down{left:42%;top:70%}.controller-hotspot.dpad.left{left:37.2%;top:63%}.controller-hotspot.dpad.right{left:46.8%;top:63%}
+/* One shared shell; Xbox and PlayStation controls remain in their ergonomic locations. */
+.single-controller-stage[data-family="playstation"] .controller-hotspot.stick.left-stick{left:40%;top:65%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.stick.right-stick{left:60%;top:65%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.dpad.up{left:25%;top:34%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.dpad.down{left:25%;top:48%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.dpad.left{left:20.2%;top:41%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.dpad.right{left:29.8%;top:41%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.center.select{left:44%;top:41%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.center.start{left:56%;top:41%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.shoulder.l1{left:29%;top:20%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.shoulder.r1{left:71%;top:20%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.trigger.l2{left:28.5%;top:11%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.trigger.r2{left:71.5%;top:11%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.face.south{left:77%;top:48%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.face.east{left:82%;top:41%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.face.west{left:72%;top:41%}
+.single-controller-stage[data-family="playstation"] .controller-hotspot.face.north{left:77%;top:34%}
+.controller-input-hud{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:6px;padding:10px 12px;border:1px solid rgba(161,206,230,.14);border-radius:10px;background:rgba(9,22,37,.23);font-variant-numeric:tabular-nums;font-size:10px;color:#a4c1d5}
+.controller-input-hud .hud-mode{display:flex;align-items:center;gap:8px;font-size:9px;font-weight:800;letter-spacing:.13em;color:#b0d0e4}
+.controller-input-hud .hud-mode i{height:7px;width:7px;border-radius:50%;background:#92e1fa;box-shadow:0 0 0 4px rgba(130,214,247,.08),0 0 9px rgba(130,214,247,.24)}
+#controller-axis-readout{font-family:"Consolas","SFMono-Regular",monospace;white-space:pre-wrap;letter-spacing:.015em;color:#d2ecf9}
+.controller-bottom{margin-top:15px;gap:10px;flex-wrap:wrap}
+.controller-bottom,.controller-bottom span,.controller-help{font-size:11px!important;color:#9bbace!important;line-height:1.4}
+.controller-mapping-panel{padding:23px}.mapping-instruction{font-size:12px}
+.mapping-target-box{border-radius:13px;background:linear-gradient(140deg,rgba(79,132,168,.13),rgba(18,38,53,.17));border-color:rgba(138,211,233,.18)}
+.controller-mapping-list{gap:8px}.mapping-chip{border-radius:10px;padding:10px 11px;min-height:38px;background:rgba(15,33,48,.27)}
+.mapping-chip:hover,.mapping-chip:focus-visible{border-color:rgba(163,219,247,.34)}
+@media(max-width:1080px){.controller-map-shell{grid-template-columns:1fr}.single-controller-preview,.controller-mapping-panel{min-height:0}.single-controller-stage{min-height:305px}.controller-art,.single-controller-stage[data-family="xbox"] .controller-art,.single-controller-stage[data-family="playstation"] .controller-art{width:min(100%,590px)!important}.controller-mapping-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){.single-controller-preview{padding:15px}.single-controller-stage{min-height:190px;padding:0}.controller-art,.single-controller-stage[data-family="xbox"] .controller-art,.single-controller-stage[data-family="playstation"] .controller-art{width:min(100%,410px)!important}.controller-input-hud{font-size:9px}.controller-mapping-panel{padding:16px}.controller-mapping-list{grid-template-columns:repeat(2,minmax(0,1fr))}.controller-hotspot.center::after{font-size:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.controller-header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.controller-family-switch{padding:7px 10px;font-size:9px;font-weight:750;letter-spacing:.08em;white-space:nowrap;border:1px solid rgba(171,219,237,.24);border-radius:7px;background:rgba(53,96,119,.17);color:#c6e8f7;transition:background .18s,border-color .18s}
+.controller-family-switch:hover:not(:disabled){background:rgba(94,183,211,.23);border-color:#8bdaee}
+.controller-family-switch:disabled{opacity:.54;cursor:default}
+.controller-mark{position:absolute;left:50%;top:40%;width:7%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.73;filter:drop-shadow(0 3px 10px rgba(76,162,217,.25));pointer-events:none;user-select:none;z-index:1;border-radius:28%}
+@media(max-width:650px){.controller-header-actions{gap:4px}.controller-family-switch{font-size:8px;padding:5px 6px}}
+/* Specificity reset for the old image-aligned Xbox hit targets: these coordinates
+   describe the NEW transparent vector shell rather than an archived PNG canvas. */
+.single-controller-stage[data-family="xbox"] .controller-hotspot.face{width:7%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.face.south{left:77%;top:48%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.face.east{left:82%;top:41%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.face.west{left:72%;top:41%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.face.north{left:77%;top:34%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.shoulder.l1{left:29%;top:20%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.shoulder.r1{left:71%;top:20%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.trigger.l2{left:28.5%;top:11%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.trigger.r2{left:71.5%;top:11%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.center.select{left:44%;top:41%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.center.start{left:56%;top:41%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.stick.left-stick{left:31%;top:42%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.stick.right-stick{left:61%;top:65%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.dpad.up{left:42%;top:56%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.dpad.down{left:42%;top:70%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.dpad.left{left:37.2%;top:63%}
+.single-controller-stage[data-family="xbox"] .controller-hotspot.dpad.right{left:46.8%;top:63%}
+.controller-art>img.controller-mark{position:absolute;inset:auto;left:50%;top:40%;right:auto;bottom:auto;width:6.8%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 9px rgba(85,186,222,.17));border-radius:28%;object-fit:contain;pointer-events:none;opacity:.68}
+
+/* FORGE vivid glass controller + compact local Patch Studio */
+.single-controller-stage{min-height:0!important;padding:4px 0!important;background:radial-gradient(ellipse at 50% 42%,rgba(4,150,249,.13),transparent 64%)!important}
+.single-controller-stage::before{display:none!important}
+.controller-art,.single-controller-stage[data-family] .controller-art{width:100%!important;max-width:750px!important;height:660px!important;aspect-ratio:auto!important;filter:none!important;overflow:hidden!important}
+#forge-controller-frame{display:block;border:0;width:100%;height:100%;background:transparent;border-radius:16px;filter:drop-shadow(0 18px 30px rgba(0,15,32,.32))}
+@media(max-width:950px){.controller-art,.single-controller-stage[data-family] .controller-art{height:560px!important}}
+@media(max-width:650px){.controller-art,.single-controller-stage[data-family] .controller-art{height:380px!important}}
+.manual-patch-layout{align-items:start}.manual-patch-main{position:relative;overflow:hidden;padding:28px;display:flex;flex-direction:column;gap:13px;background:linear-gradient(145deg,rgba(35,72,96,.48),rgba(8,20,35,.71))!important}
+.manual-patch-main:before{content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;background:linear-gradient(118deg,transparent,rgba(70,204,255,.065),transparent);opacity:.75}
+.manual-patch-icon{width:60px;height:60px;border:1px solid rgba(99,228,255,.34);border-radius:18px;padding:6px;background:rgba(13,33,58,.58);box-shadow:0 12px 28px rgba(0,90,140,.15)}
+.manual-patch-icon img{width:100%;height:100%;object-fit:contain}
+.manual-patch-main h2{font-size:clamp(22px,2vw,32px);letter-spacing:-.055em;margin:0;font-weight:800}
+.manual-patch-main p{line-height:1.65;max-width:70ch;color:#b7cbdc;font-size:13px;margin:0}
+.manual-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:7px 0}
+.manual-steps>div{padding:13px 11px;border:1px solid rgba(128,193,222,.15);border-radius:12px;background:rgba(8,30,47,.4);display:grid;gap:8px}
+.manual-steps b{font-size:11px;color:#43e1ff}.manual-steps span{font-size:11px;color:#d5e7f0}
+.manual-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:7px}.manual-actions button{min-height:40px}
+.manual-workspace{padding:12px 13px;color:#96ddec;background:rgba(4,21,35,.5);border:1px solid rgba(54,172,212,.24);border-radius:9px;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,Consolas,monospace}
+.manual-patch-review{padding:17px;border:1px solid rgba(41,205,243,.35);border-radius:13px;background:rgba(4,36,52,.53)}.manual-patch-review[hidden]{display:none}
+.manual-review-head{display:flex;justify-content:space-between}.manual-patch-review h3{font-size:17px;letter-spacing:-.02em;margin:10px 0}
+.manual-patch-files{display:grid;gap:7px;max-height:210px;overflow:auto}.manual-patch-file{padding:9px 10px;background:rgba(11,27,43,.65);border:1px solid rgba(127,186,214,.16);border-radius:9px;display:grid;gap:5px}
+.manual-patch-file strong{font:12px ui-monospace,Consolas,monospace;color:#ecf9ff;overflow-wrap:anywhere}.manual-patch-file small{font:10px ui-monospace,Consolas,monospace;color:#91aebe}
+.manual-warning{margin-top:12px!important;font-size:11px!important;color:#d4b692!important}
+.manual-patch-log{max-height:210px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;border:1px solid rgba(88,172,204,.2);border-radius:10px;background:rgba(5,14,23,.62);padding:12px;color:#b6dbeb;font:11px/1.6 ui-monospace,Consolas,monospace}
+@media(max-width:650px){.manual-steps{grid-template-columns:1fr}.manual-patch-main{padding:18px}}
+
+/* Transparent matte-controller artwork; allocate only the actual two-view model. */
+.single-controller-stage[data-family="xbox"] .controller-art{height:640px!important}
+.single-controller-stage[data-family="playstation"] .controller-art{height:585px!important}
+#forge-controller-frame{background:transparent!important;border:0!important;border-radius:0!important;filter:none!important}
+@media(max-width:1050px){.single-controller-stage[data-family] .controller-art{height:585px!important}}
+@media(max-width:650px){.single-controller-stage[data-family] .controller-art{height:400px!important}}
+
+/* Transparent matte-controller artwork; allocate only the actual two-view model. */
+.single-controller-stage[data-family="xbox"] .controller-art{height:640px!important}
+.single-controller-stage[data-family="playstation"] .controller-art{height:585px!important}
+#forge-controller-frame{background:transparent!important;border:0!important;border-radius:0!important;filter:none!important}
+@media(max-width:1050px){.single-controller-stage[data-family] .controller-art{height:585px!important}}
+@media(max-width:650px){.single-controller-stage[data-family] .controller-art{height:400px!important}}
+.console-play[data-launch-phase="pending"] .button-icon svg,.console-play[data-launch-phase="dispatched"] .button-icon svg,.console-play[data-launch-state="running"] .button-icon svg{display:none}
+.console-play[data-launch-phase="pending"] .button-icon:after{content:'×';font-size:21px;line-height:1}
+.console-play[data-launch-phase="dispatched"] .button-icon:after{content:'';display:block;width:14px;height:14px;border:2px solid rgba(50,27,5,.25);border-top-color:#492708;border-radius:50%;animation:forge-console-spin .7s linear infinite}
+.console-play[data-launch-state="running"] .button-icon:after{content:'✓';font-size:15px;font-weight:900}
+@keyframes forge-console-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.console-play[data-launch-phase="dispatched"] .button-icon:after{animation:none}}
+
+.pair-qr{margin:0 0 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pair-qr img{background:#fff;border-radius:12px;padding:6px;image-rendering:pixelated}
+.pair-qr figcaption{font-size:12px;opacity:.7}
