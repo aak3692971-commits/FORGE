@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="true" />
+    <application
+        android:appCategory="game"
+        android:isGame="true"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="false"
+        android:label="FORGE"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:replace="android:allowBackup,android:theme"
+        android:theme="@style/Theme.FORGE">
+        <activity android:name=".ShellActivity" android:exported="true" android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter android:autoVerify="false">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="forge" android:host="pair" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".scan.QrScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Built-in player (Moonlight). Its launcher icon is removed so only FORGE shows on the home screen,
+             and its screens get their own theme because the app theme is FORGE's. -->
+        <activity android:name="com.limelight.PcView" android:theme="@style/AppTheme" tools:node="merge">
+            <intent-filter tools:node="removeAll" />
+        </activity>
+        <activity android:name="com.limelight.AppView" android:theme="@style/AppTheme" tools:node="merge" />
+        <activity android:name="com.limelight.HelpActivity" android:theme="@style/AppTheme" tools:node="merge" />
+        <activity android:name="com.limelight.preferences.StreamSettings" android:theme="@style/AppTheme" tools:node="merge" />
+        <activity android:name="com.limelight.preferences.AddComputerManually" android:theme="@style/AppTheme" tools:node="merge" />
+        <provider android:name="com.limelight.PosterContentProvider" android:authorities="poster.com.forge.receiver"
+            tools:replace="android:authorities" />
+    </application>
+</manifest>

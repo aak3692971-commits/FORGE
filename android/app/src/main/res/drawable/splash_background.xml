@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown the moment FORGE opens, before the screens are drawn (Android 11 and older; Android 12+ uses the system splash). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><solid android:color="#FF07080D" /></shape></item>
+    <item android:gravity="center" android:width="144dp" android:height="144dp">
+        <bitmap android:src="@drawable/forge_mark_art" android:gravity="fill" />
+    </item>
+</layer-list>

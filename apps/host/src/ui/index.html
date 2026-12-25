@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: forge-cover: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'none';">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<meta name="theme-color" content="#11100f" />
+<meta name="color-scheme" content="dark">
+<title>FORGE — Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="refinement.css" />
+<link rel="stylesheet" href="settings-system.css" />
+<link rel="stylesheet" href="empty-library-backgrounds.css" />
+<link rel="stylesheet" href="electron-chrome.css" />
+<link rel="stylesheet" href="forge-finish.css" />
+<link rel="stylesheet" href="hybrid-ui.css" />
+<link rel="stylesheet" href="forge-brand.css" />
+<link rel="stylesheet" href="forge-accent.css" />
+</head>
+<body class="electron-shell">
+<!-- Frameless Electron window chrome (matches preview layout; only visible in installed app) -->
+<div class="win-chrome" id="winChrome" role="banner">
+  <div class="win-drag" aria-hidden="true"></div>
+  <div class="win-controls">
+    <button type="button" class="win-btn win-min" id="winMin" title="Minimize" aria-label="Minimize">─</button>
+    <button type="button" class="win-btn win-max" id="winMax" title="Maximize" aria-label="Maximize">□</button>
+    <button type="button" class="win-btn win-close" id="winClose" title="Close" aria-label="Close">×</button>
+  </div>
+</div>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="16" rx="1"/><path d="m17 5 4-1 2 15-4 1z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+  <symbol id="i-stream" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 8l6 2-6 3z"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M5 17v-3l7-3 7 3v3"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 32 24"><path d="M8.1 5.5h15.8c3.1 0 4.8 1.6 5.5 5l1 5.1c.6 3.1-2.4 5.4-4.8 3.5l-4.4-3.4H10.8l-4.4 3.4c-2.4 1.9-5.4-.4-4.8-3.5l1-5.1c.7-3.4 2.4-5 5.5-5z"/><path d="M9.5 8.8v6M6.5 11.8h6M22.2 10.5h.1M25.2 13.5h.1"/><circle cx="13.2" cy="17.3" r="1.9"/><circle cx="18.8" cy="17.3" r="1.9"/><path d="M14 5.5c.6-2 3.4-2 4 0"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.1L12 19l-1.9-5.9L4 11l6.1-2.2z"/><path d="m19 3 .7 2.1L22 6l-2.3.8L19 9l-.7-2.2L16 6l2.3-.9z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.9 1.1l-.2 1.8h-2.8l-.2-1.8a8 8 0 0 1-1.9-1.1l-1.7.7-1.4-2.4L7.1 15a7.5 7.5 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.9-1.1l.2-1.8h2.8l.2 1.8a8 8 0 0 1 1.9 1.1l1.7-.7 1.4 2.4-1.4 1.1a7.5 7.5 0 0 1-.1 2z" transform="translate(0 -.8)"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v9m-4-4 4 4 4-4M7 18h10"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18H6a4 4 0 1 1 1-7.9A6 6 0 0 1 18.5 12 3.5 3.5 0 0 1 18 19H7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/></symbol>
+  <symbol id="i-memory" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 10v4m4-4v4m4-4v4m4-4v4M6 3v4m4-4v4m4-4v4m4-4v4M6 17v4m4-4v4m4-4v4m4-4v4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 3a4 4 0 0 1 6 0m-3 4h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 19"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="m13 2-3 8H5l6 12 3-9h5z"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <linearGradient id="forge-mark-accent-gradient" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="var(--accent-3)" />
+    <stop offset="0.52" stop-color="var(--accent)" />
+    <stop offset="1" stop-color="var(--accent-2)" />
+  </linearGradient>
+  <symbol id="i-forge-mark" viewBox="0 0 160 160">
+    <rect x="5.6" y="5.6" width="148.8" height="148.8" rx="35" fill="#0c0d0f" stroke="#34373d" stroke-width="3" />
+    <rect x="9.5" y="9.5" width="141" height="141" rx="31" fill="#1b1e22" opacity=".74" />
+    <path d="M40.9 36.25h85.6l-13.75 21.88H67.8V75h48.45l-13.13 20.94H67.8v27.8H40.9z" fill="url(#forge-mark-accent-gradient)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M42.4 38h77" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".34" />
+    <path d="M68.8 77h38" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".2" />
+  </symbol>
+</svg>
+<div id="app" class="desktop-mode">
+  <!-- DESKTOP MODE: default first screen -->
+  <div class="desktop-shell" id="desktop-ui">
+    <aside class="sidebar glass">
+      <div class="brand-row"><div class="brand-mark"><svg class="forge-mark-svg" viewBox="0 0 160 160" aria-hidden="true"><use href="#i-forge-mark"></use></svg></div><div class="brand-word" aria-label="FORGE">FORGE</div></div>
+      <div class="side-caption">WORKSPACE</div>
+      <nav class="nav-group" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard" aria-current="page"><svg><use href="#i-home"/></svg><span>Home</span></button>
+        <button class="nav-item" data-page="library"><svg><use href="#i-library"/></svg><span>Library</span></button>
+        <button class="nav-item" data-page="remoteplay"><svg><use href="#i-monitor"/></svg><span>Remote Play</span></button>
+        <button class="nav-item nav-advanced-toggle" type="button" id="nav-advanced-toggle" aria-expanded="false" aria-controls="nav-advanced"><svg><use href="#i-sliders"/></svg><span>Advanced</span><svg class="nav-arrow"><use href="#i-chevron"/></svg></button>
+        <div class="nav-advanced" id="nav-advanced" hidden>
+        <button class="nav-item nav-sub" data-page="streaming"><svg><use href="#i-stream"/></svg><span>Streaming</span></button>
+        <button class="nav-item nav-sub" data-page="networking"><svg><use href="#i-network"/></svg><span>Networking</span></button>
+        <button class="nav-item nav-sub" data-page="controls"><svg><use href="#i-gamepad"/></svg><span>Controls</span></button>
+        <button class="nav-item nav-sub" data-page="performance"><svg><use href="#i-activity"/></svg><span>Performance</span></button>
+        </div>
+        <button class="nav-item" data-page="settings"><svg><use href="#i-settings"/></svg><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-performance glass-inset">
+          <div class="performance-head"><span class="performance-pulse"><svg><use href="#i-activity"/></svg></span><span><b>Performance</b><small>HOST CPU / RAM</small></span><i class="status-dot"></i></div>
+          <div class="performance-metrics"><div><span>CPU</span><b id="sidebar-cpu">—</b><i><em id="sidebar-cpu-bar" style="width:0%"></em></i></div><div><span>RAM</span><b id="sidebar-ram">—</b><i><em id="sidebar-ram-bar" style="width:0%"></em></i></div></div>
+        </div>
+        <button class="sidebar-anywhere" type="button" data-goto="library"><span class="anywhere-pad"><svg><use href="#i-gamepad"/></svg></span><span><b>Your games</b><small>Anywhere you play</small></span><svg class="anywhere-chevron"><use href="#i-chevron"/></svg></button>
+        <div class="sidebar-version"><span class="version-mark"><svg class="forge-mark-svg" viewBox="0 0 160 160" aria-hidden="true"><use href="#i-forge-mark"></use></svg></span><span>FORGE <b>prototype v.0.01</b></span><span class="version-ready"><i class="status-dot"></i> PROTOTYPE</span></div>
+      </div>
+    </aside>
+    <main class="desktop-main">
+      <header class="desktop-topbar">
+        <div class="breadcrumb"><span>Workspace</span><svg><use href="#i-chevron"/></svg><b id="crumb-current">Home</b></div>
+        <div class="topbar-tools">
+          <div class="command-hint"><svg><use href="#i-search"/></svg><span>Quick find</span><kbd>CTRL K</kbd></div>
+          <div class="top-divider"></div>
+          <div class="link-chip" id="link-chip" role="status" aria-live="polite" title="Phone link"><i class="link-dot" id="link-chip-dot"></i><span id="link-chip-text">Checking phone…</span></div>
+          <div class="device-chip"><span class="status-dot"></span><span><span data-host-name>This PC</span></span></div>
+          <div class="top-user"><span class="top-avatar"><svg class="forge-mark-svg" viewBox="0 0 160 160" aria-hidden="true"><use href="#i-forge-mark"></use></svg></span><span><b>Player One</b><small><i class="status-dot"></i> Local profile</small></span></div>
+          <!-- window controls: Electron chrome only -->
+        </div>
+      </header>
+      <div class="desktop-content" id="desktop-content">
+        <section class="page-view active" data-view="dashboard">
+          <div class="home-layout">
+            <div class="home-primary">
+              <article class="featured-game glass concept-banner"><div class="hero-art"></div><div class="hero-art-vignette"></div><div class="portal-ground" aria-hidden="true"></div><div class="portal-figure" aria-hidden="true"></div><div class="hero-meta"><span class="hero-kicker">F O R G E</span><span class="hero-code">YOUR GAMES · EVERYWHERE</span></div><div class="hero-copy"><h2>Play Beyond <span>Your Screen.</span></h2><p>Stream your games. Anywhere. Anytime.</p><div class="hero-actions"><button class="primary-action" type="button" data-preview-empty-add><svg><use href="#i-plus"/></svg> Add a Game</button></div></div></article>
+              <section class="library-section concept-recent">
+                <div class="section-heading"><div><div class="eyebrow-small">◷ &nbsp; RECENTLY PLAYED</div></div><button class="text-link" data-goto="library">View All <svg><use href="#i-chevron"/></svg></button></div>
+                <div class="game-row empty-game-row">
+                  <article class="empty-games-panel glass" role="status"><span class="empty-games-icon"><svg><use href="#i-activity"/></svg></span><div class="empty-games-copy"><b>Loading play history…</b><span>FORGE is checking activity saved on this PC.</span></div></article>
+                </div>
+              </section>
+              <section class="library-section concept-library"><div class="section-heading"><div><div class="eyebrow-small">♧ &nbsp; YOUR GAME LIBRARY</div></div><button class="sort-pill" data-goto="library">LOADING…</button></div>
+                <div class="concept-library-row empty-game-row"><article class="empty-games-panel glass" role="status"><span class="empty-games-icon"><svg><use href="#i-library"/></svg></span><div class="empty-games-copy"><b>Loading local library…</b><span>FORGE is checking the games saved on this PC.</span></div></article></div>
+              </section>
+            </div>
+            <aside class="concept-rail">
+              <article class="panel glass connection-card"><div class="rail-card-head"><div><span class="wifi-glyph">⌁</span><span><b id="home-link-title">Not connected</b><small id="home-link-note">Waiting for a receiver</small></span></div><span class="tiny-tag" id="home-link-tag">NOT PAIRED</span></div><div class="connect-devices"><div><span class="device-bubble">⊞</span><b>This PC</b><small>Host</small></div><span class="link-arrows">↔</span><div><span class="device-bubble">▣</span><b>Phone</b><small>Receiver</small></div></div><div class="pair-code" aria-label="No pairing code generated"><span>▣ &nbsp; PAIRING</span><b>Not available</b><svg><use href="#i-chevron"/></svg></div></article>
+              <article class="panel glass quick-card"><div class="rail-card-head"><b>Quick Actions</b><button class="collapse-quick" aria-label="Collapse quick actions">⌃</button></div><button class="quick-action" type="button" data-preview-empty-add><svg><use href="#i-plus"/></svg><span>Add Game Manually</span><svg class="qa-chevron"><use href="#i-chevron"/></svg></button><button class="quick-action" data-goto="controls"><svg><use href="#i-gamepad"/></svg><span>Gamepad Settings</span><svg class="qa-chevron"><use href="#i-chevron"/></svg></button><button class="quick-action" data-goto="controls"><svg><use href="#i-sliders"/></svg><span>Layout Editor</span><svg class="qa-chevron"><use href="#i-chevron"/></svg></button><button class="quick-action" data-goto="networking"><svg><use href="#i-network"/></svg><span>Network Settings</span><svg class="qa-chevron"><use href="#i-chevron"/></svg></button></article>
+              <article class="controller-promo glass"><img src="assets/promo-controller.png" alt="" class="promo-controller-art"><div class="promo-vignette"></div><div class="promo-copy"><div class="promo-label">PLAY YOUR WAY</div><b>Customizable<br>Gamepad Layouts</b><span>Tailor your controls. Play your way.</span><button class="learn-more" data-goto="controls">Learn More <svg><use href="#i-chevron"/></svg></button></div></article>
+            </aside>
+          </div>
+          <div class="desktop-footer-note"><span><svg><use href="#i-shield"/></svg> FORGE DESKTOP · LOCAL SESSION</span><span>BUILD v.0.01 <i></i> GLASS INTERFACE</span></div>
+        </section>
+        <section class="page-view" data-view="library" id="page-library">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> COLLECTION MANAGER</div><h1>Your <em>library.</em></h1><p class="welcome-sub">Your PC games, organized in one place. Manage games installed on this PC.</p></div><button class="outline-button" type="button" data-preview-empty-add><svg><use href="#i-plus"/></svg> Add game</button></div>
+          <div class="library-toolbar glass"><div class="tab-strip"><button class="active">All games <span>…</span></button><button>Recently played</button><button>Favorites</button></div><div class="library-filters"><div class="filter-pill"><svg><use href="#i-sliders"/></svg> Filters</div><div class="sort-pill">Sort: <b>Name A–Z</b><svg><use href="#i-chevron-down"/></svg></div></div></div>
+          <div class="library-grid empty-library-grid" aria-live="polite"><article class="library-empty-state panel glass" role="status"><span class="empty-games-icon"><svg><use href="#i-library"/></svg></span><h2>Loading local games…</h2><p>FORGE is checking the games saved on this PC.</p></article></div>
+        </section>
+        <section class="page-view" data-view="remoteplay">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> DEVICE CONNECTION</div><h1>Remote <em>play.</em></h1><p class="welcome-sub">Pair a receiver and review the host-to-phone connection flow.</p></div><span class="preview-pill"><span class="neutral-dot"></span> HOST READY</span></div>
+          <div class="remote-layout">
+            <article class="panel glass remote-hero-card"><div class="remote-orbit"><span class="remote-orbit-ring"></span><span class="remote-device-icon"><svg><use href="#i-monitor"/></svg></span><span class="remote-phone-icon"><svg><use href="#i-phone"/></svg></span></div><span class="eyebrow-small">FORGE CONNECT</span><h2>Play beyond<br>your screen.</h2><p>Securely pair your Android receiver over your local network, then start a peer-to-peer remote-play session.</p><div class="stream-start-row"><button class="primary-action" id="stream-start-button" type="button"><svg><use href="#i-stream"/></svg> <span id="stream-start-label">Start streaming</span></button><small id="stream-start-note">Makes this PC ready. Then tap Play on your phone.</small></div><div class="remote-hero-status"><i class="neutral-dot" id="hero-session-dot" data-state="idle"></i><em id="hero-session-text">Waiting for a receiver</em><span class="hero-sep" aria-hidden="true"></span><span class="hero-host">Host: <span data-host-name>This PC</span></span></div><dl class="remote-session-live" id="remote-session-live" aria-label="Live session" hidden><div><dt>Status</dt><dd id="live-state">—</dd></div><div><dt>Connection</dt><dd id="live-path">—</dd></div><div><dt>Video</dt><dd id="live-video">—</dd></div><div><dt>Latency</dt><dd id="live-rtt">—</dd></div></dl></article>
+            <div class="remote-side-stack">
+              <article class="panel glass remote-pair-card"><div class="panel-head"><div><span class="eyebrow-small">SECURE PAIRING</span><h3>Connect a device</h3></div><span class="tiny-tag" id="pair-state">READY</span></div><div class="remote-pin-label">PAIRING CODE</div><div class="remote-pin" role="status"><b id="pair-pin">Not generated</b></div><div class="remote-pair-meta" id="pair-meta" hidden></div><div class="remote-pair-steps"><div><i>1</i><span><b>Open FORGE Receiver on your phone</b><small>Open the FORGE Receiver app on the same network.</small></span></div><div><i>2</i><span><b>Paste the pairing link</b><small>The receiver checks this PC's pinned certificate and device identity.</small></span></div><div><i>3</i><span><b>Start a session</b><small>Start a session when the receiver is paired.</small></span></div></div><button class="primary-action remote-pair-button" id="pair-open-button" type="button" data-pair-open><svg><use href="#i-link"/></svg> Generate pairing code</button></article>
+              <article class="panel glass remote-device-card"><div class="panel-head"><div><span class="eyebrow-small">LOCAL HOST</span><h3>Host details</h3></div><span class="status-pill subdued">READY</span></div><div class="remote-device-row"><span class="remote-row-icon"><svg><use href="#i-monitor"/></svg></span><span><b><span data-host-name>This PC</span></b><small>Windows PC · Host machine</small></span><i class="status-dot"></i></div><div class="remote-device-row"><span class="remote-row-icon"><svg><use href="#i-phone"/></svg></span><span><b id="link-card-title">No receiver connected</b><small id="link-card-note">Your phone will appear here after pairing.</small></span><i class="link-dot" id="link-card-dot"></i></div></article>
+              <article class="panel glass remote-player-card"><div class="panel-head"><div><span class="eyebrow-small">PLAYER PAIRING</span><h3>Connect the phone's player</h3></div><span class="tiny-tag" id="engine-state">CHECKING</span></div><p class="welcome-sub">On your phone open <b>Open player</b>, tap this PC, and type the 4-digit code it shows here. You only do this once per phone.</p><div class="setting-line"><input id="engine-pin" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="4-digit code" aria-label="4-digit code shown on the phone" style="background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:10px;color:inherit;padding:10px 12px;font:inherit;width:9em"><button class="primary-action" type="button" data-engine-pin>Pair phone</button></div></article>
+            </div>
+          </div>
+          <p class="preview-note desktop-preview-note">Generating a code opens a local, encrypted connection on your network. Each code works once and expires after two minutes.</p>
+        </section>
+        <section class="page-view" data-view="performance">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> HARDWARE OVERVIEW</div><h1>System <em>performance.</em></h1><p class="welcome-sub">A PC-first dashboard for the hardware behind your games.</p></div><span class="preview-pill"><span class="status-dot"></span> CPU/RAM LIVE WHEN HOST CONNECTED</span></div>
+          <div class="metric-grid"><article class="metric-card glass"><div class="metric-top"><span>GPU UTILIZATION</span><span class="metric-icon"><svg><use href="#i-cpu"/></svg></span></div><div class="metric-number" id="usageGpu">—<small>%</small></div><div class="metric-desc" id="gpu-detail">GPU monitoring not reported</div><div class="metric-unavailable-note" id="gpu-source-note">Live GPU utilization currently supports NVIDIA only. AMD and Intel telemetry are not implemented in this prototype.</div></article><article class="metric-card glass"><div class="metric-top"><span>CPU UTILIZATION</span><span class="metric-icon purple-icon"><svg><use href="#i-cpu"/></svg></span></div><div class="metric-number" id="usageCpu">—<small>%</small></div><div class="metric-desc" id="cpu-detail">Waiting for host readings</div><div class="sparkline purple-line" id="cpu-spark" aria-hidden="true"></div></article><article class="metric-card glass"><div class="metric-top"><span>MEMORY PRESSURE</span><span class="metric-icon teal-icon"><svg><use href="#i-memory"/></svg></span></div><div class="metric-number" id="usageRam">—<small>%</small></div><div class="metric-desc" id="ram-detail">Waiting for host readings</div><div class="meter wide-meter"><i id="ram-usage-meter" style="width:0%"></i></div><div class="metric-note"><span id="ram-used-detail">Used: —</span><span id="ram-free-detail">Available: —</span></div></article><article class="metric-card glass"><div class="metric-top"><span>NETWORK RTT</span><span class="metric-icon"><svg><use href="#i-wifi"/></svg></span></div><div class="metric-number" id="usageRtt">—<small> ms</small></div><div class="metric-desc" id="rtt-detail">No active measured receiver latency</div><div class="metric-unavailable-note">Latency appears only when an active native WebRTC session reports RTT.</div></article><article class="metric-card glass"><div class="metric-top"><span>VIDEO JITTER</span><span class="metric-icon teal-icon"><svg><use href="#i-wifi"/></svg></span></div><div class="metric-number" id="usageJitter">—<small> ms</small></div><div class="metric-desc" id="jitter-detail">Not reported by receiver</div><div class="metric-unavailable-note">Inbound video jitter from receiver RTCP statistics.</div></article><article class="metric-card glass"><div class="metric-top"><span>PACKET LOSS</span><span class="metric-icon purple-icon"><svg><use href="#i-wifi"/></svg></span></div><div class="metric-number" id="usagePacketLoss">—<small>%</small></div><div class="metric-desc" id="packet-loss-detail">Not reported by receiver</div><div class="metric-unavailable-note">Calculated from receiver inbound RTP packet counters.</div></article></div>
+          <div class="two-column-lower"><article class="panel glass large-panel"><div class="panel-head"><div><span class="eyebrow-small">LIVE RESOURCE HISTORY</span><h3>System load</h3></div></div><div class="chart-visual"><div class="chart-labels"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><svg viewBox="0 0 700 210" preserveAspectRatio="none" class="line-chart" id="load-chart" role="img" aria-label="CPU and memory load over the last few minutes"><defs><linearGradient id="areaBlue" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#43bfff" stop-opacity=".34"/><stop offset="1" stop-color="#43bfff" stop-opacity="0"/></linearGradient></defs><path id="load-cpu-area" d="" fill="url(#areaBlue)"/><path id="load-cpu-line" d="" fill="none" stroke="#5ecaff" stroke-width="3" vector-effect="non-scaling-stroke"/><path id="load-ram-line" d="" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></svg><p class="chart-empty" id="load-empty">Collecting host readings…</p><div class="chart-time"><span id="load-t0">&nbsp;</span><span>CPU solid · RAM dashed</span><span>now</span></div></div></article><article class="panel glass large-panel"><div class="panel-head"><div><span class="eyebrow-small">HARDWARE SUMMARY</span><h3>Detected components</h3></div><span class="tiny-tag">THIS PC</span></div><div class="hardware-list"><div><span class="hw-icon"><svg><use href="#i-cpu"/></svg></span><span class="hw-label"><b>Processor</b><small id="hw-cpu-model">Waiting for host readings</small></span><span class="hw-right" id="hw-cpu-threads">—</span></div><div><span class="hw-icon"><svg><use href="#i-memory"/></svg></span><span class="hw-label"><b>Memory</b><small>System memory</small></span><span class="hw-right" id="hw-ram-total">—</span></div><div><span class="hw-icon"><svg><use href="#i-cpu"/></svg></span><span class="hw-label"><b>Graphics</b><small id="hw-gpu-model">Not reported by this build</small></span><span class="hw-right" id="hw-gpu-usage">—</span></div></div></article></div>
+        </section>
+        <section class="page-view" data-view="streaming">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> VIDEO & AUDIO</div><h1>Streaming <em>settings.</em></h1><p class="welcome-sub">Tune resolution, encoder selection, sound capture and stream quality.</p></div><span class="preview-pill"><span class="neutral-dot"></span> NO ACTIVE SESSION</span></div>
+          <div class="stream-layout"><article class="stream-hero glass"><div class="stream-orb"><svg><use href="#i-cloud"/></svg><div class="orb-ring"></div></div><div class="eyebrow-small">SESSION STATUS</div><h2>Ready when<br>you are.</h2><p>Tune the video and sound here. To begin a stream, use Start streaming on the Remote Play page.</p><div class="stream-hero-foot"><span class="neutral-dot"></span> Waiting for a device <span class="divider-mini"></span> Host: <span data-host-name>This PC</span></div></article><div class="stream-controls"><article class="panel glass setup-panel"><div class="panel-head"><div><span class="eyebrow-small">VIDEO PROFILE</span><h3>Stream quality</h3></div><span class="tiny-tag">LIVE</span></div><div class="quality-options"><div class="quality-option"><span>HD</span><b>720p</b><small>30 frames/sec</small></div><div class="quality-option selected"><span>FULL HD</span><b>1080p</b><small>60 frames/sec</small><i>DEFAULT</i></div><div class="quality-option"><span>QHD</span><b>1440p</b><small>60 frames/sec</small></div></div><div class="setting-line"><span>Video encoder</span><b>Hardware · Auto <svg><use href="#i-chevron-down"/></svg></b></div><div class="setting-line"><span>Audio capture</span><b>System default <svg><use href="#i-chevron-down"/></svg></b></div></article><article class="panel glass setup-panel"><div class="panel-head"><div><span class="eyebrow-small">HOST DEVICE</span><h3>Connection overview</h3></div><span class="status-pill subdued">LOCAL</span></div><div class="connection-stats"><div><span>HOST NAME</span><b><span data-host-name>This PC</span></b></div><div><span>NETWORK</span><b>Private · Ethernet</b></div><div><span>PAIRING</span><b>Not connected</b></div></div></article></div></div>
+        </section>
+        <section class="page-view" data-view="networking">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> CONNECTIVITY & SECURITY</div><h1>Network <em>operations.</em></h1><p class="welcome-sub">A structure for host discovery, pairing, relay details, and connection security.</p></div><span class="preview-pill"><span class="status-dot"></span> LOCAL HOST</span></div>
+          <div class="network-hero glass"><div><span class="eyebrow-small">HOST DISCOVERY</span><h2>Your PC is the <em>home base.</em></h2><p>This mock interface displays the intended information layout only. Network operations are not connected.</p><div class="network-host-address"><svg><use href="#i-monitor"/></svg><div><b><span data-host-name>This PC</span></b><span>Host identity · Local machine</span></div><span class="status-pill">AVAILABLE</span></div></div><div class="network-radar"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-sweep"></div><div class="radar-center"><svg><use href="#i-wifi"/></svg></div><span class="radar-ping ping-one"></span><span class="radar-ping ping-two"></span></div></div>
+          <div class="network-grid"><article class="panel glass"><div class="panel-head"><div><span class="eyebrow-small">DEVICE PAIRING</span><h3>Trusted devices</h3></div><span class="tiny-tag" id="trusted-count">0 PAIRED</span></div><div id="trusted-devices"><div class="empty-state"><div class="empty-icon"><svg><use href="#i-shield"/></svg></div><b>No devices paired yet</b><p>Phones you pair appear here.</p><button class="outline-button compact" type="button" data-pair-open>Pair device</button></div></div></article><article class="panel glass"><div class="panel-head"><div><span class="eyebrow-small">SESSION SECURITY</span><h3>Security posture</h3></div><span class="status-pill subdued">PREVIEW</span></div><div class="security-list"><div><span class="security-check"><svg><use href="#i-check"/></svg></span><span><b>Device authorization</b><small>Pairing and trust controls</small></span><span class="list-state">Planned</span></div><div><span class="security-check"><svg><use href="#i-check"/></svg></span><span><b>Session protection</b><small>Transport and key handling</small></span><span class="list-state">Planned</span></div><div><span class="security-check"><svg><use href="#i-check"/></svg></span><span><b>Relay configuration</b><small>Direct and fallback routes</small></span><span class="list-state">Planned</span></div></div></article></div>
+        </section>
+        <section class="page-view" data-view="controls">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> INPUT & MAPPING</div><h1>Control <em>forge.</em></h1><p class="welcome-sub">A universal input surface with live button feedback, responsive sticks and precise keyboard mapping.</p></div><span class="preview-pill"><svg><use href="#i-gamepad"/></svg> INPUT LAB</span></div>
+          <div class="controller-map-shell" id="controller-map-shell">
+            <article class="panel glass controller-preview single-controller-preview">
+              <div class="panel-head controller-panel-head"><div><span class="eyebrow-small">CONTROLLER INPUT SURFACE</span><h3 id="active-controller-title">Xbox-style Gamepad</h3></div><div class="controller-head-actions"><div class="controller-layout-toggle" role="group" aria-label="Controller button layout"><button type="button" data-controller-layout="xbox" aria-pressed="true">Xbox</button><button type="button" data-controller-layout="playstation" aria-pressed="false">PlayStation</button></div><span class="tiny-tag" id="active-controller-status">INTERACTIVE PREVIEW</span></div></div>
+              <div class="single-controller-stage forge-input-stage" id="single-controller-stage">
+                <div class="forge-input-surface" aria-label="Interactive universal gamepad input layout">
+                  <div class="forge-input-rail"><span>LEFT SHOULDER <button type="button" class="controller-hotspot shoulder" data-control="L1" data-label="L1" aria-label="Left shoulder">L1</button></span><span>RIGHT SHOULDER <button type="button" class="controller-hotspot shoulder" data-control="R1" data-label="R1" aria-label="Right shoulder">R1</button></span></div>
+                  <div class="forge-input-layout">
+                    <div class="forge-input-side forge-input-left">
+                      <div class="forge-input-cluster-label">DIRECTIONAL</div>
+                      <div class="forge-dpad" aria-label="Directional controls">
+                        <button type="button" class="controller-hotspot dpad up" data-control="DpadUp" data-label="↑" aria-label="D-pad up">↑</button>
+                        <button type="button" class="controller-hotspot dpad left" data-control="DpadLeft" data-label="←" aria-label="D-pad left">←</button>
+                        <button type="button" class="controller-hotspot dpad right" data-control="DpadRight" data-label="→" aria-label="D-pad right">→</button>
+                        <button type="button" class="controller-hotspot dpad down" data-control="DpadDown" data-label="↓" aria-label="D-pad down">↓</button>
+                      </div>
+                      <button type="button" class="controller-hotspot stick left-stick" data-control="L3" aria-label="Left analog stick"><span class="stick-knob"></span><span class="stick-caption">L3</span></button>
+                    </div>
+                    <div class="forge-input-core">
+                      <span class="forge-core-overline">FORGE / INPUT MATRIX</span>
+                      <div class="forge-core-emblem"><svg class="forge-mark-svg" viewBox="0 0 160 160" aria-hidden="true"><use href="#i-forge-mark"></use></svg></div>
+                      <div class="forge-core-actions"><button type="button" class="controller-hotspot center" data-control="Select" data-label="SELECT" aria-label="Select">SELECT</button><button type="button" class="controller-hotspot center" data-control="Start" data-label="START" aria-label="Start">START</button></div>
+                      <span class="forge-core-foot">CLICK · HOLD · MAP</span>
+                    </div>
+                    <div class="forge-input-side forge-input-right">
+                      <div class="forge-input-cluster-label">ACTION</div>
+                      <div class="forge-face-cluster" aria-label="Action controls">
+                        <button type="button" class="controller-hotspot face north" data-control="Y" data-label="Y" aria-label="Y button">Y</button>
+                        <button type="button" class="controller-hotspot face west" data-control="X" data-label="X" aria-label="X button">X</button>
+                        <button type="button" class="controller-hotspot face east" data-control="B" data-label="B" aria-label="B button">B</button>
+                        <button type="button" class="controller-hotspot face south" data-control="A" data-label="A" aria-label="A button">A</button>
+                      </div>
+                      <button type="button" class="controller-hotspot stick right-stick" data-control="R3" aria-label="Right analog stick"><span class="stick-knob"></span><span class="stick-caption">R3</span></button>
+                    </div>
+                  </div>
+                  <div class="forge-input-triggers"><button type="button" class="controller-hotspot trigger" data-control="L2" data-label="L2" aria-label="Left trigger">L2</button><span>TRIGGER INPUTS</span><button type="button" class="controller-hotspot trigger" data-control="R2" data-label="R2" aria-label="Right trigger">R2</button></div>
+                </div>
+              </div>
+              <div class="controller-input-hud" aria-live="off"><span class="hud-mode"><i></i> LIVE INPUT PREVIEW</span><output id="controller-axis-readout" aria-label="Analog stick positions">L 0.00, 0.00 &nbsp; · &nbsp; R 0.00, 0.00</output></div>
+              <div class="controller-bottom"><span><span class="status-dot" id="controller-live-dot"></span><span id="controller-live-name">No gamepad detected · Click the controls to preview input</span></span><span class="controller-help">Press any control or drag an analog stick.</span></div>
+            </article>
+            <article class="panel glass controller-mapping-panel">
+              <div class="panel-head"><div><span class="eyebrow-small">KEY MAPPING</span><h3 id="mapping-direction-title">Keyboard → controller</h3></div><span class="tiny-tag" id="mapping-mode-badge">CUSTOM PROFILE</span></div>
+              <p class="mapping-instruction">Select an input, choose the capture box, then press the keyboard key you want to assign.</p>
+              <button id="mapping-target-box" class="mapping-target-box" type="button" disabled><span class="mapping-target-control">SELECT AN INPUT</span><strong>Waiting for target</strong><small>The selected input will be assigned to the next key you press.</small></button>
+              <div class="mapping-actions"><button id="mapping-clear-button" class="outline-button compact" type="button" disabled>Clear binding</button><span id="mapping-save-status">Mappings load automatically.</span></div>
+              <div id="mapping-list" class="controller-mapping-list"></div>
+            </article>
+          </div>
+          <div class="control-options controls-secondary"><article class="panel glass"><div class="panel-head"><div><span class="eyebrow-small">LAYOUT PROFILES</span><h3>Touch layouts</h3></div><span class="tiny-tag">03</span></div><div class="layout-choice active"><div class="layout-thumb layout-thumb-one"><i></i><i></i><i></i></div><span><b>Classic</b><small>Balanced · 8 controls</small></span><span class="choice-dot"></span></div><div class="layout-choice"><div class="layout-thumb layout-thumb-two"><i></i><i></i><i></i><i></i></div><span><b>Compact</b><small>Minimal · 6 controls</small></span><span class="choice-dot"></span></div><div class="layout-choice"><div class="layout-thumb layout-thumb-three"><i></i><i></i><i></i></div><span><b>Precision</b><small>Custom · 10 controls</small></span><span class="choice-dot"></span></div></article><article class="panel glass mapping-summary"><div class="panel-head"><div><span class="eyebrow-small">INPUT PIPELINE</span><h3>Mapping behavior</h3></div></div><div class="mapping-row"><span>Keyboard mappings</span><kbd>Custom</kbd><span class="mapping-state">Active</span></div><div class="mapping-row"><span>Controller feedback</span><kbd>Gamepad API</kbd><span class="mapping-state">Live</span></div><div class="mapping-row"><span>Virtual controller</span><kbd>Native driver</kbd><span class="mapping-state">Driver required</span></div></article></div>
+        </section>
+        <section class="page-view" data-view="settings">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> PERSONALIZE YOUR SPACE</div><h1>System <em>settings.</em></h1><p class="welcome-sub">General appearance, app behavior, local paths, and release preferences.</p></div><span class="preview-pill"><svg><use href="#i-settings"/></svg> VISUAL PREVIEW</span></div>
+          <div class="settings-layout"><div class="settings-nav panel glass"><button class="active"><svg><use href="#i-monitor"/></svg><span>Appearance</span><svg class="nav-arrow"><use href="#i-chevron"/></svg></button><button><svg><use href="#i-sliders"/></svg><span>General</span><svg class="nav-arrow"><use href="#i-chevron"/></svg></button><button><svg><use href="#i-network"/></svg><span>Network</span><svg class="nav-arrow"><use href="#i-chevron"/></svg></button><button><svg><use href="#i-stream"/></svg><span>Streaming</span><svg class="nav-arrow"><use href="#i-chevron"/></svg></button><button><svg><use href="#i-download"/></svg><span>Updates</span><svg class="nav-arrow"><use href="#i-chevron"/></svg></button><button><svg><use href="#i-shield"/></svg><span>Privacy & security</span><svg class="nav-arrow"><use href="#i-chevron"/></svg></button></div><div class="settings-content"><article class="panel glass setting-card"><div class="panel-head"><div><span class="eyebrow-small">INTERFACE</span><h3>Appearance</h3></div><span class="tiny-tag">LIVE</span></div><div class="setting-line"><span><b>Accent color</b><small>Highlight color for active controls</small></span><div class="accent-choices"><i class="accent-red selected-accent" data-accent="red" title="Forge Red"></i><i class="accent-cyan" data-accent="cyan" title="Aurora cyan"></i><i class="accent-blue" data-accent="blue" title="Electric blue"></i><i class="accent-violet" data-accent="violet" title="Nebula violet"></i><i class="accent-amber" data-accent="amber" title="FORGE Ember"></i><i class="accent-emerald" data-accent="emerald" title="Jade emerald"></i><i class="accent-rose" data-accent="rose" title="Rose neon"></i></div></div><div class="setting-line"><span><b>Reduced motion</b><small>Use fewer animated transitions</small></span><span class="mock-toggle"></span></div></article><article class="panel glass setting-card"><div class="panel-head"><div><span class="eyebrow-small">APPLICATION</span><h3>System information</h3></div></div><div class="connection-stats"><div><span>APP VERSION</span><b>prototype v.0.01 · FORGE Desktop</b></div><div><span>DATA DIRECTORY</span><b class="mono-value">%APPDATA%\FORGE</b></div><div><span>UPDATE CHANNEL</span><b>Prototype</b></div></div></article><article class="panel glass setting-card"><div class="panel-head"><div><span class="eyebrow-small">LEGAL</span><h3>Open-source licenses</h3></div></div><details class="license-details"><summary>Show credits and license terms</summary><!--licenses:begin--><pre class="license-text" id="licenseText">THIRD-PARTY NOTICES
+
+FORGE is built on open-source software. This page credits it and gives the license of each part.
+
+DESKTOP APP (PC HOST)
+
+• Electron (includes Chromium) — 38.2.0 — MIT, plus Chromium's own licenses — https://www.electronjs.org
+• node-datachannel (wraps libdatachannel) — 0.33.7 — MPL-2.0 — https://github.com/murat-dogan/node-datachannel
+• ws — 8.18.3 — MIT — https://github.com/websockets/ws
+• koffi — 3.3.2 — MIT — https://koffi.dev
+• FFmpeg (LGPL-only Windows build, run as a separate program) — LGPL build — LGPL-2.1-or-later — https://ffmpeg.org, builds from https://github.com/BtbN/FFmpeg-Builds
+
+FFMPEG (LGPL)
+
+FORGE runs FFmpeg as a separate program (ffmpeg.exe) and does not link it into its own code. Its source is available from the links above. You can replace it with your own build: FORGE reads its location from the streaming.ffmpegPath setting.
+
+NODE-DATACHANNEL / LIBDATACHANNEL (MPL-2.0)
+
+The source code of this library is available from the link above.
+
+ANDROID APP (RECEIVER)
+
+• OkHttp — 4.12.0 — Apache-2.0 — https://square.github.io/okhttp
+• Bouncy Castle (bcprov) — 1.80 — Bouncy Castle License (MIT-style) — https://www.bouncycastle.org
+• ZXing core — 3.5.3 — Apache-2.0 — https://github.com/zxing/zxing
+• Kotlin standard library and AndroidX — via Gradle — Apache-2.0 — https://kotlinlang.org
+
+Apache-2.0 components are used under the Apache License, Version 2.0.
+
+PROGRAMS BUILT INTO FORGE
+
+• Sunshine (streaming engine) — PC, started by FORGE in the background — latest at build time — GPL-3.0 — https://github.com/LizardByte/Sunshine
+• Moonlight (player) — Phone, inside the FORGE app — see android/moonlight/SOURCE.txt — GPL-3.0 — https://github.com/moonlight-stream/moonlight-android
+
+Moonlight's code is part of the FORGE phone app. Sunshine runs as its own program next to FORGE on the PC. Both are used under the GNU General Public License, version 3. This FORGE build is for its owner's private use and has not been given to anyone else.
+
+GAME DATA AND LOGOS
+
+FORGE can show information from Steam, GOG, RAWG, IGDB, PCGamingWiki and Wikipedia. Wikipedia text is available under CC BY-SA 4.0. Service names and logos belong to their owners. FORGE is not affiliated with or endorsed by them.
+</pre><!--licenses:end--></details></article></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="preview-toast" role="status">Working…</div>
+</div>
+<script src="background-rotation.js"></script>
+<script src="settings-store.js"></script>
+<script src="electron-chrome.js"></script>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+<script src="link-status.js"></script>
+</body>
+</html>

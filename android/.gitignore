@@ -1,0 +1,8 @@
+keystore.properties
+*.p12
+*.jks
+*.keystore
+local.properties
+build/
+.gradle/
+moonlight/libs/

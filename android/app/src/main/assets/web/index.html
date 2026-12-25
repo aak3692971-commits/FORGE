@@ -1,0 +1,854 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;margin:0}
+:root{--sl:0px;--st:0px;--sr:0px;--sb:0px}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+::selection{background:transparent}
+img{-webkit-user-drag:none;user-drag:none}
+body{font-family:sans-serif;color:#fff;background:radial-gradient(circle at 15% 10%,#5b2bd6 0,transparent 45%),radial-gradient(circle at 90% 90%,#0c8f8a 0,transparent 45%),#07080d}
+h1{letter-spacing:6px;font-size:22px;background:linear-gradient(90deg,#ff7a2f,#ff3d8b,#7b6cff);-webkit-background-clip:text;color:transparent}
+input{user-select:text;-webkit-user-select:text;width:100%;padding:10px 12px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff12;color:#fff;font-size:15px}
+.row{display:flex;gap:10px}
+button{flex:1;padding:10px 14px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;font-size:15px;font-weight:700;transition:transform .1s}
+button:active{transform:scale(.96)}
+small{opacity:.65}
+/* Layout: sidebar rail + content */
+:root{--ember:#ff873d;--surface:#14151a;--stroke:#2a2d36;--text:#f4f0e8;--muted:#9a9ca3;--ok:#3ddc97;--warn:#ffc857;--bad:#ff5a5f}
+#app{position:fixed;inset:0;display:flex}
+#rail{flex:none;width:clamp(176px,23%,224px);display:flex;flex-direction:column;padding:max(16px,var(--st)) 12px max(12px,var(--sb)) max(14px,calc(var(--sl) + 12px));background:#14151ae8;border-right:1px solid var(--stroke);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:36px;height:36px;border-radius:9px}
+.brand span{font-size:19px;font-weight:800;font-style:italic;letter-spacing:.2em;color:var(--text)}
+.sect{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--muted);margin:22px 0 6px 6px}
+.nav{flex:none;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin-bottom:4px;padding:0 14px;text-align:left;background:transparent;color:var(--muted);font-size:15px;border-radius:12px}
+.nav i{font-style:normal;width:20px;text-align:center;font-size:17px}
+.nav.on{color:var(--text);background:#ff873d22;box-shadow:inset 3px 0 0 var(--ember)}
+#conn{margin-top:auto;padding:11px 12px;border-radius:14px;background:#0009;border:1px solid var(--stroke)}
+.dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.ok .dot,.dot.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.warn .dot,.dot.warn{background:var(--warn);box-shadow:0 0 10px var(--warn);animation:pulse 1.2s ease-in-out infinite}
+.bad .dot,.dot.bad{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+@keyframes pulse{50%{opacity:.35}}
+#conn .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800}
+#conn p{margin-top:5px;font-size:11px;line-height:1.4;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#version{display:block;margin:8px 0 0 4px;font-size:11px}
+#main{flex:1;min-width:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding:max(18px,var(--st)) max(26px,calc(var(--sr) + 16px)) 0 26px}
+.view.on{display:flex}
+.scroll>*{flex:none}
+.scroll{overflow-y:auto;padding-bottom:max(24px,var(--sb))}
+.view h2{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.lead{margin:6px 0 16px;color:var(--muted);font-size:14px;line-height:1.55}
+.card2{background:#0a0b0f99;border:1px solid var(--stroke);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.card2 h5{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ember);text-transform:uppercase;margin-bottom:8px}
+.card2 p{font-size:14px;line-height:1.6;color:#d8d9de}
+.card2 .row{margin-top:12px}
+.lic{display:none;white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#c9cad1;max-height:55vh;overflow:auto;margin-top:12px}
+.hero{display:flex;align-items:center;gap:18px;flex:none;padding:18px 22px;border-radius:22px;border:1px solid #ff873d66;background:linear-gradient(100deg,#e5532bcc,#0e1018 60%,#0a1a2e);margin-bottom:14px}
+.hero>div{flex:1;min-width:0}
+.hero small{display:block;font-size:10px;font-weight:800;letter-spacing:.18em;opacity:.8}
+.hero h2{font-size:clamp(22px,4vw,30px);font-style:italic;line-height:1.15;margin:6px 0 4px}
+.hero p{font-size:13px;line-height:1.5;opacity:.85}
+.hero button{flex:none;padding:12px 24px;font-size:15px}
+.go{background:linear-gradient(90deg,#19c463,#12a8a0);box-shadow:0 8px 24px #19c46344}
+.banner{position:relative;flex:none;overflow:hidden;border-radius:22px;border:1px solid #ffffff24;min-height:132px;margin-bottom:14px;background:#0b0c11;box-shadow:0 10px 30px #0008}
+.banner::before{content:'';position:absolute;inset:0 0 0 34%;background:url(gaming.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48%);mask-image:linear-gradient(90deg,transparent,#000 48%)}
+.bt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:64%;padding:16px 22px}
+.bt small{font-size:10px;font-weight:800;letter-spacing:.3em;color:var(--ember)}
+.bt q{quotes:none;font-size:clamp(17px,3.2vw,26px);font-style:italic;font-weight:800;line-height:1.2;text-shadow:0 2px 12px #000a}
+.bt button{flex:none;margin-top:2px;padding:10px 22px;font-size:14px}
+@media (min-height:441px){.banner{min-height:176px}.bt{padding:24px 26px}}
+.sechead{display:flex;align-items:center;gap:10px;flex:none;margin:4px 0 2px}
+.sechead h3{flex:1;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+.sechead button{flex:none;background:transparent;padding:6px 4px;font-size:13px;color:var(--muted)}
+#hrow{display:flex;gap:16px;overflow-x:auto;flex:none;padding:8px 2px 14px}
+#hrow .card{flex:none;width:118px}
+@media (min-height:441px){#hrow .card{width:156px}}
+#hempty{display:none;text-align:center;padding:26px 16px;line-height:1.6;font-size:14px;color:#d8d9de}
+#hempty button{display:inline-block;flex:none;margin-top:12px;padding:10px 26px}
+.cstate{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800}
+.libhead{display:flex;align-items:center;gap:12px;flex:none;margin-bottom:6px}
+.libhead small{flex:1;font-size:13px}
+.libhead button{flex:none;padding:8px 14px;font-size:14px}
+#panel{display:flex;flex-direction:column;gap:10px}
+#pair{background:linear-gradient(90deg,#19c463,#12a8a0)}
+#grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 12px;align-content:start;padding:10px 0 max(24px,var(--sb))}
+.card{display:flex;flex-direction:column;gap:7px;min-width:0}
+.card .art{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#2a2f4a,#14161f);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;box-shadow:0 8px 22px #0007}
+.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card:active .art{transform:scale(.96)}
+.card .name{font-size:13px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#empty{grid-column:1/-1;opacity:.7;padding:30px 0;text-align:center;line-height:1.6;font-size:14px}
+/* Game page: full-screen art, big Play, glass sheet that scrolls up */
+#page{position:fixed;inset:0;display:none;background:#07080d;overflow:hidden;z-index:3}
+#back{position:absolute;inset:0;background:center/cover no-repeat}
+#page.portrait #back{inset:-30px;filter:blur(28px) brightness(.5) saturate(1.2)}
+#slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+#poster{display:none;position:absolute;right:max(26px,calc(var(--sr) + 18px));top:56%;transform:translateY(-50%);height:62%;aspect-ratio:2/3;object-fit:cover;border-radius:16px;box-shadow:0 16px 44px #000c;background:#14161f;border:1px solid #ffffff22}
+#page.hascover #poster{display:block}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,#07080de0,#07080d88 48%,#07080d33),linear-gradient(180deg,#07080d88,#07080d00 30%,#07080d00 60%,#07080dbb)}
+#dim{position:absolute;inset:0;background:#07080d;opacity:0;pointer-events:none}
+#close{position:absolute;z-index:4;top:max(12px,var(--st));left:max(14px,calc(var(--sl) + 12px));flex:none;padding:8px 16px;font-size:14px;background:#00000066;backdrop-filter:blur(8px)}
+#detail{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;z-index:2}
+#hero{position:relative;height:100%;display:grid;grid-template-rows:1fr 1fr;justify-items:start;text-align:left;padding:max(52px,calc(var(--st) + 44px)) max(28px,calc(var(--sr) + 18px)) max(52px,calc(var(--st) + 44px)) max(32px,calc(var(--sl) + 20px))}
+#top2{align-self:end;padding-bottom:10px;text-shadow:0 2px 14px #000c;max-width:calc(100% - 230px)}
+#bot2{align-self:start;padding-top:16px}
+#title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(22px,4.4vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+#sub{font-size:14px;color:#e0e1e6;margin-top:6px}
+#pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#00000055;border:1px solid #ffffff33;backdrop-filter:blur(6px)}
+#play{flex:none;padding:16px 70px;font-size:24px;border-radius:18px;background:linear-gradient(90deg,#19c463,#12a8a0);box-shadow:0 10px 34px #19c46377}
+#hint{position:absolute;bottom:max(10px,var(--sb));left:50%;transform:translateX(-50%);flex:none;background:transparent;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;padding:6px 14px}
+#sheet{position:relative;min-height:100%;display:flex;gap:30px;padding:max(58px,calc(var(--st) + 50px)) max(26px,calc(var(--sr) + 18px)) max(30px,var(--sb)) max(26px,calc(var(--sl) + 18px));background:linear-gradient(180deg,#07080d00,#07080d66 40px,#07080d8c);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:26px 26px 0 0;border-top:1px solid #ffffff22}
+#main2{flex:1;min-width:0}
+#sheet h5{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6ee7a0;margin:0 0 10px}
+#main2>*+*{margin-top:22px}
+#body{max-width:68ch;font-size:15px;line-height:1.75;color:#eceef2}
+#body p{margin:0 0 12px}
+#facts{display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fact{padding:12px 14px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff1a}
+.fact small{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;opacity:.6;text-transform:uppercase}
+.fact div{margin-top:4px;font-size:14px;font-weight:700;line-height:1.4}
+#aside{flex:none;width:178px;position:sticky;top:max(58px,calc(var(--st) + 50px));align-self:flex-start}
+#stars{font-size:26px;letter-spacing:3px;line-height:1;background:linear-gradient(90deg,#ffc857 calc(var(--p,0)*1%),#ffffff33 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#avg{font-size:12px;opacity:.7;margin:4px 0 14px}
+.rate2{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.meter{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#ffffff22 0)}
+.meter b{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#0b0c12;font-size:14px}
+.rate2 div{min-width:0;font-size:13px;font-weight:700;line-height:1.3}
+.rate2 small{display:block;font-size:11px;opacity:.6;font-weight:400}
+.reqgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.reqcard{padding:14px 16px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff1a}
+.reqcard h4{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6ee7a0;margin-bottom:6px}
+.reqrow{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff14;font-size:13px;line-height:1.5}
+.reqrow:last-child{border-bottom:0}
+.reqrow span{opacity:.6}
+#shotsWrap{display:none}
+#shots{display:flex;gap:10px;overflow-x:auto;width:100%;padding-bottom:6px}
+#shots .shot{flex:none;height:120px;aspect-ratio:16/9;border-radius:12px;background:#ffffff14;overflow:hidden}
+#shots img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:640px){#sheet{flex-direction:column}#aside{position:static;width:auto}}
+#viewer{position:fixed;inset:0;display:none;background:#000e;align-items:center;justify-content:center;z-index:5}
+#viewer img{max-width:100%;max-height:100%;object-fit:contain}
+/* Stream */
+#stream{position:fixed;inset:0;background:#000;display:none;z-index:6}
+video{width:100%;height:100%;object-fit:contain}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000}
+#spin{width:38px;height:38px;border-radius:50%;border:4px solid #ffffff30;border-top-color:#19c463;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+#stop{position:absolute;top:max(10px,var(--st));right:max(10px,calc(var(--sr) + 10px));flex:none;opacity:.7;z-index:9}
+#failrow{display:none;gap:10px}
+#failrow button{flex:none;padding:10px 22px}
+#retry{background:#19c463}
+#toast{position:fixed;left:50%;bottom:max(18px,var(--sb));transform:translateX(-50%);background:#000c;border-radius:20px;padding:8px 16px;font-size:13px;display:none;z-index:20;max-width:80%;text-align:center}
+#sound{position:absolute;left:50%;bottom:max(18px,var(--sb));transform:translateX(-50%);display:none;flex:none;z-index:9;background:#19c463;padding:10px 20px}
+#padtoggle{position:absolute;top:max(10px,var(--st));left:max(10px,calc(var(--sl) + 10px));flex:none;opacity:.55;padding:8px 14px;font-size:13px;display:none;z-index:9}
+/* On-screen controls (same layout the old screens use) */
+#pad{position:absolute;inset:0;pointer-events:none;display:none;z-index:7}
+#pad.on{display:block}
+.ctl{position:absolute;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;background:#ffffff26;border:2px solid #ffffff55;backdrop-filter:blur(2px)}
+.ctl.button{border-radius:50%}
+.ctl.trigger{border-radius:14px;font-size:13px}
+.ctl.dpad{border-radius:50%;font-size:11px;opacity:.9}
+.ctl.stick{border-radius:50%}
+.ctl.stick i{position:absolute;width:44%;height:44%;border-radius:50%;background:#ffffff66;border:2px solid #ffffffaa;left:28%;top:28%;pointer-events:none}
+.ctl.dpad b{position:absolute;font-size:16px;pointer-events:none;opacity:.7}
+.ctl.on{background:#19c46366;border-color:#6ee7a0}
+.ctl.dpad .u{top:4%;left:44%}.ctl.dpad .d{bottom:4%;left:44%}.ctl.dpad .l{left:6%;top:42%}.ctl.dpad .r{right:6%;top:42%}
+@media (max-height:440px){.hero{padding:10px 16px;margin-bottom:8px}.hero small{display:none}.hero h2{font-size:21px;margin:0}.hero button{padding:10px 20px}.view{padding-top:max(12px,var(--st))}.hero p{display:none}#rail{padding-top:max(10px,var(--st));padding-bottom:max(8px,var(--sb))}.sect{margin:12px 0 4px 6px}.nav{min-height:38px;margin-bottom:2px;font-size:14px}#conn{padding:8px 10px}#conn p{-webkit-line-clamp:2}#version{display:none}.brand img{width:30px;height:30px}.brand span{font-size:17px}}
+</style></head><body>
+<div id="app">
+  <div id="rail">
+    <div class="brand"><img src="forge-mark.svg" alt=""><span>FORGE</span></div>
+    <div class="sect">WORKSPACE</div>
+    <button class="nav on" data-view="home"><i>⌂</i>Home</button>
+    <button class="nav" data-view="library"><i>▦</i>Library</button>
+    <button class="nav" data-view="pairing"><i>⇄</i>Pair PC</button>
+    <button class="nav" data-view="settings"><i>⚙</i>Settings</button>
+    <div id="conn"><div class="t"><span class="dot" id="cdot"></span><span id="ctitle">No PC paired</span></div><p id="status">Not paired</p></div>
+    <small id="version"></small>
+  </div>
+  <div id="main">
+    <div class="view on scroll" id="v-home">
+      <div class="banner"><div class="bt"><small>FORGE</small><q>Winners aren’t born. They press Start.</q><button class="go" id="start">Start remote play</button></div></div>
+      <div class="sechead"><h3>Recently played games</h3><button id="seeall">Library ›</button></div>
+      <div id="hrow"></div>
+      <div id="hempty"><span id="hemsg">Games you play show up here.</span><br><button id="hpair">Open library</button></div>
+    </div>
+    <div class="view" id="v-library">
+      <div class="libhead"><h2>Library</h2><small id="count"></small><button id="refresh" aria-label="Refresh">⟳ Refresh</button></div>
+      <div id="grid"><div id="empty">No games yet. Pair with your PC, then your library appears here.</div></div>
+    </div>
+    <div class="view scroll" id="v-pairing">
+      <h2>Pair this phone</h2><p class="lead">Type the 6-digit PIN shown by FORGE on your PC (same Wi-Fi), scan its QR code, or paste the pairing link.</p>
+      <div class="card2" id="panel"><input id="link" placeholder="Pairing link (optional)"><input id="pin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN from the PC">
+        <div class="row"><button id="pair">Pair</button><button id="qr">Scan QR</button></div></div>
+    </div>
+    <div class="view scroll" id="v-settings">
+      <h2>Settings</h2>
+      <div class="card2" style="margin-top:14px"><h5>Network tips</h5><p>Use 5 GHz Wi-Fi on the same router as your PC. Keep the PC wired if you can. Turn off VPNs and battery savers while playing.</p></div>
+      <div class="card2"><h5>Low-latency player</h5><p>For the smoothest picture, play with the separate player app, which uses your phone's own video decoder. It needs the matching streaming engine installed on your PC.</p><div class="row"><button id="player">Open player</button></div></div>
+      <div class="card2"><h5>Updates</h5><p>Install a screens update from a .zip file. The built-in screens are always the fallback.</p><div class="row"><button id="update">Update from zip</button></div></div>
+      <div class="card2"><h5>Stream log</h5><p>If there is no picture, start remote play once, then copy this log. It holds stage names only, no PIN, keys or addresses.</p><div class="row"><button id="logbtn">Copy stream log</button></div></div>
+      <div class="card2"><h5>Open-source licenses</h5><p>FORGE is built with open-source software. Credits and license terms:</p><div class="row"><button id="licbtn">Show licenses</button></div><pre class="lic" id="licenses"></pre>
+        <!--licenses:begin--><script type="text/plain" id="licenseText">
+THIRD-PARTY NOTICES
+
+FORGE is built on open-source software. This page credits it and gives the license of each part.
+
+DESKTOP APP (PC HOST)
+
+• Electron (includes Chromium) — 38.2.0 — MIT, plus Chromium's own licenses — https://www.electronjs.org
+• node-datachannel (wraps libdatachannel) — 0.33.7 — MPL-2.0 — https://github.com/murat-dogan/node-datachannel
+• ws — 8.18.3 — MIT — https://github.com/websockets/ws
+• koffi — 3.3.2 — MIT — https://koffi.dev
+• FFmpeg (LGPL-only Windows build, run as a separate program) — LGPL build — LGPL-2.1-or-later — https://ffmpeg.org, builds from https://github.com/BtbN/FFmpeg-Builds
+
+FFMPEG (LGPL)
+
+FORGE runs FFmpeg as a separate program (ffmpeg.exe) and does not link it into its own code. Its source is available from the links above. You can replace it with your own build: FORGE reads its location from the streaming.ffmpegPath setting.
+
+NODE-DATACHANNEL / LIBDATACHANNEL (MPL-2.0)
+
+The source code of this library is available from the link above.
+
+ANDROID APP (RECEIVER)
+
+• OkHttp — 4.12.0 — Apache-2.0 — https://square.github.io/okhttp
+• Bouncy Castle (bcprov) — 1.80 — Bouncy Castle License (MIT-style) — https://www.bouncycastle.org
+• ZXing core — 3.5.3 — Apache-2.0 — https://github.com/zxing/zxing
+• Kotlin standard library and AndroidX — via Gradle — Apache-2.0 — https://kotlinlang.org
+
+Apache-2.0 components are used under the Apache License, Version 2.0.
+
+PROGRAMS BUILT INTO FORGE
+
+• Sunshine (streaming engine) — PC, started by FORGE in the background — latest at build time — GPL-3.0 — https://github.com/LizardByte/Sunshine
+• Moonlight (player) — Phone, inside the FORGE app — see android/moonlight/SOURCE.txt — GPL-3.0 — https://github.com/moonlight-stream/moonlight-android
+
+Moonlight's code is part of the FORGE phone app. Sunshine runs as its own program next to FORGE on the PC. Both are used under the GNU General Public License, version 3. This FORGE build is for its owner's private use and has not been given to anyone else.
+
+GAME DATA AND LOGOS
+
+FORGE can show information from Steam, GOG, RAWG, IGDB, PCGamingWiki and Wikipedia. Wikipedia text is available under CC BY-SA 4.0. Service names and logos belong to their owners. FORGE is not affiliated with or endorsed by them.
+</script><!--licenses:end--></div>
+      <div class="card2"><h5>About</h5><p id="about">FORGE Receiver</p></div>
+    </div>
+  </div>
+</div>
+<div id="page"><div id="back"></div><div id="slides"></div><div id="shade"></div><div id="dim"></div>
+  <button id="close">← Games</button>
+  <div id="detail">
+    <div id="hero"><img id="poster" alt=""><div id="top2"><h2 id="title"></h2><div id="sub"></div><div id="pills"></div></div>
+      <div id="bot2"><button id="play">▶ Play</button></div><button id="hint">Details ⌄</button></div>
+    <div id="sheet">
+      <div id="main2"><div><h5>About</h5><div id="body"></div></div><div id="facts"></div>
+        <div id="shotsWrap"><h5>Screenshots</h5><div id="shots"></div></div><div id="reqs"></div></div>
+      <div id="aside"><h5>Ratings</h5><div id="stars">★★★★★</div><div id="avg"></div><div id="rates"></div></div>
+    </div>
+  </div></div>
+<div id="viewer"><img id="big" alt=""></div>
+<div id="stream"><video id="video" autoplay playsinline></video>
+<div id="load"><h1>FORGE</h1><div id="spin"></div><div id="stage"></div>
+  <div id="failrow"><button id="retry">Retry</button><button id="copylog">Copy log</button></div></div>
+<div id="pad"></div>
+<button id="padtoggle">Controls</button><button id="sound">Tap for sound</button>
+<button id="stop">Close</button></div>
+<div id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+const has = fn => typeof Forge[fn] === 'function';
+
+/* ---------- sidebar, connection status, pairing ---------- */
+let viewName = 'home';
+function nav(name) {
+  viewName = name;
+  for (const v of ['home', 'library', 'pairing', 'settings']) $('v-' + v).classList.toggle('on', v === name);
+  document.querySelectorAll('.nav').forEach(b => b.classList.toggle('on', b.dataset.view === name));
+  if (name === 'library' && has('refresh')) Forge.refresh();
+}
+document.querySelectorAll('.nav').forEach(b => b.onclick = () => nav(b.dataset.view));
+$('start').onclick = () => nav('library');
+$('seeall').onclick = () => nav('library');
+$('hpair').onclick = () => nav(lastConn === 'ok' || games.length ? 'library' : 'pairing');
+let connState = 'bad', lastConn = 'bad';
+function classify(text) {
+  if (/trying again|connecting|looking for/i.test(text)) return 'warn';
+  if (/not paired|could not|failed|no forge|not valid|invalid|same wi-?fi|more than one|type the 6|different forge|disconnected|not connected|unexpected|rejected|signature/i.test(text)) return 'bad';
+  // Only the app's own success messages count as connected. A message that merely contains the word
+  // (for example an identity error such as "Connected to a different FORGE PC") must never show green.
+  if (/^paired and connected|^paired pc connected/i.test(text)) return 'ok';
+  return 'bad';
+}
+function friendly(text) {
+  if (/trying again|could not reach|failed to connect|timed out|unreachable/i.test(text)) return "Can't reach your PC. Make sure it's on and on the same Wi-Fi. Retrying…";
+  if (/no forge pc answered/i.test(text)) return "Couldn't find your PC. Open FORGE on it and turn pairing on.";
+  if (/more than one forge/i.test(text)) return 'More than one PC answered. Use the pairing link from the one you want.';
+  if (/paired and connected/i.test(text)) return 'Connected to your PC';
+  if (/^connecting|looking for your pc/i.test(text)) return /looking/i.test(text) ? 'Looking for your PC…' : 'Connecting to your PC…';
+  if (/exception|java\.|\d{1,3}(\.\d{1,3}){3}|errno|socket|ssl|tls|fingerprint/i.test(text)) return 'Something went wrong. Please try again.';
+  return text;
+}
+window.onStatus = raw => {
+  const was = connState; connState = classify(raw);
+  const text = friendly(raw);
+  const title = connState === 'ok' ? 'PC connected' : connState === 'warn' ? 'Connecting…' : /not paired/i.test(raw) ? 'No PC paired' : "Can't reach PC";
+  $('status').textContent = text; $('ctitle').textContent = title; $('cdot').className = 'dot ' + connState;
+  lastConn = connState; renderHome();
+  if (connState === 'ok') Forge.refresh();
+  if (connState === 'ok' && was !== 'ok' && viewName === 'pairing') nav('library');
+};
+$('pair').onclick = () => {
+  const link = $('link').value.trim(), pin = $('pin').value.trim();
+  // With only a PIN, the phone finds the PC on this Wi-Fi by itself. A pairing link still works as before.
+  if (!link && has('pairPin')) Forge.pairPin(pin); else Forge.pair(link, pin);
+};
+$('qr').onclick = () => Forge.scanQr();
+$('update').onclick = () => Forge.pickUpdate();
+$('player').onclick = () => { if (has('openPlayer')) Forge.openPlayer(); };
+$('logbtn').onclick = () => copyLog();
+$('licbtn').onclick = () => {
+  const box = $('licenses'), open = box.style.display === 'block';
+  if (!box.textContent) box.textContent = $('licenseText').textContent.trim();
+  box.style.display = open ? 'none' : 'block';
+  $('licbtn').textContent = open ? 'Show licenses' : 'Hide licenses';
+};
+$('refresh').onclick = () => Forge.refresh();
+$('version').textContent = 'Screens: ' + Forge.version();
+$('about').textContent = 'FORGE Receiver · screens ' + Forge.version();
+
+/* ---------- picture queue: one request at a time, so the PC is never flooded ---------- */
+const queue = []; let busy = null;
+function enqueue(key, ask, first) {
+  if (busy && busy.key === key || queue.some(t => t.key === key)) return;
+  if (first) queue.unshift({ key, ask }); else queue.push({ key, ask });
+  pump();
+}
+function pump() {
+  if (busy || !queue.length) return;
+  const task = busy = queue.shift();
+  task.timer = setTimeout(() => finish(task.key), 6000);
+  task.ask();
+}
+function finish(key) {
+  if (busy && busy.key === key) { clearTimeout(busy.timer); busy = null; pump(); }
+}
+const failedNow = () => { if (busy) finish(busy.key); };
+
+/* ---------- library ---------- */
+let games = [];
+const covers = {}, noCover = {}, emptyHint = $('empty');
+const makeSeen = root => new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.__obs.unobserve(e.target);
+  wantCover(e.target.dataset.id);
+}), { root, rootMargin: '200px' });
+const seen = makeSeen($('grid')), seenHome = makeSeen($('hrow'));
+
+function wantCover(id, first) {
+  const game = games.find(g => g.id === id);
+  if (!game || covers[id] || noCover[id] || !game.hasCover) return;
+  enqueue('cover:' + id, () => Forge.cover(id), first);
+}
+function imageEl(url) { const img = document.createElement('img'); img.src = url; img.alt = ''; return img; }
+function makeCard(game, obs) {
+  const card = document.createElement('div'); card.className = 'card'; card.dataset.id = game.id;
+  const art = document.createElement('div'); art.className = 'art';
+  art.textContent = (game.title.trim()[0] || '?').toUpperCase();
+  if (covers[game.id]) art.replaceChildren(imageEl(covers[game.id]));
+  const name = document.createElement('div'); name.className = 'name'; name.textContent = game.title;
+  card.append(art, name);
+  card.onclick = () => openPage(game);
+  card.__obs = obs; obs.observe(card);
+  return card;
+}
+let memRecents = [];
+function getRecents() { try { const v = JSON.parse(localStorage.getItem('forge.recent') || 'null'); if (Array.isArray(v)) return v; } catch (e) {} return memRecents; }
+function addRecent(id) {
+  const list = [id, ...getRecents().filter(x => x !== id)].slice(0, 20); memRecents = list;
+  try { localStorage.setItem('forge.recent', JSON.stringify(list)); } catch (e) {}
+}
+function renderHome() {
+  const recent = getRecents().map(id => games.find(g => g.id === id)).filter(Boolean).slice(0, 12);
+  const empty = !recent.length;
+  $('hrow').replaceChildren(...recent.map(g => makeCard(g, seenHome)));
+  $('hrow').style.display = empty ? 'none' : 'flex';
+  $('hempty').style.display = empty ? 'block' : 'none';
+  $('hemsg').textContent = games.length ? 'Games you play show up here.' : lastConn === 'ok' ? 'Your games will show up here in a moment.' : 'No games yet. Pair with your PC and your library appears here.';
+  $('hpair').textContent = games.length || lastConn === 'ok' ? 'Open library' : 'Pair with a PC';
+}
+window.onLibrary = list => {
+  games = list;
+  $('count').textContent = games.length ? games.length + (games.length === 1 ? ' game' : ' games') : '';
+  const grid = $('grid');
+  if (!games.length) grid.replaceChildren(emptyHint); else grid.replaceChildren(...games.map(g => makeCard(g, seen)));
+  renderHome();
+  if (selected) { const fresh = games.find(g => g.id === selected.id); if (fresh) selected = fresh; }
+};
+window.onCover = (id, url) => {
+  covers[id] = url; finish('cover:' + id);
+  document.querySelectorAll('.card').forEach(c => { if (c.dataset.id === id) c.firstChild.replaceChildren(imageEl(url)); });
+  if (selected && selected.id === id) showCover(url);
+};
+window.onCoverFailed = () => { if (busy && busy.key.startsWith('cover:')) noCover[busy.key.slice(6)] = true; failedNow(); };
+
+/* ---------- game page ---------- */
+let selected = null;
+const details = {}, shots = {};
+const showCover = url => {
+  const page = $('page');
+  $('back').style.backgroundImage = url ? `url(${url})` : 'none';
+  page.classList.remove('portrait'); page.classList.toggle('hascover', !!url);
+  if (!url) { $('poster').removeAttribute('src'); return; }
+  $('poster').src = url;
+  const probe = new Image();
+  probe.onload = () => { if (selected) page.classList.toggle('portrait', probe.naturalHeight > probe.naturalWidth * 1.05); };
+  probe.src = url;
+};
+function formatDate(text) {
+  if (!text) return '';
+  if (/^\d{4}-\d{2}-\d{2}/.test(text)) {
+    const d = new Date(text.slice(0, 10) + 'T12:00:00');
+    if (!isNaN(d)) return d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  return text;
+}
+function ratingText(r) {
+  const num = n => Number.isInteger(n) ? String(n) : n.toFixed(1);
+  let value = r.display;
+  if (!value && typeof r.score === 'number') value = typeof r.outOf === 'number' && r.outOf > 0 ? `${num(r.score)}/${num(r.outOf)}` : num(r.score);
+  if (!value) value = r.label || '';
+  return { source: r.source, value: value + (r.count > 0 ? ` (${r.count.toLocaleString()} reviews)` : '') };
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function ratingPct(r) {
+  const clamp = n => Math.max(0, Math.min(100, n));
+  if (typeof r.score === 'number') {
+    if (typeof r.outOf === 'number' && r.outOf > 0) return clamp(r.score / r.outOf * 100);
+    return r.score <= 5 ? r.score * 20 : r.score <= 10 ? r.score * 10 : clamp(r.score);
+  }
+  const t = String(r.display || r.label || '');
+  let m = t.match(/(\d+(?:\.\d+)?)\s*%/); if (m) return clamp(+m[1]);
+  m = t.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/); if (m && +m[2] > 0) return clamp(m[1] / m[2] * 100);
+  m = t.match(/^\s*(\d+(?:\.\d+)?)\s*$/); if (m) { const n = +m[1]; return n <= 5 ? n * 20 : n <= 10 ? n * 10 : clamp(n); }
+  return NaN;
+}
+function renderHeader() {
+  const d = details[selected.id] || {};
+  $('title').textContent = d.title || selected.title;
+  const devList = d.developers && d.developers.length ? d.developers : (selected.developer ? [selected.developer] : []);
+  const devShort = devList.length > 2 ? devList.slice(0, 2).join(', ') + ' +' + (devList.length - 2) + ' more' : devList.join(', ');
+  $('sub').textContent = devShort; $('sub').style.display = devShort ? '' : 'none';
+  const g = d.genres || selected.genres;
+  const genres = Array.isArray(g) ? g : String(g || '').split(/[·,]/).map(x => x.trim()).filter(Boolean);
+  $('pills').replaceChildren(...genres.map(x => el('span', 'pill', x)));
+}
+let slideTimer = null, slideIdx = 0;
+function clearSlides() { clearInterval(slideTimer); slideTimer = null; slideIdx = 0; $('slides').replaceChildren(); $('page').classList.remove('hasshots'); }
+function renderSlides() {
+  const box = $('slides'), mine = selected ? shots[selected.id] || {} : {};
+  const urls = Object.keys(mine).map(Number).sort((a, b) => a - b).map(k => mine[k]);
+  if (!urls.length) { clearSlides(); return; }
+  if (box.children.length !== urls.length) {
+    box.replaceChildren(...urls.map(u => { const d = el('div', 'slide'); d.style.backgroundImage = `url(${u})`; return d; }));
+    slideIdx = Math.min(slideIdx, urls.length - 1); box.children[slideIdx].classList.add('on');
+  }
+  $('page').classList.add('hasshots');
+  if (!slideTimer && urls.length > 1) slideTimer = setInterval(() => {
+    const k = box.children; if (!k.length) return;
+    k[slideIdx].classList.remove('on'); slideIdx = (slideIdx + 1) % k.length; k[slideIdx].classList.add('on');
+  }, 6000);
+}
+function renderShots() { renderStrip(); renderSlides(); }
+function renderStrip() {
+  const box = $('shots'), d = details[selected.id];
+  const count = d && d.screenshotCount || 0;
+  $('shotsWrap').style.display = count ? 'block' : 'none';
+  if (!count) { box.replaceChildren(); return; }
+  const mine = shots[selected.id] || (shots[selected.id] = {});
+  box.replaceChildren(...Array.from({ length: count }, (_, i) => {
+    const index = i + 1, cell = document.createElement('div'); cell.className = 'shot';
+    if (mine[index]) { const img = imageEl(mine[index]); img.onclick = () => openViewer(mine[index]); cell.append(img); }
+    else enqueue(`shot:${selected.id}:${index}`, () => Forge.shot(selected.id, index), true);
+    return cell;
+  }));
+}
+function reqCard(label, text) {
+  const card = el('div', 'reqcard'); card.append(el('h4', '', label));
+  for (const line of String(text).split(/\n+/).map(l => l.trim()).filter(Boolean)) {
+    const row = el('div', 'reqrow'), i = line.indexOf(':');
+    if (i > 0 && i < 24) row.append(el('span', '', line.slice(0, i)), el('div', '', line.slice(i + 1).trim()));
+    else { row.style.gridTemplateColumns = '1fr'; row.append(el('div', '', line)); }
+    card.append(row);
+  }
+  return card;
+}
+function renderRatings(d) {
+  const rows = d.ratings && d.ratings.length ? d.ratings.map(r => ({ r, t: ratingText(r), pct: ratingPct(r) }))
+    : (selected.reviews || []).map(text => ({ r: {}, t: { source: text, value: '' }, pct: NaN }));
+  const box = $('rates'); box.replaceChildren();
+  const nums = rows.map(x => x.pct).filter(n => !isNaN(n));
+  const avg = nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : NaN;
+  $('stars').style.setProperty('--p', isNaN(avg) ? 0 : avg);
+  $('stars').style.display = isNaN(avg) ? 'none' : '';
+  $('avg').textContent = isNaN(avg) ? (rows.length ? '' : 'No ratings yet') : (avg / 20).toFixed(1) + ' out of 5';
+  for (const { t, pct } of rows) {
+    const line = el('div', 'rate2'), label = el('div'), raw = t.value.replace(/\s*\(.*\)$/, '');
+    label.append(document.createTextNode(t.source), el('small', '', isNaN(pct) ? raw : raw || ''));
+    if (isNaN(pct)) { label.firstChild.textContent = t.source; line.append(label); }
+    else {
+      const m = el('div', 'meter'); m.style.setProperty('--p', pct); m.style.setProperty('--c', pct >= 75 ? '#3ddc97' : pct >= 50 ? '#ffc857' : '#ff5a5f');
+      m.append(el('b', '', String(Math.round(pct)))); line.append(m, label);
+    }
+    box.append(line);
+  }
+}
+function renderTab() {
+  const d = details[selected.id] || {};
+  const body = $('body'), facts = $('facts'); body.replaceChildren(); facts.style.display = 'none'; facts.replaceChildren();
+  const text = d.description || selected.summary || (d.title ? 'No description available.' : 'Loading…');
+  for (const para of text.split(/\n+/).map(p => p.trim()).filter(Boolean)) body.append(el('p', '', para));
+  const dev = (d.developers && d.developers.length ? d.developers.join(', ') : selected.developer) || '';
+  const pub = (d.publishers || []).join(', ');
+  const items = [['Developer', dev], ['Publisher', pub], ['Release date', formatDate(d.releaseDate) || selected.year || '']].filter(x => x[1]);
+  if (items.length) {
+    facts.style.display = 'grid';
+    facts.replaceChildren(...items.map(([k, v]) => { const f = el('div', 'fact'); f.append(el('small', '', k), el('div', '', String(v))); return f; }));
+  }
+  const r = d.requirements, reqs = $('reqs'); reqs.replaceChildren();
+  if (r && (r.minimum || r.recommended)) {
+    const grid = el('div', 'reqgrid');
+    for (const [label, t2] of [['Minimum', r.minimum], ['Recommended', r.recommended]]) if (t2) grid.append(reqCard(label, t2));
+    reqs.append(el('h5', '', 'System requirements'), grid);
+  }
+  renderRatings(d);
+  renderShots();
+}
+function openPage(game) {
+  selected = game; clearSlides();
+  showCover(covers[game.id]); wantCover(game.id, true);
+  renderHeader(); renderTab();
+  $('page').style.display = 'block'; $('detail').scrollTop = 0; $('dim').style.opacity = 0;
+  if (has('details')) Forge.details(game.id);
+}
+window.onDetails = (id, d) => {
+  details[id] = d;
+  if (selected && selected.id === id) { renderHeader(); renderTab(); }
+};
+window.onDetailsFailed = () => {
+  // Keep whatever the library list already gave us; just stop saying "Loading…".
+  if (selected && !details[selected.id]) { details[selected.id] = { title: selected.title }; renderTab(); }
+};
+window.onShot = (id, index, url) => {
+  (shots[id] || (shots[id] = {}))[index] = url; finish(`shot:${id}:${index}`);
+  if (selected && selected.id === id) renderShots();
+};
+window.onShotFailed = failedNow;
+$('close').onclick = () => { $('page').style.display = 'none'; selected = null; clearSlides(); };
+$('detail').addEventListener('scroll', () => { const d = $('detail'); $('dim').style.opacity = Math.min(1, d.scrollTop / (d.clientHeight * .6)) * .7; }, { passive: true });
+$('hint').onclick = () => $('detail').scrollTo({ top: $('sheet').offsetTop - 8, behavior: 'smooth' });
+function openViewer(url) { $('big').src = url; $('viewer').style.display = 'flex'; }
+$('viewer').onclick = () => { $('viewer').style.display = 'none'; };
+
+/* ---------- small helpers: log, toast, app-like behaviour ---------- */
+const jsLog = [];
+function slog(stage, detail) {
+  // Only stage names and short facts. Never SDP text, PINs or keys.
+  jsLog.push(new Date().toISOString().slice(11, 23) + ' ' + stage + (detail ? ' | ' + detail : ''));
+  if (jsLog.length > 200) jsLog.shift();
+  if (has('streamLog')) { try { Forge.streamLog(stage, String(detail || '')); } catch (e) {} }
+}
+let toastTimer;
+function toast(text) {
+  const t = $('toast'); t.textContent = text; t.style.display = 'block';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2500);
+}
+function copyLog() {
+  const text = jsLog.join('\n');
+  if (has('copyLog')) { Forge.copyLog(text); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast('Log copied'), () => toast('Could not copy the log'));
+  else toast('Could not copy the log');
+}
+window.onInsets = (l, t, r, b) => {
+  const root = document.documentElement.style;
+  root.setProperty('--sl', l + 'px'); root.setProperty('--st', t + 'px'); root.setProperty('--sr', r + 'px'); root.setProperty('--sb', b + 'px');
+};
+// No right-click menus, pinch zoom, dragging or ctrl-wheel zoom: this should feel like an app, not a web page.
+for (const name of ['contextmenu', 'dragstart', 'gesturestart', 'gesturechange', 'selectstart']) document.addEventListener(name, e => { if (!(e.target && e.target.tagName === 'INPUT')) e.preventDefault(); });
+document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+
+/* ---------- controls: on-screen buttons and a real controller, sent to the PC ---------- */
+const DPAD_DEADZONE = 0.22, STICK_DEADZONE = 0.1;
+const Input = (() => {
+  let channel = null, seq = 0, built = false, touchHidden = false, padSeen = false, style = 'xbox';
+  const sent = new Set();     // buttons the PC currently believes are held
+  const holders = {};         // button -> set of sources holding it (touch pointer ids, 'pad')
+  const axisSent = {};        // axis -> last value sent
+  const lit = {};             // button -> elements to light up
+  const ready = () => !!channel && channel.readyState === 'open';
+
+  function frame(kind, action, code, value) {
+    const event = { kind, action, code, sequence: ++seq, timestamp: Date.now() };
+    if (value !== undefined) event.value = value;
+    channel.send(JSON.stringify({ v: 1, type: 'input', event }));
+  }
+  function edge(code, action) {
+    if (!ready()) return false;
+    try { frame('gamepad-button', action, code); return true; } catch (e) { slog('input send failed', e.message); return false; }
+  }
+  function down(code, src) {
+    const set = holders[code] || (holders[code] = new Set());
+    if (set.has(src)) return;
+    const first = set.size === 0; set.add(src);
+    if (first && edge(code, 'down')) sent.add(code);
+  }
+  function up(code, src) {
+    const set = holders[code];
+    if (!set || !set.delete(src)) return;
+    if (set.size === 0 && sent.has(code)) { edge(code, 'up'); sent.delete(code); }
+  }
+  function axis(code, value, force) {
+    let v = Math.max(-1, Math.min(1, Math.round(value * 1000) / 1000));
+    if (Math.abs(v) < 0.001) v = 0;
+    const prev = axisSent[code] || 0;
+    if (!force && Math.abs(v - prev) < 0.02 && !(v === 0 && prev !== 0)) return;
+    if (!ready()) return;
+    if (!force && channel.bufferedAmount > 32768) return;   // do not pile up stale stick positions
+    try { frame('gamepad-axis', 'move', code, v); axisSent[code] = v; } catch (e) { slog('input send failed', e.message); }
+  }
+  function releaseAll(why) {
+    let n = 0;
+    for (const code of [...sent]) if (edge(code, 'up')) n++;
+    sent.clear();
+    for (const k of Object.keys(holders)) delete holders[k];
+    for (const code of Object.keys(axisSent)) { if (axisSent[code] !== 0) { axis(code, 0, true); n++; } axisSent[code] = 0; }
+    document.querySelectorAll('.ctl.on').forEach(el => el.classList.remove('on'));
+    document.querySelectorAll('.ctl.stick i').forEach(k => { k.style.transform = ''; });
+    for (const id of Object.keys(pointers)) delete pointers[id];
+    if (n) slog('released held controls', why + ' x' + n);
+  }
+
+  /* touch: one record per finger */
+  const pointers = {};
+  function light(code, on) { document.querySelectorAll('.ctl[data-code="' + code + '"]').forEach(el => el.classList.toggle('on', on)); }
+  function dpadCode(el, e) {
+    const r = el.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+    if (nx * nx + ny * ny < DPAD_DEADZONE * DPAD_DEADZONE) return null;
+    return Math.abs(nx) > Math.abs(ny) ? (nx > 0 ? 'DpadRight' : 'DpadLeft') : (ny > 0 ? 'DpadDown' : 'DpadUp');
+  }
+  function stickMove(el, c, e) {
+    const r = el.getBoundingClientRect(), radius = Math.min(r.width, r.height) / 2;
+    let dx = (e.clientX - (r.left + r.width / 2)) / radius, dy = (e.clientY - (r.top + r.height / 2)) / radius;
+    const len = Math.hypot(dx, dy);
+    if (len > 1) { dx /= len; dy /= len; }
+    const knob = el.querySelector('i'); if (knob) knob.style.transform = `translate(${dx * radius * 0.5}px,${dy * radius * 0.5}px)`;
+    const live = Math.min(1, len) < STICK_DEADZONE;
+    axis(c.action + 'X', live ? 0 : dx); axis(c.action + 'Y', live ? 0 : dy);   // up is negative, like the old screens
+  }
+  function wire(el, c) {
+    el.addEventListener('pointerdown', e => {
+      if (!ready()) return;
+      e.preventDefault(); el.setPointerCapture(e.pointerId);
+      const id = e.pointerId, src = 't' + id;
+      if (c.type === 'stick') { pointers[id] = { c, el }; stickMove(el, c, e); return; }
+      if (c.type === 'dpad') { const code = dpadCode(el, e); pointers[id] = { c, el, code }; if (code) { down(code, src); light(code, true); } return; }
+      pointers[id] = { c, el, code: c.action }; down(c.action, src); light(c.action, true);
+    });
+    el.addEventListener('pointermove', e => {
+      const p = pointers[e.pointerId]; if (!p) return;
+      if (c.type === 'stick') stickMove(el, c, e);
+      else if (c.type === 'dpad') {
+        const code = dpadCode(el, e);
+        if (code !== p.code) { if (p.code) { up(p.code, 't' + e.pointerId); } p.code = code; if (code) down(code, 't' + e.pointerId); }
+      }
+    });
+    const end = e => {
+      const p = pointers[e.pointerId]; if (!p) return;
+      delete pointers[e.pointerId];
+      if (c.type === 'stick') { axis(c.action + 'X', 0, true); axis(c.action + 'Y', 0, true); const k = el.querySelector('i'); if (k) k.style.transform = ''; }
+      else if (p.code) { up(p.code, 't' + e.pointerId); if (!holders[p.code] || holders[p.code].size === 0) light(p.code, false); }
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('lostpointercapture', end);
+  }
+  const PS = { A: '\u2715', B: '\u25CB', X: '\u25A1', Y: '\u25B3', Select: 'SHARE', Start: 'OPTIONS' };
+  function build(layout) {
+    const pad = $('pad'); pad.replaceChildren();
+    for (const c of [...layout.controls].sort((a, b) => a.z - b.z)) {
+      const el = document.createElement('div');
+      el.className = 'ctl ' + c.type; el.dataset.code = c.type === 'stick' ? '' : c.action;
+      el.style.cssText = `left:${c.x * 100}%;top:${c.y * 100}%;width:${c.width * 100}%;height:${c.height * 100}%;opacity:${c.opacity};z-index:${c.z}`;
+      if (c.type === 'dpad') el.innerHTML = '<b class="u">\u25B2</b><b class="d">\u25BC</b><b class="l">\u25C0</b><b class="r">\u25B6</b>';
+      else if (c.type === 'stick') { const k = document.createElement('i'); el.append(k); }
+      else el.textContent = style === 'ps' && PS[c.action] ? PS[c.action] : c.label;
+      wire(el, c); pad.append(el);
+    }
+    built = true;
+  }
+  function show() {
+    const on = built && !touchHidden;
+    $('pad').classList.toggle('on', on);
+    $('padtoggle').style.display = built ? 'block' : 'none';
+    $('padtoggle').textContent = touchHidden ? 'Show controls' : 'Hide controls';
+  }
+  return {
+    attach(ch) {
+      channel = ch;
+      ch.onopen = () => slog('input channel open');
+      ch.onclose = () => { slog('input channel closed'); releaseAll('channel closed'); };
+      ch.onerror = () => { slog('input channel error'); releaseAll('channel error'); };
+      slog('input channel received', ch.label);
+    },
+    detach(why) { releaseAll(why || 'stream ended'); channel = null; built = false; padSeen = false; $('pad').replaceChildren(); show(); },
+    start() {
+      if (built) { show(); return; }
+      let data = null;
+      try { if (has('controlLayout')) data = JSON.parse(Forge.controlLayout()); } catch (e) { slog('layout unavailable', e.message); }
+      if (!data || !data.layout || !Array.isArray(data.layout.controls)) { slog('no touch layout from the app'); return; }
+      style = data.style === 'ps' ? 'ps' : 'xbox'; build(data.layout); show();
+    },
+    releaseAll,
+    toggle() { touchHidden = !touchHidden; show(); },
+    // A real controller: hide the touch buttons the first time it is used (the Controls button brings them back).
+    pad(code, isDown) { if (!padSeen) { padSeen = true; touchHidden = true; show(); toast('Controller connected'); } if (isDown) down(code, 'pad'); else up(code, 'pad'); },
+    padAxis(code, v) { if (!padSeen) { padSeen = true; touchHidden = true; show(); toast('Controller connected'); } axis(code, v); },
+    isOpen: ready
+  };
+})();
+window.onPad = (code, isDown) => { if (playing) Input.pad(code, isDown); };
+window.onPadAxis = (code, v) => { if (playing) Input.padAxis(code, v); };
+window.onBackground = () => Input.releaseAll('app left the screen');
+document.addEventListener('visibilitychange', () => { if (document.hidden) Input.releaseAll('screen hidden'); });
+window.addEventListener('pagehide', () => Input.releaseAll('page hidden'));
+window.addEventListener('blur', () => Input.releaseAll('window lost focus'));
+$('padtoggle').onclick = () => Input.toggle();
+
+/* ---------- stream ---------- */
+let pc, timer, lostTimer, queued = [], session, playing = false, lastGame = null;
+const stage = (text, seconds) => {
+  $('stage').textContent = text; clearTimeout(timer);
+  if (seconds) timer = setTimeout(() => fail('Timed out: ' + text), seconds * 1000);
+};
+function setPlaying(on) {
+  playing = on;
+  if (has('setStreaming')) Forge.setStreaming(on);
+  if (on) Input.start();
+}
+let statsTimer = null;
+const stopTelemetry = () => { if (statsTimer) clearInterval(statsTimer); statsTimer = null; };
+// Tells the PC how the picture is arriving (jitter and lost packets) so its stream-quality view is real.
+function startTelemetry(peer, id) {
+  if (statsTimer || !has('telemetry')) return;
+  statsTimer = setInterval(async () => {
+    if (peer !== pc || peer.connectionState !== 'connected') return;
+    try {
+      let jitter = null, lost = 0, received = 0;
+      (await peer.getStats()).forEach(r => {
+        if (r.type === 'inbound-rtp' && (r.kind || r.mediaType) === 'video') {
+          if (typeof r.jitter === 'number') jitter = r.jitter * 1000;
+          lost += Math.max(0, r.packetsLost || 0); received += r.packetsReceived || 0;
+        }
+      });
+      if (jitter !== null && isFinite(jitter)) Forge.telemetry(id, jitter, lost, received);
+    } catch (e) { /* statistics are optional; the stream never depends on them */ }
+  }, 2000);
+}
+const reset = () => {
+  stopTelemetry();
+  clearTimeout(timer); clearTimeout(lostTimer);
+  Input.detach('stream reset'); setPlaying(false);
+  if (pc) pc.close(); pc = null; queued = [];
+  $('video').srcObject = null; $('sound').style.display = 'none';
+};
+function fail(text) {
+  slog('stream failed', text);
+  reset(); Forge.stopStream(); stage(text);
+  $('load').style.display = 'flex'; $('spin').style.display = 'none'; $('failrow').style.display = 'flex';
+}
+window.onStreamError = text => { if ($('stream').style.display === 'block') fail(text); };
+function startPlay(game) {
+  lastGame = game; addRecent(game.id); renderHome(); reset(); $('stream').style.display = 'block'; $('load').style.display = 'flex'; $('spin').style.display = '';
+  $('failrow').style.display = 'none'; slog('play', game.title);
+  stage('Launching game', 45); Forge.play(game.id);
+}
+$('play').onclick = () => { if (selected) startPlay(selected); };
+$('retry').onclick = () => { if (lastGame) startPlay(lastGame); };
+$('copylog').onclick = copyLog;
+window.onBack = () => {
+  if ($('viewer').style.display === 'flex') { $('viewer').click(); return true; }
+  if ($('stream').style.display === 'block') { $('stop').click(); return true; }
+  if ($('page').style.display === 'block') { $('close').click(); return true; }
+  if (viewName !== 'home') { nav('home'); return true; }
+  return false;
+};
+function tryPlay(v) {
+  v.muted = false; v.volume = 1;
+  v.play().then(() => { $('sound').style.display = 'none'; }).catch(err => {
+    // Android sometimes refuses sound without a tap. Show the picture now and offer one tap for sound.
+    slog('sound blocked', err && err.name);
+    v.muted = true; v.play().catch(() => {}); $('sound').style.display = 'block';
+  });
+}
+$('sound').onclick = () => { const v = $('video'); v.muted = false; v.volume = 1; v.play().then(() => { $('sound').style.display = 'none'; }).catch(() => {}); };
+window.onOffer = async (id, sdp) => {
+  session = id; stage('Connecting video', 20); slog('offer received');
+  // At home the PC is reached directly. Away from home the PC's STUN/TURN helpers are needed, so use them.
+  let netCfg = {};
+  try { if (has('networkSetup')) netCfg = JSON.parse(Forge.networkSetup()); } catch (e) { slog('network setup unreadable'); }
+  let created;
+  try { created = new RTCPeerConnection(netCfg); } catch (e) { slog('network setup rejected'); created = new RTCPeerConnection(); }
+  const peer = pc = created;
+  peer.onicecandidate = e => { if (e.candidate) Forge.ice(id, e.candidate.candidate, e.candidate.sdpMid || '', e.candidate.sdpMLineIndex || 0); };
+  peer.ondatachannel = e => { if (e.channel.label === 'forge-input-v1') Input.attach(e.channel); else slog('ignored channel', e.channel.label); };
+  peer.ontrack = e => {
+    const v = $('video');
+    if (!v.srcObject) v.srcObject = new MediaStream();
+    v.srcObject.addTrack(e.track); slog('track', e.track.kind); tryPlay(v);
+    // Ask the browser engine for the smallest picture and sound buffering it will allow. Not every
+    // WebView has these settings, so each one is optional and a failure changes nothing.
+    try {
+      const r = e.receiver;
+      if (r && 'jitterBufferTarget' in r) r.jitterBufferTarget = e.track.kind === 'video' ? 0 : 20;
+      else if (r && 'playoutDelayHint' in r) r.playoutDelayHint = 0;
+    } catch (err) { slog('latency hint unavailable'); }
+    try { v.disablePictureInPicture = true; v.disableRemotePlayback = true; } catch (err) {}
+  };
+  peer.onconnectionstatechange = () => {
+    if (peer !== pc) return;
+    slog('connection', peer.connectionState);
+    if (peer.connectionState === 'connected') { startTelemetry(peer, id); clearTimeout(lostTimer); if ($('load').style.display !== 'none') stage('Waiting for first frame', 15); }
+    if (peer.connectionState === 'disconnected') {
+      Input.releaseAll('connection lost');            // never leave a button held on the PC
+      clearTimeout(lostTimer); lostTimer = setTimeout(() => { if (peer === pc && peer.connectionState !== 'connected') fail('The connection to the PC was lost.'); }, 8000);
+    }
+    if (peer.connectionState === 'failed') fail('Connection to the PC failed');
+    if (peer.connectionState === 'closed' && peer === pc) Input.releaseAll('connection closed');
+  };
+  try {
+    await peer.setRemoteDescription({ type: 'offer', sdp });
+    await peer.setLocalDescription(await peer.createAnswer());
+    Forge.answer(id, peer.localDescription.sdp); slog('answer sent');
+    queued.splice(0).forEach(add);
+  } catch (error) { fail('Video setup failed: ' + error.message); }
+};
+const add = c => pc.addIceCandidate(c).catch(() => {});
+window.onIce = (candidate, mid, line) => {
+  const c = { candidate: candidate.replace(/^a=/, ''), sdpMid: mid, sdpMLineIndex: line };
+  if (pc && pc.remoteDescription) add(c); else queued.push(c);
+};
+$('video').onplaying = () => {
+  clearTimeout(timer); $('load').style.display = 'none'; slog('first frame');
+  setPlaying(true);
+  setTimeout(() => {   // honest sound check, written to the log
+    const v = $('video'), tracks = v.srcObject ? v.srcObject.getAudioTracks() : [];
+    slog('sound check', tracks.length ? (tracks[0].readyState + (v.muted ? ', muted' : ', on')) : 'no audio track from the PC');
+  }, 3000);
+};
+$('stop').onclick = () => { slog('closed by player'); reset(); Forge.stopStream(); $('stream').style.display = 'none'; $('failrow').style.display = 'none'; };
+Forge.ready();
+Forge.refresh();
+</script></body></html>

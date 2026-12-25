@@ -1,0 +1,10 @@
+Moonlight Android (GPL-3.0), https://github.com/moonlight-stream/moonlight-android
+Copied on 2026-12-14 from a shallow clone with submodules (the main commit id was not recorded).
+Submodule commits, from the clone log:
+  moonlight-common-c  874ac9548f1bd6f095ef2b435c42cdde460e7821
+  enet                aca87840b57f045a1f7f9299e4b1b9b8e2a5e2f1
+  nanors              b1e3c22ca0cdc0bb83e3cd6ed1a2fc77869ed99a
+FORGE edits to this copy (everything else is untouched):
+  app/build.gradle                         turned from an app into a library module (no second app, no flavors)
+  PosterContentProvider.java               fixed authority so it cannot clash with a separately installed Moonlight
+GPL-3.0 applies to this folder. FORGE with this folder inside is for the owner's private use only.

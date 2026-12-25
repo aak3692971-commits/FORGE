@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FORGE" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">#FF873D</item>
+        <item name="android:windowBackground">#FF07080D</item>
+        <!-- Android 12+ system splash: dark background with the FORGE mark -->
+        <item name="android:windowSplashScreenBackground">#FF07080D</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/forge_launcher_foreground</item>
+    </style>
+</resources>
